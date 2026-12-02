@@ -1,6 +1,6 @@
 [English](README.md) | **Tiếng Việt**
 
-# STG Phantom VPN for Windows - 1.2.1
+# STG Phantom VPN for Windows - 1.2.2
 
 <p align="center"><img src="assets/screenshots/home-vi.png" alt="STG Phantom VPN - Màn hình Trang chủ" width="720"></p>
 
@@ -24,7 +24,7 @@
 
 ## Cài đặt
 
-1. Tải `STGPhantomVPN-Setup-1.2.1.exe` (khuyên dùng) hoặc bản portable `STGPhantomVPN-Windows-1.2.1.zip`.
+1. Tải `STGPhantomVPN-Setup-1.2.2.exe` (khuyên dùng) hoặc bản portable `STGPhantomVPN-Windows-1.2.2.zip`.
 2. Chạy trình cài đặt và làm theo hướng dẫn. Với bản portable, giải nén toàn bộ thư mục rồi chạy `STGPhantomVPN.exe`.
 3. Ứng dụng chưa được ký số nên Windows SmartScreen có thể cảnh báo. Đối chiếu mã SHA-256 với tệp `.sha256` đi kèm, sau đó chọn **Thông tin thêm → Vẫn chạy**.
 

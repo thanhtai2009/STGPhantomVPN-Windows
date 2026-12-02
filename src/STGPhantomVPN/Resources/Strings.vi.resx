@@ -90,8 +90,8 @@
   <data name="vpn_engine_body" xml:space="preserve"><value>Dùng OpenVPN Community 2.6 chính thức qua OpenVPN Interactive Service nên ứng dụng chạy không cần quyền quản trị. Cấu hình VPNGate được lọc trước khi dùng: bỏ các lệnh script, plugin, management và lệnh đọc/ghi file, và OpenVPN chạy với --script-security 1 trên card mạng TAP-Windows6.</value></data>
   <data name="privacy_note" xml:space="preserve"><value>Lưu ý quyền riêng tư</value></data>
   <data name="privacy_note_body" xml:space="preserve"><value>Máy chủ VPNGate là VPN công khai. Không dùng cho dữ liệu nhạy cảm. Nhà vận hành có thể ghi nhật ký lưu lượng.</value></data>
-  <data name="credits_heading" xml:space="preserve"><value>Credits</value></data>
-  <data name="credit_designer" xml:space="preserve"><value>Designed by TaiNT13@PNC STG</value></data>
+  <data name="credits_heading" xml:space="preserve"><value>Ghi nhận</value></data>
+  <data name="credit_designer" xml:space="preserve"><value>Thiết kế bởi TaiNT13@PNC STG</value></data>
   <data name="credit_vpngate" xml:space="preserve"><value>VPN Gate: danh sách VPN công khai (vpngate.net)</value></data>
   <data name="credit_openvpn" xml:space="preserve"><value>Sử dụng OpenVPN® Community 2.6 (GPLv2), cài từ openvpn.net. Mã nguồn: github.com/OpenVPN/openvpn/tree/v2.6.23</value></data>
   <data name="open_licenses" xml:space="preserve"><value>Mở thư mục giấy phép</value></data>

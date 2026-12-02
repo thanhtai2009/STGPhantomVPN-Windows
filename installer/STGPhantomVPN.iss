@@ -1,11 +1,11 @@
-﻿; STG Phantom VPN - Inno Setup 6 script. Built by build/build-installer.sh; see README.md.
+; STG Phantom VPN - Inno Setup 6 script. Built by build/build-installer.sh; see README.md.
 ;
 ;   iscc /DAppDir=<staged app folder> /DOutputDir=<folder> STGPhantomVPN.iss
 ;
 ; AppDir is the same folder that goes into the portable zip (exe, DLLs, satellite folders, Assets, licenses).
 
 #ifndef AppVersion
-  #define AppVersion "1.2.1"
+  #define AppVersion "1.2.2"
 #endif
 #ifndef AppDir
   #error Define AppDir: the staged application folder.

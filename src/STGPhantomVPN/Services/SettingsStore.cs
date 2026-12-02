@@ -40,6 +40,8 @@ namespace STGPhantomVPN.Services
 
     public static class SettingsStore
     {
+        static readonly object SaveGate = new object();
+
         public static AppSettings Load()
         {
             try
@@ -66,17 +68,26 @@ namespace STGPhantomVPN.Services
 
         public static void Save(AppSettings s)
         {
-            try
+            lock (SaveGate)
             {
                 var tmp = AppPaths.SettingsFile + ".tmp";
-                using (var fs = File.Create(tmp))
-                    new DataContractJsonSerializer(typeof(AppSettings)).WriteObject(fs, s);
-                if (File.Exists(AppPaths.SettingsFile)) File.Delete(AppPaths.SettingsFile);
-                File.Move(tmp, AppPaths.SettingsFile);
-            }
-            catch (Exception ex)
-            {
-                Log.Error("Saving settings failed", ex);
+                try
+                {
+                    using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None))
+                    {
+                        new DataContractJsonSerializer(typeof(AppSettings)).WriteObject(fs, s);
+                        fs.Flush(true);
+                    }
+
+                    if (File.Exists(AppPaths.SettingsFile)) File.Replace(tmp, AppPaths.SettingsFile, null);
+                    else File.Move(tmp, AppPaths.SettingsFile);
+                }
+                catch (Exception ex)
+                {
+                    try { if (File.Exists(tmp)) File.Delete(tmp); }
+                    catch (Exception cleanupEx) { Log.Warn("Cleaning up the temporary settings file failed: " + cleanupEx.Message); }
+                    Log.Error("Saving settings failed; the previous settings file was preserved when possible", ex);
+                }
             }
         }
     }
