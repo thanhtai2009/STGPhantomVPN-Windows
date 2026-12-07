@@ -379,10 +379,10 @@ namespace STGPhantomVPN.Services
             }
         }
 
-        public Task DisconnectAsync() => Task.Run(() => StopInternal());
+        public Task DisconnectAsync(bool releaseKillSwitch = false) => Task.Run(() => StopInternal(releaseKillSwitch));
 
         /// <summary>Asks OpenVPN to exit through the management interface so routes and DNS are restored.</summary>
-        void StopInternal()
+        void StopInternal(bool releaseKillSwitch = false)
         {
             OpenVpnProcess proc;
             InteractiveService svc;
@@ -417,6 +417,7 @@ namespace STGPhantomVPN.Services
             // The tunnel is down, so IPv6 may flow normally again.
             Ipv6Guard.Instance.Disable();
             Ipv6Guard.Instance.SetKillSwitchTunnel(0);
+            if (releaseKillSwitch) Ipv6Guard.Instance.DisableKillSwitch();
             Ipv6FirewallActive = false;
             try
             {
@@ -481,7 +482,7 @@ namespace STGPhantomVPN.Services
                 var stage = TunnelPlan.StageOf(last);
                 Log.Warn("Connect timeout after " + ConnectTimeout.TotalSeconds + "s for " + server?.DisplayName + " (" + LayerName(_layer) +
                          ", last OpenVPN state " + (last ?? "none") + ", stage " + stage + ")");
-                StopInternal();
+                StopInternal(releaseKillSwitch: true);
                 ConnectTimedOut?.Invoke(server, stage);
             }
             catch (Exception ex)
@@ -530,6 +531,8 @@ namespace STGPhantomVPN.Services
                 Task.Run(() => Connect(server, options, TunnelLayer.Bridged, session));
                 return;
             }
+            if (!wasConnected && Ipv6Guard.Instance.KillSwitchRequested)
+                Ipv6Guard.Instance.DisableKillSwitch();
             var refused = _errorKey == VpnErrors.ServerRefused || _errorKey == VpnErrors.AuthFailed;
             SetState(refused ? VpnState.Refused : VpnState.Error);
         }
@@ -542,6 +545,7 @@ namespace STGPhantomVPN.Services
                 _errorKey = key;
                 _errorDetail = detail;
             }
+            if (Ipv6Guard.Instance.KillSwitchRequested) Ipv6Guard.Instance.DisableKillSwitch();
             Log.Warn("Connect failed: " + key + (detail == null ? "" : " (" + detail + ")"));
             SetState(VpnState.Error);
         }
@@ -554,6 +558,7 @@ namespace STGPhantomVPN.Services
                 _errorKey = key;
                 _errorDetail = detail;
             }
+            if (Ipv6Guard.Instance.KillSwitchRequested) Ipv6Guard.Instance.DisableKillSwitch();
             Log.Warn("Connect failed: " + key + (detail == null ? "" : " (" + detail + ")"));
             SetState(VpnState.Error);
         }

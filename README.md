@@ -37,7 +37,7 @@ A free VPN app for Windows that connects you to VPN Gate's public servers in jus
 
 ## Notes
 
-- The optional kill switch needs administrator approval (UAC). While enabled, outbound traffic stays blocked after disconnecting until you reconnect or turn it off. Its temporary WFP filters are removed when the app exits.
+- The optional kill switch needs administrator approval (UAC). Internet remains available while no VPN connection is active. It activates before the next connection or reconnection, then blocks traffic outside the tunnel during connection and after an unexpected tunnel drop; a manual disconnect restores internet. If enabled during a session, reconnect to apply it. Its temporary WFP filters are removed when the app exits.
 - VPN Gate servers are run by volunteers, so speed and stability vary.
 
 ## Credits

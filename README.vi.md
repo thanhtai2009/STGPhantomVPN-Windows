@@ -37,7 +37,7 @@
 
 ## Lưu ý
 
-- Kill Switch cần xác nhận quyền quản trị (UAC). Khi bật, lưu lượng gửi ra vẫn bị chặn sau khi ngắt kết nối cho đến khi kết nối lại hoặc tắt tính năng; bộ lọc WFP tạm thời được gỡ khi thoát ứng dụng.
+- Kill Switch cần xác nhận quyền quản trị (UAC). Internet vẫn hoạt động khi chưa kết nối VPN. Tính năng được kích hoạt trước lần kết nối hoặc kết nối lại tiếp theo, chặn lưu lượng ngoài tunnel trong lúc kết nối và khi tunnel rớt bất ngờ; ngắt kết nối thủ công sẽ khôi phục Internet. Nếu bật trong lúc VPN đang kết nối, hãy kết nối lại để áp dụng. Bộ lọc WFP tạm thời được gỡ khi thoát ứng dụng.
 - Máy chủ VPN Gate do tình nguyện viên vận hành, tốc độ và độ ổn định có thể khác nhau.
 
 ## Credits

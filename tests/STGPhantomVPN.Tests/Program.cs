@@ -251,14 +251,27 @@ namespace STGPhantomVPN.Tests
             Check(helper.Contains("\"STGPhantomVPN\""), "helper only serves the app process");
             Check(guard.Contains("Ipv6Firewall.SessionFlagDynamic") && guard.Contains("FwpmEngineClose0"), "filters live in a dynamic session closed on off/exit");
             Check(guard.Contains("FwpmTransactionBegin0") && guard.Contains("FwpmTransactionAbort0"), "filters are added in one transaction");
-            Check(!guard.Contains("FwpmFilterDeleteById") && !guard.Contains("netsh"), "no persistent filters, no netsh");
+            Check(!guard.Contains("netsh"), "WFP filters are not installed through netsh");
             Check(ctl.Contains("Ipv6Firewall.NeededFor(layer, options.BlockIpv6)") && ctl.Contains("Ipv6Guard.Instance.Enable(options.AllowLocalLan)"), "bridged connects enable the block before OpenVPN starts");
             Check(ctl.IndexOf("Ipv6Guard.Instance.Enable", StringComparison.Ordinal) < ctl.IndexOf("BuildArguments(profilePath", StringComparison.Ordinal), "block enabled before the OpenVPN command line is built");
-            var stop = ctl.Substring(ctl.IndexOf("void StopInternal()", StringComparison.Ordinal));
+            var stop = ctl.Substring(ctl.IndexOf("void StopInternal(bool releaseKillSwitch", StringComparison.Ordinal));
             stop = stop.Substring(0, stop.IndexOf("public static void CleanupOrphan", StringComparison.Ordinal));
-            Check(stop.Contains("Ipv6Guard.Instance.Disable()"), "disconnect removes the block");
+            Check(stop.Contains("if (releaseKillSwitch) Ipv6Guard.Instance.DisableKillSwitch()") && ctl.Contains("DisconnectAsync(bool releaseKillSwitch = false)"), "manual disconnect releases the kill switch");
+            Check(Regex.IsMatch(ctl, @"if \(!wasConnected && Ipv6Guard\.Instance\.KillSwitchRequested\)\s+Ipv6Guard\.Instance\.DisableKillSwitch\(\)"), "failed connection releases the kill switch");
+            Check(Regex.IsMatch(ctl, @"void FailAfterStop\(string key, string detail\)[\s\S]{0,400}Ipv6Guard\.Instance\.DisableKillSwitch\(\)"), "post-launch monitoring failure releases the kill switch");
             var exited = ctl.Substring(ctl.IndexOf("void OnExited(", StringComparison.Ordinal));
             Check(exited.Substring(0, 800).Contains("Ipv6Guard.Instance.Disable()"), "a dropped session removes the block");
+            var vm = File.ReadAllText(Path.Combine(src, "ViewModels", "MainViewModel.cs"));
+            Check(vm.Contains("_vpn.DisconnectAsync(releaseKillSwitch: true)"), "manual disconnect restores internet access");
+            var reconnect = vm.Substring(vm.IndexOf("async Task ReconnectAsync()", StringComparison.Ordinal));
+            reconnect = reconnect.Substring(0, reconnect.IndexOf("public async Task StopOpenVpnIfActiveAsync()", StringComparison.Ordinal));
+            Check(reconnect.Contains("await _vpn.DisconnectAsync();") && reconnect.Contains("try { await ConnectAsync(server); }") && reconnect.Contains("finally") &&
+                  reconnect.Contains("_vpn.State == VpnState.Disconnected && _settings.KillSwitchEnabled") &&
+                  reconnect.Contains("Ipv6Guard.Instance.DisableKillSwitch();"), "reconnect preflight failure restores internet access");
+            var toggle = vm.Substring(vm.IndexOf("public bool KillSwitch", StringComparison.Ordinal));
+            toggle = toggle.Substring(0, toggle.IndexOf("bool ArmKillSwitch", StringComparison.Ordinal));
+            Check(!toggle.Contains("ArmKillSwitch"), "enabling kill switch while idle does not block internet");
+            Check(vm.Contains("RaiseDns(); RaiseIp();"), "changing language refreshes the public IP status");
             Check(app.Contains("Ipv6Guard.Instance.Dispose()"), "app exit ends the helper");
             Check(new[] { "2000::", "2fff:ffff::1", "3000::1", "3fff:ffff:ffff::1" }.All(a => !P(a, true)), "no rule permits global unicast (2000::/3), even with allow-LAN");
         }

@@ -39,7 +39,7 @@ namespace STGPhantomVPN.ViewModels
 
             _vpn.StateChanged += () => _ui.BeginInvoke(new Action(OnVpnStateChanged));
             _vpn.ConnectTimedOut += (s, stage) => _ui.BeginInvoke(new Action(() => OnConnectTimedOut(s, stage)));
-            Loc.Instance.PropertyChanged += (s, e) => { RefreshTexts(); BuildDnsChoices(); RaiseDns(); };
+            Loc.Instance.PropertyChanged += (s, e) => { RefreshTexts(); BuildDnsChoices(); RaiseDns(); RaiseIp(); };
 
             ConnectToggleCommand = new AsyncCommand(ConnectToggleAsync, () => !IsBusy);
             ConnectServerCommand = new AsyncCommand(p => SelectAndConnectAsync(p as VpnServer), p => p is VpnServer);
@@ -134,7 +134,6 @@ namespace STGPhantomVPN.ViewModels
                 _settings.SelectedHost = value.HostName;
                 _settings.SelectedIp = value.Ip;
                 SettingsStore.Save(_settings);
-                if (_settings.KillSwitchEnabled && CanArmKillSwitchNow) _ = Task.Run(() => ArmKillSwitch(value));
                 RefreshTexts();
             }
         }
@@ -238,12 +237,7 @@ namespace STGPhantomVPN.ViewModels
             {
                 _timedOut.Clear();
                 _notice = null;
-                if (_settings.KillSwitchEnabled && !await Task.Run(() => ArmKillSwitch(_vpn.CurrentServer)))
-                {
-                    SetNotice(Loc.T("kill_switch_disconnect_blocked"));
-                    return;
-                }
-                await _vpn.DisconnectAsync();
+                await _vpn.DisconnectAsync(releaseKillSwitch: true);
                 RefreshTexts();
                 return;
             }
@@ -330,7 +324,14 @@ namespace STGPhantomVPN.ViewModels
                 return;
             }
             await _vpn.DisconnectAsync();
-            await ConnectAsync(server);
+            try { await ConnectAsync(server); }
+            finally
+            {
+                // Reconnect arms the filter before stopping the live tunnel. If prerequisite/TAP
+                // checks return early (or throw) before OpenVPN starts, restore normal internet.
+                if (_vpn.State == VpnState.Disconnected && _settings.KillSwitchEnabled)
+                    Ipv6Guard.Instance.DisableKillSwitch();
+            }
         }
 
         public async Task StopOpenVpnIfActiveAsync()
@@ -347,11 +348,6 @@ namespace STGPhantomVPN.ViewModels
         void OnVpnStateChanged()
         {
             if (_vpn.State == VpnState.Connected) _timedOut.Clear();
-            else if (_settings.KillSwitchEnabled && CanArmKillSwitchNow)
-            {
-                var server = _vpn.CurrentServer ?? _selected;
-                _ = Task.Run(() => ArmKillSwitch(server));
-            }
             Raise(nameof(ConnectionSettingsPending));
             if (_vpn.State == VpnState.Error && _vpn.ErrorKey == VpnErrors.DriverMissing) _ = CheckTapAsync(TapPromptTrigger.DriverError);
             if (_vpn.State == VpnState.Refused) OnServerRefused();
@@ -891,11 +887,6 @@ namespace STGPhantomVPN.ViewModels
                 if (_settings.AllowLocalLan == value) return;
                 _settings.AllowLocalLan = value;
                 SettingsStore.Save(_settings);
-                if (_settings.KillSwitchEnabled && CanArmKillSwitchNow)
-                {
-                    var server = _selected;
-                    _ = Task.Run(() => ArmKillSwitch(server));
-                }
                 Raise();
                 Raise(nameof(ConnectionSettingsPending));
             }
@@ -936,11 +927,6 @@ namespace STGPhantomVPN.ViewModels
                 _settings.KillSwitchEnabled = value;
                 SettingsStore.Save(_settings);
                 Ipv6Guard.Instance.SetKillSwitchRequested(value);
-                if (value && CanArmKillSwitchNow && _selected != null)
-                {
-                    var server = _selected;
-                    _ = Task.Run(() => ArmKillSwitch(server));
-                }
                 Raise();
                 Raise(nameof(ConnectionSettingsPending));
             }
