@@ -117,7 +117,7 @@ New-Item -ItemType Directory -Force -Path $Pkg | Out-Null
 try {
     Copy-Item -LiteralPath (Join-Path $Bin 'STGPhantomVPN.exe'), (Join-Path $Bin 'STGPhantomVPN.exe.config') -Destination $Pkg
     Get-ChildItem -LiteralPath $Bin -Filter *.dll | Copy-Item -Destination $Pkg
-    foreach ($d in @('vi', 'zh-CN', 'km', 'Assets')) { Copy-Item -Recurse -LiteralPath (Join-Path $Bin $d) -Destination $Pkg }
+    foreach ($d in @('vi', 'zh-CN', 'km', 'ja', 'ko', 'zh-TW', 'th', 'my', 'Assets')) { Copy-Item -Recurse -LiteralPath (Join-Path $Bin $d) -Destination $Pkg }
     Copy-Item -Recurse -LiteralPath (Join-Path $Root 'licenses') -Destination (Join-Path $Pkg 'licenses')
     Copy-Item -LiteralPath (Join-Path $Root 'README.md'), (Join-Path $Root 'README.vi.md') -Destination $Pkg
 

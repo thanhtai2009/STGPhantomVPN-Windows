@@ -1,0 +1,633 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="app_name" xml:space="preserve">
+    <value>STG Phantom VPN</value>
+  </data>
+  <data name="credits" xml:space="preserve">
+    <value>TaiNT13@PNC STG မှ ဒီဇိုင်းထုတ်ထားသည်။</value>
+  </data>
+  <data name="nav_home" xml:space="preserve">
+    <value>အိမ်</value>
+  </data>
+  <data name="nav_servers" xml:space="preserve">
+    <value>ဆာဗာများ</value>
+  </data>
+  <data name="nav_settings" xml:space="preserve">
+    <value>ဆက်တင်များ</value>
+  </data>
+  <data name="status_connected" xml:space="preserve">
+    <value>ချိတ်ဆက်ထားသည်။</value>
+  </data>
+  <data name="status_not_connected" xml:space="preserve">
+    <value>မချိတ်ဆက်ပါ။</value>
+  </data>
+  <data name="status_connecting" xml:space="preserve">
+    <value>ချိတ်ဆက်နေသည်။</value>
+  </data>
+  <data name="status_disconnecting" xml:space="preserve">
+    <value>အဆက်ဖြတ်ခြင်း။</value>
+  </data>
+  <data name="status_server_refused" xml:space="preserve">
+    <value>ဆာဗာက ချိတ်ဆက်မှုကို ငြင်းဆိုခဲ့သည်။</value>
+  </data>
+  <data name="status_error" xml:space="preserve">
+    <value>အမှား</value>
+  </data>
+  <data name="subtitle_connected" xml:space="preserve">
+    <value>သင်သည် အများသူငှာ VPNGate ဆာဗာသို့ ချိတ်ဆက်ထားသည်။</value>
+  </data>
+  <data name="subtitle_ready" xml:space="preserve">
+    <value>ချိတ်ဆက်ရန် အသင့်ဖြစ်နေပါပြီ။</value>
+  </data>
+  <data name="subtitle_connecting" xml:space="preserve">
+    <value>ချိတ်ဆက်မှုကို စတင်နေသည်…</value>
+  </data>
+  <data name="subtitle_disconnecting" xml:space="preserve">
+    <value>ဥမင်လိုဏ်ခေါင်းပိတ်နေသည်...</value>
+  </data>
+  <data name="no_server" xml:space="preserve">
+    <value>ဆာဗာမရှိပါ။</value>
+  </data>
+  <data name="tap_to_choose" xml:space="preserve">
+    <value>ရွေးချယ်ရန် နှိပ်ပါ။</value>
+  </data>
+  <data name="connection_time" xml:space="preserve">
+    <value>ချိတ်ဆက်ချိန်</value>
+  </data>
+  <data name="data_transferred" xml:space="preserve">
+    <value>ဒေတာလွှဲပြောင်း</value>
+  </data>
+  <data name="download_speed" xml:space="preserve">
+    <value>ဒေါင်းလုဒ်လုပ်ပါ။</value>
+  </data>
+  <data name="upload_speed" xml:space="preserve">
+    <value>တင်သည်။</value>
+  </data>
+  <data name="connect" xml:space="preserve">
+    <value>ချိတ်ဆက်ပါ။</value>
+  </data>
+  <data name="disconnect" xml:space="preserve">
+    <value>အဆက်အသွယ်ဖြတ်ပါ။</value>
+  </data>
+  <data name="connecting_ellipsis" xml:space="preserve">
+    <value>ချိတ်ဆက်နေသည်…</value>
+  </data>
+  <data name="servers_title" xml:space="preserve">
+    <value>ဆာဗာများ</value>
+  </data>
+  <data name="servers_subtitle" xml:space="preserve">
+    <value>VPNGate အလုပ်လုပ်ပုံကြောင့် စာရင်းမပြည့်စုံပါ။</value>
+  </data>
+  <data name="servers_refresh" xml:space="preserve">
+    <value>အပ်ဒိတ်</value>
+  </data>
+  <data name="search_hint" xml:space="preserve">
+    <value>နိုင်ငံ၊ အိမ်ရှင်၊ IP ကို ရှာပါ...</value>
+  </data>
+  <data name="sort_score" xml:space="preserve">
+    <value>ရမှတ်</value>
+  </data>
+  <data name="sort_ping" xml:space="preserve">
+    <value>ပင်း</value>
+  </data>
+  <data name="sort_speed" xml:space="preserve">
+    <value>အရှိန်</value>
+  </data>
+  <data name="sort_country" xml:space="preserve">
+    <value>တိုင်းပြည်</value>
+  </data>
+  <data name="servers_count" xml:space="preserve">
+    <value>ဆာဗာ {0} ခု</value>
+  </data>
+  <data name="no_servers" xml:space="preserve">
+    <value>ဆာဗာများမရှိပါ။ VPNGate စာရင်းကို ပြန်လည်စတင်ရန် အပ်ဒိတ်ကို နှိပ်ပါ။</value>
+  </data>
+  <data name="volunteer_disclaimer" xml:space="preserve">
+    <value>၎င်းတို့သည် စေတနာ့ဝန်ထမ်းလုပ်ဆောင်သော အများသူငှာ VPN ဆာဗာများဖြစ်သောကြောင့် အချို့ဆာဗာများသည် အော့ဖ်လိုင်းဖြစ်နိုင်ပါသည်။</value>
+  </data>
+  <data name="error_select_server" xml:space="preserve">
+    <value>ဆာဗာကို ဦးစွာရွေးချယ်ပါ။</value>
+  </data>
+  <data name="error_invalid_config" xml:space="preserve">
+    <value>မမှန်ကန်သော OpenVPN ဖွဲ့စည်းမှုပုံစံ</value>
+  </data>
+  <data name="error_connect_failed" xml:space="preserve">
+    <value>ချိတ်ဆက်မှု မအောင်မြင်ပါ။</value>
+  </data>
+  <data name="error_auth_failed" xml:space="preserve">
+    <value>ဆာဗာသည် အကောင့်တစ်ခုတောင်းပြီး VPNGate vpn/vpn အကောင့်ကို ငြင်းပယ်ခဲ့သည်။ အခြားဆာဗာကို ရွေးပါ။</value>
+  </data>
+  <data name="error_openvpn_missing" xml:space="preserve">
+    <value>OpenVPN 2.6 ကို ထည့်သွင်းမထားပါ။ ၎င်းကို ပင်မတဘ်မှ ထည့်သွင်းပြီးနောက် ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="error_driver_missing" xml:space="preserve">
+    <value>အသုံးပြုနိုင်သော VPN ကွန်ရက်အဒက်တာ (TAP-Windows6 / Wintun / ovpn-dco) မရှိပါ။ OpenVPN ကို ၎င်း၏ဒရိုက်ဗာများဖြင့် ပြန်လည်ထည့်သွင်းပါ။</value>
+  </data>
+  <data name="error_service_missing" xml:space="preserve">
+    <value>OpenVPN Interactive Service သည် အလုပ်မလုပ်ပါ။ OpenVPN ကို မူလတဘ်မှ ပြန်လည်ထည့်သွင်းပါ သို့မဟုတ် "OpenVPNServiceInteractive" ဝန်ဆောင်မှုကို စတင်ပါ။</value>
+  </data>
+  <data name="error_connection_lost" xml:space="preserve">
+    <value>VPN ချိတ်ဆက်မှု ပျောက်ဆုံးသွားခဲ့သည်။ ထပ်မံချိတ်ဆက်ပါ သို့မဟုတ် အခြားဆာဗာကို ရွေးချယ်ပါ။</value>
+  </data>
+  <data name="error_load_servers" xml:space="preserve">
+    <value>VPNGate ဆာဗာများကို တင်ရန် မအောင်မြင်ပါ။</value>
+  </data>
+  <data name="error_load_servers_timeout" xml:space="preserve">
+    <value>VPNGate ဆာဗာများကို တင်ရန် အချိန်ကုန်သွားသည်။ သင်၏ချိတ်ဆက်မှုကိုစစ်ဆေးပြီး အပ်ဒိတ်ကိုနှိပ်ပါ။</value>
+  </data>
+  <data name="refreshing_servers_before_connect" xml:space="preserve">
+    <value>မချိတ်ဆက်မီ ဆာဗာစာရင်းကို ပြန်လည်စတင်နေသည်...</value>
+  </data>
+  <data name="connect_timeout_title" xml:space="preserve">
+    <value>ချိတ်ဆက်မှု အချိန်ကုန်သွားပါပြီ။</value>
+  </data>
+  <data name="connect_timeout_message" xml:space="preserve">
+    <value>{1} စက္ကန့်အတွင်း {0} သို့ ချိတ်ဆက်၍မရပါ။ ဆာဗာသည် သင့်ကွန်ရက်တွင် အလုပ်ပိုလုပ်ခြင်း သို့မဟုတ် ပိတ်ဆို့ခြင်း ဖြစ်နိုင်သည်။ အခြားဆာဗာမှတစ်ဆင့် ချိတ်ဆက်ကြည့်ပါ။</value>
+  </data>
+  <data name="connect_timeout_another" xml:space="preserve">
+    <value>အခြားဆာဗာကို စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="connect_timeout_server_list" xml:space="preserve">
+    <value>ဆာဗာစာရင်း</value>
+  </data>
+  <data name="cancel_action" xml:space="preserve">
+    <value>မလုပ်တော့</value>
+  </data>
+  <data name="connect_timeout_no_other" xml:space="preserve">
+    <value>အခြားဆာဗာ မရနိုင်ပါ။ ဆာဗာစာရင်းကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="openvpn_card_title" xml:space="preserve">
+    <value>OpenVPN လိုအပ်သည်။</value>
+  </data>
+  <data name="openvpn_card_body" xml:space="preserve">
+    <value>STG Phantom VPN သည် တရားဝင် OpenVPN ကွန်မြူနတီ 2.6 ကလိုင်းယင့်နှင့် ၎င်း၏ကွန်ရက်ဒရိုင်ဘာများ (TAP-Windows6၊ Wintun၊ ovpn-dco) ကို အသုံးပြုသည်။ တပ်ဆင်သူကို openvpn.net မှဒေါင်းလုဒ်လုပ်ပြီး မလည်ပတ်မီ SHA-256 ဖြင့် စစ်ကြည့်ပါ။</value>
+  </data>
+  <data name="openvpn_install" xml:space="preserve">
+    <value>OpenVPN {0} ကို ထည့်သွင်းပါ</value>
+  </data>
+  <data name="installing" xml:space="preserve">
+    <value>ထည့်သွင်းနေသည်…</value>
+  </data>
+  <data name="downloading" xml:space="preserve">
+    <value>ဒေါင်းလုဒ်လုပ်နေသည်… {0}%</value>
+  </data>
+  <data name="install_download_failed" xml:space="preserve">
+    <value>ဒေါင်းလုဒ် မအောင်မြင်ပါ။ သင်၏ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပြီး ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="install_hash_mismatch" xml:space="preserve">
+    <value>ဒေါင်းလုဒ်လုပ်ထားသော ထည့်သွင်းသူသည် မျှော်လင့်ထားသည့် SHA-256 နှင့် မကိုက်ညီဘဲ ဖျက်ပစ်ခဲ့သည်။</value>
+  </data>
+  <data name="install_msi_failed" xml:space="preserve">
+    <value>installer က မပြီးသေးဘူး။ ထပ်စမ်းကြည့်ပါ သို့မဟုတ် ကိုယ်တိုင်ထည့်သွင်းပါ။</value>
+  </data>
+  <data name="install_uac_declined" xml:space="preserve">
+    <value>စီမံခန့်ခွဲသူ၏ ခွင့်ပြုချက်မရသောကြောင့် မည်သည့်အရာကိုမျှ ထည့်သွင်းမထားပါ။</value>
+  </data>
+  <data name="install_done" xml:space="preserve">
+    <value>အောင်မြင်စွာ ထည့်သွင်းပြီးပါပြီ။</value>
+  </data>
+  <data name="openvpn_found" xml:space="preserve">
+    <value>OpenVPN- {0}</value>
+  </data>
+  <data name="openvpn_not_found" xml:space="preserve">
+    <value>OpenVPN- ထည့်သွင်းမထားပါ။</value>
+  </data>
+  <data name="settings_title" xml:space="preserve">
+    <value>ဆက်တင်များ</value>
+  </data>
+  <data name="appearance" xml:space="preserve">
+    <value>အသွင်အပြင်</value>
+  </data>
+  <data name="theme" xml:space="preserve">
+    <value>အပြင်အဆင်</value>
+  </data>
+  <data name="theme_system" xml:space="preserve">
+    <value>စနစ်ကို လိုက်နာပါ။</value>
+  </data>
+  <data name="theme_light" xml:space="preserve">
+    <value>အလင်း</value>
+  </data>
+  <data name="theme_dark" xml:space="preserve">
+    <value>အမှောင်</value>
+  </data>
+  <data name="language" xml:space="preserve">
+    <value>ဘာသာစကား</value>
+  </data>
+  <data name="lang_vi" xml:space="preserve">
+    <value>Tiếng Việt</value>
+  </data>
+  <data name="lang_en" xml:space="preserve">
+    <value>အင်္ဂလိပ်စာ</value>
+  </data>
+  <data name="lang_zh_cn" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="lang_km" xml:space="preserve">
+    <value>မြန်မာဘာသာ</value>
+  </data>
+  <data name="connection_section" xml:space="preserve">
+    <value>ချိတ်ဆက်မှု</value>
+  </data>
+  <data name="allow_local_lan" xml:space="preserve">
+    <value>ဒေသတွင်းကွန်ရက် (LAN) ခွင့်ပြုပါ</value>
+  </data>
+  <data name="allow_local_lan_summary" xml:space="preserve">
+    <value>ဖွင့်ထားသည့်အခါတွင်၊ VPN ကိုချိတ်ဆက်ထားစဉ်တွင် သင့်စက်တွင်းကွန်ရက် (ပရင်တာများ၊ NAS စသည်ဖြင့်) ပေါ်ရှိ စက်ပစ္စည်းများကို ဆက်သွယ်နိုင်မည်ဖြစ်သည်။ နောက်ချိတ်ဆက်မှုတွင် အသုံးချပါ။</value>
+  </data>
+  <data name="block_dns" xml:space="preserve">
+    <value>လိုဏ်ခေါင်းပြင်ပရှိ DNS ကိုပိတ်ဆို့ပါ။</value>
+  </data>
+  <data name="block_dns_summary" xml:space="preserve">
+    <value>ချိတ်ဆက်နေစဉ် DNS ပေါက်ကြားမှုကို တားဆီးသည်။ အချို့သောဆာဗာများတွင် ဝဘ်ဆိုက်များဖြေရှင်းမှုရပ်တန့်ပါက ပိတ်ပါ။</value>
+  </data>
+  <data name="about" xml:space="preserve">
+    <value>အကြောင်း</value>
+  </data>
+  <data name="about_version" xml:space="preserve">
+    <value>ဗားရှင်း {0}</value>
+  </data>
+  <data name="vpn_engine" xml:space="preserve">
+    <value>VPN အင်ဂျင်</value>
+  </data>
+  <data name="vpn_engine_body" xml:space="preserve">
+    <value>OpenVPN Interactive Service မှတဆင့်တရားဝင် OpenVPN Community 2.6 client ကိုအသုံးပြုသည်၊ ထို့ကြောင့် app သည် စီမံခန့်ခွဲသူအခွင့်အရေးမပါဘဲ လုပ်ဆောင်ပါသည်။ VPNGate ပရိုဖိုင်များကို အသုံးမပြုမီ စစ်ထုတ်ထားသည်- script၊ plugin၊ စီမံခန့်ခွဲမှုနှင့် ဖိုင်လမ်းညွှန်ချက်များကို ဖယ်ရှားပြီး OpenVPN သည် TAP-Windows6 adapter တွင် --script-security 1 ဖြင့် လုပ်ဆောင်ပါသည်။</value>
+  </data>
+  <data name="privacy_note" xml:space="preserve">
+    <value>ကိုယ်ရေးကိုယ်တာ မှတ်ချက်</value>
+  </data>
+  <data name="privacy_note_body" xml:space="preserve">
+    <value>VPNGate ဆာဗာများသည် အများသူငှာ VPN များဖြစ်သည်။ ထိခိုက်လွယ်သော ယာဉ်ကြောပိတ်ဆို့မှုအတွက် အသုံးမပြုပါနှင့်။ အသွားအလာကို အများသူငှာ VPN အော်ပရေတာများက မှတ်တမ်းတင်ထားနိုင်သည်။</value>
+  </data>
+  <data name="credits_heading" xml:space="preserve">
+    <value>ခရက်ဒစ်</value>
+  </data>
+  <data name="credit_designer" xml:space="preserve">
+    <value>TaiNT13@PNC STG မှ ဒီဇိုင်းထုတ်ထားသည်။</value>
+  </data>
+  <data name="credit_vpngate" xml:space="preserve">
+    <value>VPN ဂိတ်- အများသူငှာ VPN စာရင်း (vpngate.net)</value>
+  </data>
+  <data name="credit_openvpn" xml:space="preserve">
+    <value>OpenVPN® Community 2.6 (GPLv2) ကို openvpn.net မှ ထည့်သွင်းအသုံးပြုသည်။ အရင်းအမြစ်- github.com/OpenVPN/openvpn/tree/v2.6.23</value>
+  </data>
+  <data name="open_licenses" xml:space="preserve">
+    <value>လိုင်စင်ဖိုင်တွဲကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="credit_flags" xml:space="preserve">
+    <value>နိုင်ငံအလံများ- Panayiotis Lipiridis (MIT) မှ အလံ-အိုင်ကွန်များ</value>
+  </data>
+  <data name="feedback_hint" xml:space="preserve">
+    <value>အီးမေးလ်ဖြင့် တုံ့ပြန်ချက်ပေးပို့ရန် နှိပ်ပါ။</value>
+  </data>
+  <data name="feedback_mail_subject" xml:space="preserve">
+    <value>STG Phantom VPN တုံ့ပြန်ချက်</value>
+  </data>
+  <data name="open_logs" xml:space="preserve">
+    <value>မှတ်တမ်းဖိုင်တွဲကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="tap_dialog_title" xml:space="preserve">
+    <value>TAP-Windows6 ဒရိုက်ဘာ လိုအပ်သည်။</value>
+  </data>
+  <data name="tap_body_missing" xml:space="preserve">
+    <value>OpenVPN ကို ထည့်သွင်းထားသော်လည်း VPNGate ဆာဗာများ လိုအပ်သော TAP-Windows6 ကွန်ရက်ဒရိုက်ဘာ ပျောက်ဆုံးနေသည်။ STG Phantom VPN သည် ၎င်းကို မလည်ပတ်မီ SHA-256 နှင့် OpenVPN Inc. လက်မှတ်ဖြင့် စစ်ဆေးထားသည့် တရားဝင် OpenVPN {0} ထည့်သွင်းသူမှ ထည့်သွင်းနိုင်သည်။ Windows သည် စီမံခန့်ခွဲသူခွင့်ပြုချက်ကို တစ်ကြိမ်တောင်းလိမ့်မည်။</value>
+  </data>
+  <data name="tap_body_create" xml:space="preserve">
+    <value>TAP-Windows6 ဒရိုက်ဘာကို ထည့်သွင်းထားသော်လည်း TAP-Windows6 ကွန်ရက် အဒက်တာ မရှိပါ။ STG Phantom VPN သည် OpenVPN ၏ signed tapctl tool ဖြင့် တစ်ခုကို ဖန်တီးနိုင်သည်။ Windows သည် စီမံခန့်ခွဲသူခွင့်ပြုချက်ကို တစ်ကြိမ်တောင်းလိမ့်မည်။</value>
+  </data>
+  <data name="tap_body_inactive" xml:space="preserve">
+    <value>TAP-Windows6 ကွန်ရက် အဒက်တာတစ်ခု ရှိသော်လည်း ပိတ်ထားသည် သို့မဟုတ် မရရှိနိုင်ပါ။ ၎င်းကို ထိန်းချုပ်မှုအကန့် &gt; ကွန်ရက်ချိတ်ဆက်မှုများတွင် ဖွင့်ပါ သို့မဟုတ် STG Phantom VPN အား အဒက်တာအသစ်တစ်ခု ဖန်တီးခွင့်ပြုပါ။ Windows သည် စီမံခန့်ခွဲသူခွင့်ပြုချက်ကို တစ်ကြိမ်တောင်းလိမ့်မည်။</value>
+  </data>
+  <data name="tap_install_action" xml:space="preserve">
+    <value>Driver ကို install လုပ်ပါ။</value>
+  </data>
+  <data name="tap_create_action" xml:space="preserve">
+    <value>အဒက်တာ ဖန်တီးပါ။</value>
+  </data>
+  <data name="tap_later_action" xml:space="preserve">
+    <value>အခုမှမဟုတ်ဘူး။</value>
+  </data>
+  <data name="tap_confirm_question" xml:space="preserve">
+    <value>၎င်းကို ယခုထည့်သွင်းရန် STG Phantom VPN ကို ခွင့်ပြုမလား။</value>
+  </data>
+  <data name="tap_later_note" xml:space="preserve">
+    <value>အကယ်၍ သင်သည် ယခုမဟုတ်ကြောင်းကို ရွေးချယ်ပါက မည်သည့်အရာကိုမျှ ထည့်သွင်းပြီးပါက VPNGate ဆာဗာသို့ ချိတ်ဆက်သည့်အခါမှသာ အက်ပ်က ထပ်မံတောင်းဆိုမည်ဖြစ်သည်။</value>
+  </data>
+  <data name="close_action" xml:space="preserve">
+    <value>ပိတ်လိုက်</value>
+  </data>
+  <data name="tap_ready_title" xml:space="preserve">
+    <value>TAP-Windows6 အဆင်သင့်ဖြစ်ပါပြီ။</value>
+  </data>
+  <data name="tap_ready_body" xml:space="preserve">
+    <value>Driver နှင့် Network Adapter ကို တပ်ဆင်ထားပါသည်။ သင်ယခုချိတ်ဆက်နိုင်သည်။</value>
+  </data>
+  <data name="tap_still_missing" xml:space="preserve">
+    <value>TAP-Windows6 ကို မရရှိနိုင်သေးပါ။ Windows ကို ပြန်လည်စတင်ပြီး ထပ်စမ်းကြည့်ပါ။ ဆက်လက်ရှိနေပါက ဆက်တင်များ &gt; အက်ပ်များ &gt; OpenVPN &gt; ပြုပြင်မွမ်းမံရန်၊ TAP-Windows6 ကိုဖွင့်ပါ၊ မှတ်တမ်းကိုစစ်ဆေးပါ။</value>
+  </data>
+  <data name="install_openvpn_newer" xml:space="preserve">
+    <value>အသစ်သော OpenVPN ကို ထည့်သွင်းပြီးဖြစ်သောကြောင့် အစုအဝေးလိုက်ထည့်သွင်းသူသည် ၎င်းကို ပြောင်းလဲ၍မရပါ။ ဆက်တင်များ &gt; အက်ပ်များ &gt; OpenVPN &gt; ပြုပြင်ရန်၊ TAP-Windows6 ကိုဖွင့်ပါ၊ ထို့နောက် ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="tap_repairing" xml:space="preserve">
+    <value>TAP-Windows6 ကို စနစ်ထည့်သွင်းနေသည်…</value>
+  </data>
+  <data name="tap_status_ready" xml:space="preserve">
+    <value>TAP-Windows6- အဆင်သင့်ဖြစ်ပါပြီ။</value>
+  </data>
+  <data name="tap_status_inactive" xml:space="preserve">
+    <value>TAP-Windows6- အဒက်တာ ပိတ်ထားသည် သို့မဟုတ် မရရှိနိုင်ပါ။</value>
+  </data>
+  <data name="tap_status_no_adapter" xml:space="preserve">
+    <value>TAP-Windows6- ဒရိုက်ဘာ ထည့်သွင်းထားပြီး၊ အဒက်တာမရှိပါ။</value>
+  </data>
+  <data name="tap_status_missing" xml:space="preserve">
+    <value>TAP-Windows6- ထည့်သွင်းမထားပါ။</value>
+  </data>
+  <data name="system_section" xml:space="preserve">
+    <value>စနစ်</value>
+  </data>
+  <data name="about_os" xml:space="preserve">
+    <value>တွေ့ရှိသည်- {0}</value>
+  </data>
+  <data name="prereq_title" xml:space="preserve">
+    <value>Windows အပ်ဒိတ်များ လိုအပ်သည်။</value>
+  </data>
+  <data name="prereq_warn_title" xml:space="preserve">
+    <value>Root လက်မှတ်များ ပျောက်ဆုံးနေပါသည်။</value>
+  </data>
+  <data name="prereq_body" xml:space="preserve">
+    <value>အောက်ဖော်ပြပါ Microsoft အပ်ဒိတ်များကို မထည့်သွင်းမချင်း OpenVPN ကို ဤ PC တွင် ထည့်သွင်း၍ မရပါ။ ၎င်းတို့ကို ထည့်သွင်းပါ၊ Windows ကို ပြန်လည်စတင်ပါ၊ ထို့နောက် Check ထပ်နှိပ်ပါ။</value>
+  </data>
+  <data name="prereq_kb2999226" xml:space="preserve">
+    <value>OpenVPN နှင့် OpenSSL တို့မှ လိုအပ်သော Universal C Runtime</value>
+  </data>
+  <data name="prereq_kb4474419" xml:space="preserve">
+    <value>TAP-Windows6 ကွန်ရက်ဒရိုင်ဘာကို တင်ရန် လိုအပ်သော SHA-2 ကုဒ်လက်မှတ်ထိုးခြင်း ပံ့ပိုးမှု။</value>
+  </data>
+  <data name="prereq_kb4019990" xml:space="preserve">
+    <value>Windows 7 တွင် .NET Framework 4.8 မှ လိုအပ်သော D3DCCompiler_47</value>
+  </data>
+  <data name="prereq_open_catalog" xml:space="preserve">
+    <value>Microsoft Update Catalog ကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="prereq_roots_missing" xml:space="preserve">
+    <value>ဤ root လက်မှတ်များသည် Windows လက်မှတ်စတိုးတွင် မရသေးပါ- {0}။ Windows သည် ပထမဦးစွာ လိုအပ်သည့်အခါ ၎င်းတို့ကို အလိုအလျောက် ဒေါင်းလုဒ်လုပ်တတ်သည်။ ဒေါင်းလုဒ်တစ်ခု သို့မဟုတ် ချိတ်ဆက်မှုတစ်ခုသည် လက်မှတ်အမှားတစ်ခုကြောင့် ပျက်ကွက်ပါက၊ Windows Update မှ နောက်ဆုံးထွက်လက်မှတ်အပ်ဒိတ်ကို ထည့်သွင်းပြီး ထပ်စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="prereq_roots_policy" xml:space="preserve">
+    <value>ဤ PC ပေါ်ရှိ မူဝါဒအရ အလိုအလျောက် အမြစ်အသိအမှတ်ပြု အပ်ဒိတ်များကို ပိတ်ထားသောကြောင့် ဤလက်မှတ်များကို ကိုယ်တိုင်ထည့်သွင်းရပါမည်။</value>
+  </data>
+  <data name="prereq_recheck" xml:space="preserve">
+    <value>ထပ်မံစစ်ဆေးပါ။</value>
+  </data>
+  <data name="prereq_checking" xml:space="preserve">
+    <value>စစ်ဆေးနေသည်...</value>
+  </data>
+  <data name="prereq_still_missing" xml:space="preserve">
+    <value>ပျောက်ဆုံးနေဆဲဖြစ်သည်- {0}။ အချို့သော အပ်ဒိတ်များသည် Windows ပြန်လည်စတင်ပြီးနောက်မှသာ အကျိုးသက်ရောက်သည်။</value>
+  </data>
+  <data name="prereq_all_ok" xml:space="preserve">
+    <value>လိုအပ်သော Windows အပ်ဒိတ်များအားလုံးကို ထည့်သွင်းထားသည်။</value>
+  </data>
+  <data name="prereq_blocked_notice" xml:space="preserve">
+    <value>OpenVPN အသုံးမပြုမီ လိုအပ်သော Windows အပ်ဒိတ်များကို ထည့်သွင်းပါ။</value>
+  </data>
+  <data name="prereq_show" xml:space="preserve">
+    <value>လိုအပ်သောအပ်ဒိတ်များကိုကြည့်ပါ။</value>
+  </data>
+  <data name="tray_open" xml:space="preserve">
+    <value>STG Phantom VPN ကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="tray_connect" xml:space="preserve">
+    <value>ချိတ်ဆက်ပါ။</value>
+  </data>
+  <data name="tray_disconnect" xml:space="preserve">
+    <value>အဆက်အသွယ်ဖြတ်ပါ။</value>
+  </data>
+  <data name="tray_exit" xml:space="preserve">
+    <value>ထွက်ပေါက်</value>
+  </data>
+  <data name="tray_hint_title" xml:space="preserve">
+    <value>STG Phantom VPN သည် ဆက်လက်လည်ပတ်နေပါသည်။</value>
+  </data>
+  <data name="tray_hint_body" xml:space="preserve">
+    <value>အက်ပ်သည် အကြောင်းကြားချက်ဧရိယာတွင် ဆက်လက်လည်ပတ်နေပြီး သင်၏ VPN သည် ချိတ်ဆက်နေမည်ဖြစ်သည်။ ၎င်းကိုဖွင့်ရန် အိုင်ကွန်ကို နှိပ်ပါ သို့မဟုတ် ၎င်းကို ညာဖက်ကလစ်နှိပ်ပြီး ထွက်ရန်ကို ရွေးချယ်ပါ။</value>
+  </data>
+  <data name="exit_confirm_body" xml:space="preserve">
+    <value>VPN သည် ချိတ်ဆက်နေဆဲဖြစ်သည်။ STG Phantom VPN ကို ချိတ်ဆက်မှုဖြုတ်ပြီး ထွက်လိုပါသလား။</value>
+  </data>
+  <data name="minimize_to_tray" xml:space="preserve">
+    <value>ပိတ်သည့်အခါ စနစ်ဗန်းသို့ လျှော့ပါ။</value>
+  </data>
+  <data name="minimize_to_tray_summary" xml:space="preserve">
+    <value>ဝင်းဒိုးကိုပိတ်ခြင်းဖြင့် အက်ပ်နှင့် VPN ကို အကြောင်းကြားချက်ဧရိယာတွင် ဆက်လက်လည်ပတ်စေသည်။ ပြတင်းပေါက်ပိတ်သည့်အခါ ပိတ်ရန် ပိတ်ပါ။</value>
+  </data>
+  <data name="dns_label" xml:space="preserve">
+    <value>ချိတ်ဆက်နေစဉ် DNS</value>
+  </data>
+  <data name="dns_summary" xml:space="preserve">
+    <value>VPN ကိုဖွင့်ထားစဉ် DNS ရှာဖွေမှုများကို ဖြေကြားမည့်သူကို ရွေးပါ။ အများသူငှာဖြေရှင်းပေးသူသည် ပိုမိုမြန်ဆန်နိုင်သည် သို့မဟုတ် ကြော်ငြာများနှင့် malware ကို စစ်ထုတ်နိုင်သည်။</value>
+  </data>
+  <data name="dns_server_default" xml:space="preserve">
+    <value>VPN ဆာဗာ DNS (မူလ)</value>
+  </data>
+  <data name="dns_server_default_detail" xml:space="preserve">
+    <value>VPNGate ဆာဗာမှ ပံ့ပိုးပေးသော DNS ကို အသုံးပြုသည်။</value>
+  </data>
+  <data name="dns_custom" xml:space="preserve">
+    <value>စိတ်ကြိုက်</value>
+  </data>
+  <data name="dns_custom_detail" xml:space="preserve">
+    <value>သင့်ကိုယ်ပိုင် IPv4 လိပ်စာများကို ထည့်သွင်းပါ။</value>
+  </data>
+  <data name="dns_primary" xml:space="preserve">
+    <value>Primary DNS</value>
+  </data>
+  <data name="dns_secondary" xml:space="preserve">
+    <value>ဒုတိယ DNS (ချန်လှပ်ထားနိုင်သည်)</value>
+  </data>
+  <data name="dns_invalid" xml:space="preserve">
+    <value>မှန်ကန်သော အများသူငှာ IPv4 လိပ်စာမဟုတ်ပါ ဥပမာ 1.1.1.1။ ပုဂ္ဂလိကနှင့် ဒေသတွင်းလိပ်စာများကို အသုံးမပြုနိုင်ပါ။</value>
+  </data>
+  <data name="dns_custom_required" xml:space="preserve">
+    <value>ပင်မ DNS ကိုထည့်ပါ။ ထိုအချိန်အထိ ဆာဗာ၏ DNS ကို အသုံးပြုထားသည်။</value>
+  </data>
+  <data name="dns_block_note" xml:space="preserve">
+    <value>သင်၏ကိုယ်ပိုင် DNS ဖြင့်၊ လိုဏ်ခေါင်းအပြင်ဘက်ရှိ DNS ကို အမြဲတမ်းပိတ်ဆို့ထားသောကြောင့် ရှာဖွေမှုများမပေါက်ကြားနိုင်ပါ။</value>
+  </data>
+  <data name="settings_apply_next" xml:space="preserve">
+    <value>ချိတ်ဆက်ထားသည်- နောက်တစ်ကြိမ်ချိတ်ဆက်သည့်အခါတွင် ချိတ်ဆက်မှုဆက်တင်အသစ်များသည် သက်ရောက်မှုရှိသည်။</value>
+  </data>
+  <data name="reconnect_now" xml:space="preserve">
+    <value>ယခုပြန်ချိတ်ဆက်ပါ။</value>
+  </data>
+  <data name="credit_dns" xml:space="preserve">
+    <value>DNS ဝန်ဆောင်မှုပေးသည့် လိုဂိုများ- Cloudflare၊ Google၊ Quad9၊ OpenDNS (Cisco) နှင့် AdGuard တို့သည် ၎င်းတို့၏ ပိုင်ရှင်များ၏ ကုန်အမှတ်တံဆိပ်များဖြစ်သည်။</value>
+  </data>
+  <data name="error_server_refused" xml:space="preserve">
+    <value>ဆာဗာ {0} သည် ချိတ်ဆက်မှုကို ငြင်းဆိုခဲ့သည် (AUTH_FAILED)။ ၎င်းသည် သင့်စကားဝှက် သို့မဟုတ် ဆက်တင်များမဟုတ်ဘဲ VPNGate ဆာဗာဘေးထွက်ပြဿနာ (အလွန်အကျွံသုံးနေသည် သို့မဟုတ် လိပ်စာများပြင်ပတွင်ရှိနေသည်)။ အခြားဆာဗာကို ရွေးပါ။</value>
+  </data>
+  <data name="auto_next_server_note" xml:space="preserve">
+    <value>{0} သည် ချိတ်ဆက်မှုကို ငြင်းဆိုခဲ့ပြီး {1} ကြိုးစားနေသည်...</value>
+  </data>
+  <data name="connect_timeout_message_network" xml:space="preserve">
+    <value>ဆာဗာ {0} မှ {1} စက္ကန့်အတွင်း တုံ့ပြန်မှု မရှိပါ။ ဆာဗာသည် အော့ဖ်လိုင်းဖြစ်နိုင်သည် သို့မဟုတ် ဝန်ပိုနေနိုင်သည်၊ သို့မဟုတ် ၎င်း၏ဆိပ်ကမ်းကို သင့်ကွန်ရက်တွင် ပိတ်ဆို့ထားသည်။ အခြားဆာဗာကို စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="connect_timeout_message_handshake" xml:space="preserve">
+    <value>ဆာဗာ {0} က အဖြေပေးခဲ့သော်လည်း {1} စက္ကန့်အတွင်း စက်ရှင်ကို မပြီးမြောက်ခဲ့ပါ။ အလုပ်ပိုလုပ်နိုင်သည်။ အခြားဆာဗာကို စမ်းကြည့်ပါ။</value>
+  </data>
+  <data name="connect_timeout_message_adapter" xml:space="preserve">
+    <value>ဆာဗာ {0} သို့ ချိတ်ဆက်ထားသော်လည်း TAP အဒက်တာသည် {1} စက္ကန့်အတွင်း IP လိပ်စာကို မရခဲ့ပါ။ အခြားဆာဗာကို စမ်းကြည့်ပါ။ ဆာဗာတိုင်းတွင် ၎င်းဖြစ်ပျက်ပါက မှတ်တမ်းများကိုဖွင့်ပြီး TAP-Windows6 ဒရိုက်ဘာကို စစ်ဆေးပါ။</value>
+  </data>
+  <data name="show_logs" xml:space="preserve">
+    <value>မှတ်တမ်းများကိုကြည့်ပါ။</value>
+  </data>
+  <data name="log_viewer_title" xml:space="preserve">
+    <value>ချိတ်ဆက်မှုမှတ်တမ်းများ</value>
+  </data>
+  <data name="log_viewer_file" xml:space="preserve">
+    <value>မှတ်တမ်းဖိုင်</value>
+  </data>
+  <data name="log_kind_app" xml:space="preserve">
+    <value>အက်ပ်</value>
+  </data>
+  <data name="log_refresh" xml:space="preserve">
+    <value>ပြန်လည်စတင်ပါ။</value>
+  </data>
+  <data name="log_copy" xml:space="preserve">
+    <value>ကော်ပီ</value>
+  </data>
+  <data name="log_copied" xml:space="preserve">
+    <value>မှတ်တမ်းကို ကလစ်ဘုတ်သို့ ကူးယူထားသည်။</value>
+  </data>
+  <data name="log_copy_failed" xml:space="preserve">
+    <value>ကူးယူ၍မရပါ- {0}</value>
+  </data>
+  <data name="log_open_folder" xml:space="preserve">
+    <value>မှတ်တမ်းဖိုင်တွဲကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="log_empty" xml:space="preserve">
+    <value>မှတ်တမ်းများ မရှိသေးပါ။</value>
+  </data>
+  <data name="log_truncated" xml:space="preserve">
+    <value>ဖိုင်ကြီး- နောက်ဆုံး {0} ကိုသာ ပြထားသည်။ အားလုံးကိုကြည့်ရန် မှတ်တမ်းဖိုင်တွဲကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="log_read_failed" xml:space="preserve">
+    <value>မှတ်တမ်းဖိုင်ကို ဖတ်၍မရပါ- {0}</value>
+  </data>
+  <data name="block_ipv6" xml:space="preserve">
+    <value>IPv6 ပေါက်ကြားမှုများကို ပိတ်ပါ။</value>
+  </data>
+  <data name="block_ipv6_summary" xml:space="preserve">
+    <value>VPNGate သည် IPv4 သာဖြစ်သည်။ ဖွင့်ထားသည့်အခါ၊ VPN ချိတ်ဆက်ထားစဉ် IPv6 ချိတ်ဆက်မှုအားလုံးကို ပိတ်ဆို့ထားသောကြောင့် သင်၏ IP အစစ်အမှန်သည် IPv6 ထက် မပေါက်ကြားနိုင်ပါ။ ချိတ်ဆက်မှုဖြတ်တောက်ခြင်း သို့မဟုတ် အက်ပ်ထွက်ပေါက်တွင် ဖယ်ရှားခဲ့သည်။ ချိတ်ဆက်ထားသော ဆက်ရှင်များသည် အက်ပ်လည်ပတ်မှုတိုင်းတွင် စီမံခန့်ခွဲသူအခွင့်အရေး (UAC) ကို တောင်းဆိုသည့် Windows Firewall (WFP) ဘလောက်ကို အသုံးပြုသည်။</value>
+  </data>
+  <data name="kill_switch" xml:space="preserve">
+    <value>Kill Switch</value>
+  </data>
+  <data name="kill_switch_summary" xml:space="preserve">
+    <value>VPN ချိတ်ဆက်မှု မလုပ်ဆောင်သော်လည်း အင်တာနက်ကို ဆက်လက်အသုံးပြုနိုင်ပါသည်။ Kill Switch သည် နောက်ချိတ်ဆက်မှု သို့မဟုတ် ပြန်လည်ချိတ်ဆက်ခြင်းမပြုမီ အသက်ဝင်လာပြီး VPN ဆာဗာမှလွဲ၍ VPN ဥမင်လိုဏ်ခေါင်းအပြင်ဘက်သို့ အသွားအလာပေးပို့ခြင်းမှ အပလီကေးရှင်းအားလုံးကို ပိတ်ဆို့ထားသည်။ ဥမင်လိုဏ်ခေါင်းသည် မမျှော်လင့်ဘဲ ပြုတ်ကျပါက၊ သင်ပြန်လည်ချိတ်ဆက်ခြင်း သို့မဟုတ် ၎င်းကိုပိတ်သည်အထိ အသွားအလာ ပိတ်ဆို့နေပါသည်။ ကိုယ်တိုင်အဆက်ဖြတ်ခြင်းသည် အင်တာနက်ကို ပြန်လည်ရရှိစေသည်။ VPN စက်ရှင်တစ်ခုအတွင်း ၎င်းကိုဖွင့်ပါက ၎င်းကိုအသုံးပြုရန် ပြန်လည်ချိတ်ဆက်ပါ။ Local LAN ကို Allow Local LAN ကိုဖွင့်ထားသောအခါတွင်လည်း Local LAN traffic ကိုခွင့်ပြုထားသည်။ Windows သည် စီမံခန့်ခွဲသူအခွင့်အရေး (UAC) ကို တောင်းဆိုသည်။ STG Phantom VPN ထွက်သည့်အခါ ယာယီစစ်ထုတ်မှုများကို ဖယ်ရှားသည်။</value>
+  </data>
+  <data name="kill_switch_disconnect_blocked" xml:space="preserve">
+    <value>Kill Switch သည် အသက်ဝင်နေကြောင်း အတည်မပြုနိုင်ပါ၊ ထို့ကြောင့် လက်ရှိ VPN ချိတ်ဆက်မှုကို လုပ်ဆောင်နေပါသည်။</value>
+  </data>
+  <data name="ip_real" xml:space="preserve">
+    <value>IP အစစ်အမှန်</value>
+  </data>
+  <data name="ip_vpn" xml:space="preserve">
+    <value>VPN IP</value>
+  </data>
+  <data name="ip_check" xml:space="preserve">
+    <value>IP ကိုစစ်ဆေးပါ။</value>
+  </data>
+  <data name="ip_copy" xml:space="preserve">
+    <value>IP ကိုကူးယူပါ။</value>
+  </data>
+  <data name="ip_checking_short" xml:space="preserve">
+    <value>စစ်ဆေးနေသည်...</value>
+  </data>
+  <data name="ip_status_checking" xml:space="preserve">
+    <value>အများသူငှာ IP ကို စစ်ဆေးနေသည်...</value>
+  </data>
+  <data name="ip_check_failed" xml:space="preserve">
+    <value>IP ကို စစ်ဆေး၍မရပါ (အော့ဖ်လိုင်း သို့မဟုတ် စစ်ဆေးသည့်ဝန်ဆောင်မှုများ မဖြေပါ)။</value>
+  </data>
+  <data name="ip_status_not_tunneled" xml:space="preserve">
+    <value>VPN IP သည် စစ်မှန်သော IP နှင့် ညီမျှသည်- အသွားအလာသည် VPN မှတဆင့် မသွားပါ။</value>
+  </data>
+  <data name="ip_status_v6_leak" xml:space="preserve">
+    <value>IPv6 ပေါက်ကြားမှု- {0} သည် VPN ပြင်ပသို့ ရောက်ရှိနိုင်သေးသည်။ ချိတ်ဆက်မှုဖြုတ်ပြီး ပြန်ချိတ်ဆက်ပါ။</value>
+  </data>
+  <data name="ip_status_v6_leak_off" xml:space="preserve">
+    <value>IPv6 ပေါက်ကြားမှု- {0} သည် VPN ကို ရှောင်ကွင်းသည်။ ဆက်တင်များတွင် "Block IPv6 ပေါက်ကြားမှုများ" ကိုဖွင့်ပါ။</value>
+  </data>
+  <data name="ip_status_ok_server" xml:space="preserve">
+    <value>လမ်းကြောင်းသည် VPN မှတဆင့်သွားသည် (ဆာဗာ IP နှင့် ကိုက်ညီသည်)၊ IPv6 ပေါက်ကြားခြင်းမရှိပါ။</value>
+  </data>
+  <data name="ip_status_ok" xml:space="preserve">
+    <value>လမ်းကြောင်းသည် VPN မှတဆင့်သွားသည် (အစစ်အမှန် IP နှင့်မတူ)၊ IPv6 ပေါက်ကြားခြင်းမရှိပါ။</value>
+  </data>
+  <data name="log_clear" xml:space="preserve">
+    <value>မှတ်တမ်းများကို ရှင်းလင်းပါ။</value>
+  </data>
+  <data name="log_clear_title" xml:space="preserve">
+    <value>မှတ်တမ်းများကို ရှင်းလင်းပါ။</value>
+  </data>
+  <data name="log_clear_confirm" xml:space="preserve">
+    <value>အက်ပ်နှင့် OpenVPN မှတ်တမ်းများအားလုံးကို ဖျက်မလား။ ဒါကို ပြန်ပြင်လို့ မရပါဘူး။</value>
+  </data>
+  <data name="log_clear_active_note" xml:space="preserve">
+    <value>ဖျက်လိုက်မည့်အစား လုပ်ဆောင်နေသည့် ချိတ်ဆက်မှုမှတ်တမ်းကို ရှင်းထားသည်။</value>
+  </data>
+  <data name="log_cleared" xml:space="preserve">
+    <value>မှတ်တမ်းဖိုင် {0} ခုကို ရှင်းပြီးပါပြီ။</value>
+  </data>
+  <data name="log_clear_failed" xml:space="preserve">
+    <value>ဖိုင် {0} ဖိုင်ကို ဖျက်၍မရပါ။</value>
+  </data>
+  <data name="caption_minimize" xml:space="preserve">
+    <value>လျှော့ပါ။</value>
+  </data>
+  <data name="caption_maximize" xml:space="preserve">
+    <value>ချဲ့ပါ။</value>
+  </data>
+  <data name="caption_restore" xml:space="preserve">
+    <value>ပြန်ယူပါ။</value>
+  </data>
+  <data name="caption_close" xml:space="preserve">
+    <value>ပိတ်လိုက်</value>
+  </data>
+  <data name="ip_section" xml:space="preserve">
+    <value>အများသူငှာ IP လိပ်စာ</value>
+  </data>
+  <data name="logs_section" xml:space="preserve">
+    <value>မှတ်တမ်းများ</value>
+  </data>
+  <data name="logs_section_summary" xml:space="preserve">
+    <value>အက်ပ်နှင့် OpenVPN မှတ်တမ်းများသည် ဤ PC တွင်ရှိနေကာ ချိတ်ဆက်မှုပျက်ကွက်ရခြင်းကို ရှာဖွေရန် ကူညီပေးပါ။</value>
+  </data>
+  <data name="lang_ja" xml:space="preserve">
+    <value>ဂျပန်ဘာသာ</value>
+  </data>
+  <data name="lang_ko" xml:space="preserve">
+    <value>ကိုရီးယားဘာသာ</value>
+  </data>
+  <data name="lang_zh_tw" xml:space="preserve">
+    <value>ရိုးရာတရုတ်ဘာသာ</value>
+  </data>
+  <data name="lang_th" xml:space="preserve">
+    <value>ထိုင်းဘာသာ</value>
+  </data>
+  <data name="lang_my" xml:space="preserve">
+    <value>မြန်မာဘာသာ</value>
+  </data>
+</root>

@@ -1,0 +1,633 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="app_name" xml:space="preserve">
+    <value>STG 팬텀 VPN</value>
+  </data>
+  <data name="credits" xml:space="preserve">
+    <value>TaiNT13@PNC STG가 디자인함</value>
+  </data>
+  <data name="nav_home" xml:space="preserve">
+    <value>홈</value>
+  </data>
+  <data name="nav_servers" xml:space="preserve">
+    <value>서버</value>
+  </data>
+  <data name="nav_settings" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="status_connected" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="status_not_connected" xml:space="preserve">
+    <value>연결되지 않음</value>
+  </data>
+  <data name="status_connecting" xml:space="preserve">
+    <value>연결 중</value>
+  </data>
+  <data name="status_disconnecting" xml:space="preserve">
+    <value>연결 끊기</value>
+  </data>
+  <data name="status_server_refused" xml:space="preserve">
+    <value>서버가 연결을 거부했습니다.</value>
+  </data>
+  <data name="status_error" xml:space="preserve">
+    <value>오류</value>
+  </data>
+  <data name="subtitle_connected" xml:space="preserve">
+    <value>공개 VPNGate 서버에 연결되어 있습니다</value>
+  </data>
+  <data name="subtitle_ready" xml:space="preserve">
+    <value>연결 준비 완료</value>
+  </data>
+  <data name="subtitle_connecting" xml:space="preserve">
+    <value>연결 설정 중…</value>
+  </data>
+  <data name="subtitle_disconnecting" xml:space="preserve">
+    <value>터널 폐쇄…</value>
+  </data>
+  <data name="no_server" xml:space="preserve">
+    <value>서버 없음</value>
+  </data>
+  <data name="tap_to_choose" xml:space="preserve">
+    <value>선택하려면 클릭하세요.</value>
+  </data>
+  <data name="connection_time" xml:space="preserve">
+    <value>연결 시간</value>
+  </data>
+  <data name="data_transferred" xml:space="preserve">
+    <value>전송된 데이터</value>
+  </data>
+  <data name="download_speed" xml:space="preserve">
+    <value>다운로드</value>
+  </data>
+  <data name="upload_speed" xml:space="preserve">
+    <value>업로드</value>
+  </data>
+  <data name="connect" xml:space="preserve">
+    <value>연결하다</value>
+  </data>
+  <data name="disconnect" xml:space="preserve">
+    <value>연결 끊기</value>
+  </data>
+  <data name="connecting_ellipsis" xml:space="preserve">
+    <value>연결 중…</value>
+  </data>
+  <data name="servers_title" xml:space="preserve">
+    <value>서버</value>
+  </data>
+  <data name="servers_subtitle" xml:space="preserve">
+    <value>VPNGate 작동 방식으로 인해 불완전한 목록</value>
+  </data>
+  <data name="servers_refresh" xml:space="preserve">
+    <value>업데이트</value>
+  </data>
+  <data name="search_hint" xml:space="preserve">
+    <value>국가, 호스트, IP 검색…</value>
+  </data>
+  <data name="sort_score" xml:space="preserve">
+    <value>점수</value>
+  </data>
+  <data name="sort_ping" xml:space="preserve">
+    <value>핑</value>
+  </data>
+  <data name="sort_speed" xml:space="preserve">
+    <value>속도</value>
+  </data>
+  <data name="sort_country" xml:space="preserve">
+    <value>국가</value>
+  </data>
+  <data name="servers_count" xml:space="preserve">
+    <value>{0} 서버</value>
+  </data>
+  <data name="no_servers" xml:space="preserve">
+    <value>서버가 없습니다. VPNGate 목록을 새로 고치려면 업데이트를 클릭하세요.</value>
+  </data>
+  <data name="volunteer_disclaimer" xml:space="preserve">
+    <value>일부 서버는 자원 봉사로 운영되는 공개 VPN 서버이므로 오프라인일 수 있습니다.</value>
+  </data>
+  <data name="error_select_server" xml:space="preserve">
+    <value>먼저 서버를 선택해주세요</value>
+  </data>
+  <data name="error_invalid_config" xml:space="preserve">
+    <value>잘못된 OpenVPN 구성</value>
+  </data>
+  <data name="error_connect_failed" xml:space="preserve">
+    <value>연결 실패</value>
+  </data>
+  <data name="error_auth_failed" xml:space="preserve">
+    <value>서버가 계정을 요청하고 VPNGate vpn/vpn 계정을 거부했습니다. 다른 서버를 선택하세요.</value>
+  </data>
+  <data name="error_openvpn_missing" xml:space="preserve">
+    <value>OpenVPN 2.6이 설치되어 있지 않습니다. 홈 탭에서 설치한 후 다시 시도하세요.</value>
+  </data>
+  <data name="error_driver_missing" xml:space="preserve">
+    <value>사용 가능한 VPN 네트워크 어댑터가 없습니다(TAP-Windows6 / Wintun / ovpn-dco). 드라이버와 함께 OpenVPN을 다시 설치하세요.</value>
+  </data>
+  <data name="error_service_missing" xml:space="preserve">
+    <value>OpenVPN 대화형 서비스가 실행되고 있지 않습니다. 홈 탭에서 OpenVPN을 다시 설치하거나 "OpenVPNServiceInteractive" 서비스를 시작하세요.</value>
+  </data>
+  <data name="error_connection_lost" xml:space="preserve">
+    <value>VPN 연결이 끊어졌습니다. 다시 연결하거나 다른 서버를 선택하세요.</value>
+  </data>
+  <data name="error_load_servers" xml:space="preserve">
+    <value>VPNGate 서버를 로드하지 못했습니다.</value>
+  </data>
+  <data name="error_load_servers_timeout" xml:space="preserve">
+    <value>VPNGate 서버 로드 시간이 초과되었습니다. 연결을 확인하고 업데이트를 클릭하세요.</value>
+  </data>
+  <data name="refreshing_servers_before_connect" xml:space="preserve">
+    <value>연결하기 전에 서버 목록을 새로 고치는 중…</value>
+  </data>
+  <data name="connect_timeout_title" xml:space="preserve">
+    <value>연결 시간이 초과되었습니다.</value>
+  </data>
+  <data name="connect_timeout_message" xml:space="preserve">
+    <value>{1}초 내에 {0}에 연결할 수 없습니다. 네트워크에서 서버가 과부하되었거나 차단되었을 수 있습니다. 다른 서버를 통해 연결해 보세요.</value>
+  </data>
+  <data name="connect_timeout_another" xml:space="preserve">
+    <value>다른 서버를 사용해 보세요</value>
+  </data>
+  <data name="connect_timeout_server_list" xml:space="preserve">
+    <value>서버 목록</value>
+  </data>
+  <data name="cancel_action" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="connect_timeout_no_other" xml:space="preserve">
+    <value>다른 서버를 사용할 수 없습니다. 서버 목록을 새로 고치고 다시 시도하세요.</value>
+  </data>
+  <data name="openvpn_card_title" xml:space="preserve">
+    <value>OpenVPN이 필요합니다</value>
+  </data>
+  <data name="openvpn_card_body" xml:space="preserve">
+    <value>STG Phantom VPN은 공식 OpenVPN Community 2.6 클라이언트와 해당 네트워크 드라이버(TAP-Windows6, Wintun, ovpn-dco)를 사용합니다. 설치 프로그램은 openvpn.net에서 다운로드되고 실행되기 전에 SHA-256으로 확인됩니다.</value>
+  </data>
+  <data name="openvpn_install" xml:space="preserve">
+    <value>OpenVPN {0} 설치</value>
+  </data>
+  <data name="installing" xml:space="preserve">
+    <value>설치 중…</value>
+  </data>
+  <data name="downloading" xml:space="preserve">
+    <value>다운로드 중… {0}%</value>
+  </data>
+  <data name="install_download_failed" xml:space="preserve">
+    <value>다운로드에 실패했습니다. 인터넷 연결을 확인하고 다시 시도해 보세요.</value>
+  </data>
+  <data name="install_hash_mismatch" xml:space="preserve">
+    <value>다운로드한 설치 프로그램이 예상 SHA-256과 일치하지 않아 삭제되었습니다.</value>
+  </data>
+  <data name="install_msi_failed" xml:space="preserve">
+    <value>설치 프로그램이 완료되지 않았습니다. 다시 시도하거나 수동으로 설치하세요.</value>
+  </data>
+  <data name="install_uac_declined" xml:space="preserve">
+    <value>관리자 권한이 부여되지 않아 아무것도 설치되지 않았습니다.</value>
+  </data>
+  <data name="install_done" xml:space="preserve">
+    <value>성공적으로 설치되었습니다.</value>
+  </data>
+  <data name="openvpn_found" xml:space="preserve">
+    <value>OpenVPN: {0}</value>
+  </data>
+  <data name="openvpn_not_found" xml:space="preserve">
+    <value>OpenVPN: 설치되지 않음</value>
+  </data>
+  <data name="settings_title" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="appearance" xml:space="preserve">
+    <value>외관</value>
+  </data>
+  <data name="theme" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="theme_system" xml:space="preserve">
+    <value>팔로우 시스템</value>
+  </data>
+  <data name="theme_light" xml:space="preserve">
+    <value>빛</value>
+  </data>
+  <data name="theme_dark" xml:space="preserve">
+    <value>어둠</value>
+  </data>
+  <data name="language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="lang_vi" xml:space="preserve">
+    <value>티엥 비엣</value>
+  </data>
+  <data name="lang_en" xml:space="preserve">
+    <value>영어</value>
+  </data>
+  <data name="lang_zh_cn" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="lang_km" xml:space="preserve">
+    <value>안녕하세요.</value>
+  </data>
+  <data name="connection_section" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="allow_local_lan" xml:space="preserve">
+    <value>로컬 네트워크(LAN) 허용</value>
+  </data>
+  <data name="allow_local_lan_summary" xml:space="preserve">
+    <value>켜져 있으면 VPN이 연결되어 있는 동안 로컬 네트워크(프린터, NAS 등)의 장치에 계속 연결할 수 있습니다. 다음 연결 시 적용됩니다.</value>
+  </data>
+  <data name="block_dns" xml:space="preserve">
+    <value>터널 외부의 DNS 차단</value>
+  </data>
+  <data name="block_dns_summary" xml:space="preserve">
+    <value>연결된 동안 DNS 누출을 방지합니다. 일부 서버에서 웹사이트 확인이 중단되면 끄세요.</value>
+  </data>
+  <data name="about" xml:space="preserve">
+    <value>소개</value>
+  </data>
+  <data name="about_version" xml:space="preserve">
+    <value>버전 {0}</value>
+  </data>
+  <data name="vpn_engine" xml:space="preserve">
+    <value>VPN 엔진</value>
+  </data>
+  <data name="vpn_engine_body" xml:space="preserve">
+    <value>OpenVPN Interactive Service를 통해 공식 OpenVPN Community 2.6 클라이언트를 사용하므로 앱은 관리자 권한 없이 실행됩니다. VPNGate 프로필은 사용하기 전에 필터링됩니다. 스크립트, 플러그인, 관리 및 파일 지시문이 제거되고 OpenVPN은 TAP-Windows6 어댑터에서 --script-security 1을 사용하여 실행됩니다.</value>
+  </data>
+  <data name="privacy_note" xml:space="preserve">
+    <value>개인정보 보호정책</value>
+  </data>
+  <data name="privacy_note_body" xml:space="preserve">
+    <value>VPNGate 서버는 공용 VPN입니다. 민감한 트래픽에는 사용하지 마세요. 공용 VPN 운영자가 트래픽을 기록할 수 있습니다.</value>
+  </data>
+  <data name="credits_heading" xml:space="preserve">
+    <value>크레딧</value>
+  </data>
+  <data name="credit_designer" xml:space="preserve">
+    <value>TaiNT13@PNC STG가 디자인함</value>
+  </data>
+  <data name="credit_vpngate" xml:space="preserve">
+    <value>VPN Gate: 공용 VPN 목록(vpngate.net)</value>
+  </data>
+  <data name="credit_openvpn" xml:space="preserve">
+    <value>openvpn.net에서 설치된 OpenVPN® Community 2.6(GPLv2)을 사용합니다. 출처: github.com/OpenVPN/openvpn/tree/v2.6.23</value>
+  </data>
+  <data name="open_licenses" xml:space="preserve">
+    <value>라이센스 폴더 열기</value>
+  </data>
+  <data name="credit_flags" xml:space="preserve">
+    <value>국가 깃발: Panayiotis Lipiridis(MIT)의 깃발 아이콘</value>
+  </data>
+  <data name="feedback_hint" xml:space="preserve">
+    <value>이메일로 의견을 보내려면 클릭하세요.</value>
+  </data>
+  <data name="feedback_mail_subject" xml:space="preserve">
+    <value>STG 팬텀 VPN 피드백</value>
+  </data>
+  <data name="open_logs" xml:space="preserve">
+    <value>로그 폴더 열기</value>
+  </data>
+  <data name="tap_dialog_title" xml:space="preserve">
+    <value>TAP-Windows6 드라이버 필요</value>
+  </data>
+  <data name="tap_body_missing" xml:space="preserve">
+    <value>OpenVPN이 설치되어 있지만 VPNGate 서버에 필요한 TAP-Windows6 네트워크 드라이버가 없습니다. STG Phantom VPN은 실행 전에 SHA-256 및 OpenVPN Inc. 서명으로 확인되는 공식 OpenVPN {0} 설치 프로그램에서 이를 추가할 수 있습니다. Windows는 관리자 권한을 한 번 요청합니다.</value>
+  </data>
+  <data name="tap_body_create" xml:space="preserve">
+    <value>TAP-Windows6 드라이버가 설치되었지만 TAP-Windows6 네트워크 어댑터가 없습니다. STG Phantom VPN은 OpenVPN의 서명된 tapctl 도구를 사용하여 VPN을 만들 수 있습니다. Windows는 관리자 권한을 한 번 요청합니다.</value>
+  </data>
+  <data name="tap_body_inactive" xml:space="preserve">
+    <value>TAP-Windows6 네트워크 어댑터가 존재하지만 비활성화되거나 사용할 수 없습니다. 제어판 &gt; 네트워크 연결에서 활성화하거나 STG Phantom VPN이 새 어댑터를 생성하도록 하세요. Windows는 관리자 권한을 한 번 요청합니다.</value>
+  </data>
+  <data name="tap_install_action" xml:space="preserve">
+    <value>드라이버 설치</value>
+  </data>
+  <data name="tap_create_action" xml:space="preserve">
+    <value>어댑터 생성</value>
+  </data>
+  <data name="tap_later_action" xml:space="preserve">
+    <value>지금은 아님</value>
+  </data>
+  <data name="tap_confirm_question" xml:space="preserve">
+    <value>지금 STG Phantom VPN을 설치하도록 허용하시겠습니까?</value>
+  </data>
+  <data name="tap_later_note" xml:space="preserve">
+    <value>지금 아님을 선택하면 아무 것도 설치되지 않으며 VPNGate 서버에 연결할 때만 앱에서 다시 묻습니다.</value>
+  </data>
+  <data name="close_action" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="tap_ready_title" xml:space="preserve">
+    <value>TAP-Windows6이 준비되었습니다</value>
+  </data>
+  <data name="tap_ready_body" xml:space="preserve">
+    <value>드라이버와 네트워크 어댑터가 설치되었습니다. 지금 연결할 수 있습니다.</value>
+  </data>
+  <data name="tap_still_missing" xml:space="preserve">
+    <value>TAP-Windows6은 아직 사용할 수 없습니다. Windows를 다시 시작하고 다시 시도해 보세요. 지속되면 설정 &gt; 앱 &gt; OpenVPN &gt; 수정을 열고 TAP-Windows6을 활성화한 후 로그를 확인하세요.</value>
+  </data>
+  <data name="install_openvpn_newer" xml:space="preserve">
+    <value>최신 OpenVPN이 이미 설치되어 있으므로 번들 설치 프로그램으로 이를 변경할 수 없습니다. 설정 &gt; 앱 &gt; OpenVPN &gt; 수정을 열고 TAP-Windows6을 활성화한 후 다시 시도하세요.</value>
+  </data>
+  <data name="tap_repairing" xml:space="preserve">
+    <value>TAP-Windows6 설정 중…</value>
+  </data>
+  <data name="tap_status_ready" xml:space="preserve">
+    <value>TAP-Windows6: 준비</value>
+  </data>
+  <data name="tap_status_inactive" xml:space="preserve">
+    <value>TAP-Windows6: 어댑터 비활성화 또는 사용할 수 없음</value>
+  </data>
+  <data name="tap_status_no_adapter" xml:space="preserve">
+    <value>TAP-Windows6: 드라이버 설치됨, 어댑터 없음</value>
+  </data>
+  <data name="tap_status_missing" xml:space="preserve">
+    <value>TAP-Windows6: 설치되지 않음</value>
+  </data>
+  <data name="system_section" xml:space="preserve">
+    <value>시스템</value>
+  </data>
+  <data name="about_os" xml:space="preserve">
+    <value>감지됨: {0}</value>
+  </data>
+  <data name="prereq_title" xml:space="preserve">
+    <value>Windows 업데이트 필요</value>
+  </data>
+  <data name="prereq_warn_title" xml:space="preserve">
+    <value>루트 인증서가 누락되었습니다.</value>
+  </data>
+  <data name="prereq_body" xml:space="preserve">
+    <value>아래 Microsoft 업데이트가 설치될 때까지 이 PC에 OpenVPN을 설치하거나 사용할 수 없습니다. 설치하고 Windows를 다시 시작한 다음 확인을 다시 누르십시오.</value>
+  </data>
+  <data name="prereq_kb2999226" xml:space="preserve">
+    <value>OpenVPN 및 OpenSSL에 필요한 범용 C 런타임.</value>
+  </data>
+  <data name="prereq_kb4474419" xml:space="preserve">
+    <value>TAP-Windows6 네트워크 드라이버를 로드하는 데 필요한 SHA-2 코드 서명 지원.</value>
+  </data>
+  <data name="prereq_kb4019990" xml:space="preserve">
+    <value>D3DCompiler_47, Windows 7의 .NET Framework 4.8에 필요합니다.</value>
+  </data>
+  <data name="prereq_open_catalog" xml:space="preserve">
+    <value>Microsoft 업데이트 카탈로그 열기</value>
+  </data>
+  <data name="prereq_roots_missing" xml:space="preserve">
+    <value>다음 루트 인증서는 아직 Windows 인증서 저장소에 없습니다: {0}. Windows는 일반적으로 처음 필요할 때 자동으로 다운로드합니다. 인증서 오류로 인해 다운로드나 연결이 실패하는 경우 Windows 업데이트에서 최신 루트 인증서 업데이트를 설치하고 다시 시도하세요.</value>
+  </data>
+  <data name="prereq_roots_policy" xml:space="preserve">
+    <value>자동 루트 인증서 업데이트는 이 PC의 정책에 따라 해제되어 있으므로 이러한 인증서를 수동으로 설치해야 합니다.</value>
+  </data>
+  <data name="prereq_recheck" xml:space="preserve">
+    <value>다시 확인하세요</value>
+  </data>
+  <data name="prereq_checking" xml:space="preserve">
+    <value>확인 중…</value>
+  </data>
+  <data name="prereq_still_missing" xml:space="preserve">
+    <value>아직 누락됨: {0}. 일부 업데이트는 Windows를 다시 시작한 후에만 적용됩니다.</value>
+  </data>
+  <data name="prereq_all_ok" xml:space="preserve">
+    <value>필요한 모든 Windows 업데이트가 설치되었습니다.</value>
+  </data>
+  <data name="prereq_blocked_notice" xml:space="preserve">
+    <value>OpenVPN을 사용하기 전에 필수 Windows 업데이트를 설치하세요.</value>
+  </data>
+  <data name="prereq_show" xml:space="preserve">
+    <value>필수 업데이트 보기</value>
+  </data>
+  <data name="tray_open" xml:space="preserve">
+    <value>STG 팬텀 VPN 열기</value>
+  </data>
+  <data name="tray_connect" xml:space="preserve">
+    <value>연결하다</value>
+  </data>
+  <data name="tray_disconnect" xml:space="preserve">
+    <value>연결 끊기</value>
+  </data>
+  <data name="tray_exit" xml:space="preserve">
+    <value>종료</value>
+  </data>
+  <data name="tray_hint_title" xml:space="preserve">
+    <value>STG Phantom VPN이 아직 실행 중입니다.</value>
+  </data>
+  <data name="tray_hint_body" xml:space="preserve">
+    <value>앱은 알림 영역에서 계속 실행되고 VPN은 계속 연결되어 있습니다. 아이콘을 클릭하여 열거나, 마우스 오른쪽 버튼을 클릭하고 종료를 선택하여 종료합니다.</value>
+  </data>
+  <data name="exit_confirm_body" xml:space="preserve">
+    <value>VPN이 아직 연결되어 있습니다. STG Phantom VPN 연결을 끊고 종료하시겠습니까?</value>
+  </data>
+  <data name="minimize_to_tray" xml:space="preserve">
+    <value>닫을 때 시스템 트레이로 최소화</value>
+  </data>
+  <data name="minimize_to_tray_summary" xml:space="preserve">
+    <value>창을 닫으면 앱과 VPN이 알림 영역에서 계속 실행됩니다. 창을 닫을 때 종료하려면 끄세요.</value>
+  </data>
+  <data name="dns_label" xml:space="preserve">
+    <value>연결된 동안 DNS</value>
+  </data>
+  <data name="dns_summary" xml:space="preserve">
+    <value>VPN이 켜져 있는 동안 DNS 조회에 응답할 사람을 선택하세요. 공개 해결 프로그램이 더 빠르거나 광고 및 맬웨어를 필터링할 수 있습니다.</value>
+  </data>
+  <data name="dns_server_default" xml:space="preserve">
+    <value>VPN 서버 DNS(기본값)</value>
+  </data>
+  <data name="dns_server_default_detail" xml:space="preserve">
+    <value>VPNGate 서버가 제공하는 DNS를 사용합니다.</value>
+  </data>
+  <data name="dns_custom" xml:space="preserve">
+    <value>맞춤</value>
+  </data>
+  <data name="dns_custom_detail" xml:space="preserve">
+    <value>자신의 IPv4 주소를 입력하세요.</value>
+  </data>
+  <data name="dns_primary" xml:space="preserve">
+    <value>기본 DNS</value>
+  </data>
+  <data name="dns_secondary" xml:space="preserve">
+    <value>보조 DNS(선택 사항)</value>
+  </data>
+  <data name="dns_invalid" xml:space="preserve">
+    <value>유효한 공용 IPv4 주소가 아닙니다(예: 1.1.1.1). 개인 및 로컬 주소는 사용할 수 없습니다.</value>
+  </data>
+  <data name="dns_custom_required" xml:space="preserve">
+    <value>기본 DNS를 입력하세요. 그때까지는 서버의 DNS가 사용됩니다.</value>
+  </data>
+  <data name="dns_block_note" xml:space="preserve">
+    <value>자체 DNS를 사용하면 터널 외부의 DNS가 항상 차단되므로 조회가 유출되지 않습니다.</value>
+  </data>
+  <data name="settings_apply_next" xml:space="preserve">
+    <value>연결됨: 다음에 연결할 때 새로운 연결 설정이 적용됩니다.</value>
+  </data>
+  <data name="reconnect_now" xml:space="preserve">
+    <value>지금 다시 연결하세요</value>
+  </data>
+  <data name="credit_dns" xml:space="preserve">
+    <value>DNS 공급자 로고: Cloudflare, Google, Quad9, OpenDNS(Cisco) 및 AdGuard는 해당 소유자의 상표입니다.</value>
+  </data>
+  <data name="error_server_refused" xml:space="preserve">
+    <value>서버 {0}이(가) 연결을 거부했습니다(AUTH_FAILED). 이는 비밀번호나 설정이 아닌 VPNGate 서버 측 문제(오버로드 또는 주소 부족)입니다. 다른 서버를 선택하세요.</value>
+  </data>
+  <data name="auto_next_server_note" xml:space="preserve">
+    <value>{0}이(가) 연결을 거부했습니다. {1}을(를) 시도했습니다...</value>
+  </data>
+  <data name="connect_timeout_message_network" xml:space="preserve">
+    <value>{1}초 내에 {0} 서버에서 응답이 없습니다. 서버가 오프라인이거나 과부하 상태일 수 있습니다. 또는 해당 포트가 네트워크에서 차단되었습니다. 다른 서버를 사용해 보세요.</value>
+  </data>
+  <data name="connect_timeout_message_handshake" xml:space="preserve">
+    <value>서버 {0}이(가) 응답했지만 {1}초 내에 세션 설정을 완료하지 못했습니다. 과부하가 걸릴 수 있습니다. 다른 서버를 사용해 보세요.</value>
+  </data>
+  <data name="connect_timeout_message_adapter" xml:space="preserve">
+    <value>서버 {0}에 연결되었지만 TAP 어댑터가 {1}초 내에 IP 주소를 가져오지 못했습니다. 다른 서버를 사용해 보십시오. 모든 서버에서 이런 일이 발생하면 로그를 열고 TAP-Windows6 드라이버를 확인하세요.</value>
+  </data>
+  <data name="show_logs" xml:space="preserve">
+    <value>로그 보기</value>
+  </data>
+  <data name="log_viewer_title" xml:space="preserve">
+    <value>연결 로그</value>
+  </data>
+  <data name="log_viewer_file" xml:space="preserve">
+    <value>로그 파일</value>
+  </data>
+  <data name="log_kind_app" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="log_refresh" xml:space="preserve">
+    <value>새로고침</value>
+  </data>
+  <data name="log_copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="log_copied" xml:space="preserve">
+    <value>로그가 클립보드에 복사되었습니다.</value>
+  </data>
+  <data name="log_copy_failed" xml:space="preserve">
+    <value>복사할 수 없음: {0}</value>
+  </data>
+  <data name="log_open_folder" xml:space="preserve">
+    <value>로그 폴더 열기</value>
+  </data>
+  <data name="log_empty" xml:space="preserve">
+    <value>아직 로그가 없습니다.</value>
+  </data>
+  <data name="log_truncated" xml:space="preserve">
+    <value>대용량 파일: 마지막 {0}만 표시됩니다. 모든 내용을 보려면 로그 폴더를 엽니다.</value>
+  </data>
+  <data name="log_read_failed" xml:space="preserve">
+    <value>로그 파일을 읽을 수 없습니다: {0}</value>
+  </data>
+  <data name="block_ipv6" xml:space="preserve">
+    <value>IPv6 유출 차단</value>
+  </data>
+  <data name="block_ipv6_summary" xml:space="preserve">
+    <value>VPNGate는 IPv4 전용입니다. 켜져 있으면 VPN이 연결되어 있는 동안 모든 IPv6 연결이 차단되므로 실제 IP가 IPv6를 통해 유출될 수 없습니다. 연결 해제 또는 앱 종료 시 제거됩니다. 브리지된 세션은 앱 실행당 한 번씩 관리자 권한(UAC)을 요청하는 WFP(Windows 방화벽) 블록을 사용합니다.</value>
+  </data>
+  <data name="kill_switch" xml:space="preserve">
+    <value>킬 스위치</value>
+  </data>
+  <data name="kill_switch_summary" xml:space="preserve">
+    <value>VPN 연결이 활성화되지 않은 동안에도 인터넷을 계속 사용할 수 있습니다. 킬 스위치는 다음 연결 또는 재연결 전에 활성화되어 VPN 서버를 제외한 모든 앱이 VPN 터널 외부로 트래픽을 보내는 것을 차단합니다. 터널이 예기치 않게 끊어지면 다시 연결하거나 이 기능을 끌 때까지 트래픽이 차단된 상태로 유지됩니다. 수동으로 연결을 끊으면 인터넷이 복원됩니다. VPN 세션 중에 활성화한 경우 다시 연결하여 적용하세요. 로컬 LAN 허용이 켜져 있으면 로컬 LAN 트래픽도 허용됩니다. Windows에서는 관리자 권한(UAC)을 요청합니다. STG Phantom VPN이 종료되면 임시 필터가 제거됩니다.</value>
+  </data>
+  <data name="kill_switch_disconnect_blocked" xml:space="preserve">
+    <value>킬 스위치가 활성화되어 있는지 확인할 수 없어 현재 VPN 연결이 계속 실행 중이었습니다.</value>
+  </data>
+  <data name="ip_real" xml:space="preserve">
+    <value>실제 IP</value>
+  </data>
+  <data name="ip_vpn" xml:space="preserve">
+    <value>VPN IP</value>
+  </data>
+  <data name="ip_check" xml:space="preserve">
+    <value>IP 확인</value>
+  </data>
+  <data name="ip_copy" xml:space="preserve">
+    <value>IP 복사</value>
+  </data>
+  <data name="ip_checking_short" xml:space="preserve">
+    <value>확인 중…</value>
+  </data>
+  <data name="ip_status_checking" xml:space="preserve">
+    <value>공개 IP를 확인하는 중…</value>
+  </data>
+  <data name="ip_check_failed" xml:space="preserve">
+    <value>IP를 확인할 수 없습니다(오프라인이거나 확인 서비스가 응답하지 않음).</value>
+  </data>
+  <data name="ip_status_not_tunneled" xml:space="preserve">
+    <value>VPN IP는 실제 IP와 같습니다. 트래픽이 VPN을 통과하지 않습니다.</value>
+  </data>
+  <data name="ip_status_v6_leak" xml:space="preserve">
+    <value>IPv6 누출: VPN 외부에서 {0}에 계속 연결할 수 있습니다. 연결을 끊었다가 다시 연결하세요.</value>
+  </data>
+  <data name="ip_status_v6_leak_off" xml:space="preserve">
+    <value>IPv6 누출: {0}이 VPN을 우회합니다. 설정에서 "IPv6 유출 차단"을 켜세요.</value>
+  </data>
+  <data name="ip_status_ok_server" xml:space="preserve">
+    <value>트래픽은 VPN(서버 IP와 일치)을 통과하며 IPv6 누출은 없습니다.</value>
+  </data>
+  <data name="ip_status_ok" xml:space="preserve">
+    <value>트래픽은 VPN을 통과하며(실제 IP와 다름) IPv6 누출이 없습니다.</value>
+  </data>
+  <data name="log_clear" xml:space="preserve">
+    <value>로그 지우기</value>
+  </data>
+  <data name="log_clear_title" xml:space="preserve">
+    <value>로그 지우기</value>
+  </data>
+  <data name="log_clear_confirm" xml:space="preserve">
+    <value>모든 앱과 OpenVPN 로그를 삭제하시겠습니까? 이 작업은 취소할 수 없습니다.</value>
+  </data>
+  <data name="log_clear_active_note" xml:space="preserve">
+    <value>실행 중인 연결의 로그는 삭제되는 대신 비워집니다.</value>
+  </data>
+  <data name="log_cleared" xml:space="preserve">
+    <value>{0} 로그 파일이 지워졌습니다.</value>
+  </data>
+  <data name="log_clear_failed" xml:space="preserve">
+    <value>{0} 파일을 삭제할 수 없습니다.</value>
+  </data>
+  <data name="caption_minimize" xml:space="preserve">
+    <value>최소화</value>
+  </data>
+  <data name="caption_maximize" xml:space="preserve">
+    <value>최대화</value>
+  </data>
+  <data name="caption_restore" xml:space="preserve">
+    <value>복원</value>
+  </data>
+  <data name="caption_close" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="ip_section" xml:space="preserve">
+    <value>공용 IP 주소</value>
+  </data>
+  <data name="logs_section" xml:space="preserve">
+    <value>로그</value>
+  </data>
+  <data name="logs_section_summary" xml:space="preserve">
+    <value>앱 및 OpenVPN 로그는 이 PC에 유지되며 연결이 실패한 이유를 찾는 데 도움이 됩니다.</value>
+  </data>
+  <data name="lang_ja" xml:space="preserve">
+    <value>일본어</value>
+  </data>
+  <data name="lang_ko" xml:space="preserve">
+    <value>한국어</value>
+  </data>
+  <data name="lang_zh_tw" xml:space="preserve">
+    <value>중국어(번체)</value>
+  </data>
+  <data name="lang_th" xml:space="preserve">
+    <value>태국어</value>
+  </data>
+  <data name="lang_my" xml:space="preserve">
+    <value>미얀마어</value>
+  </data>
+</root>

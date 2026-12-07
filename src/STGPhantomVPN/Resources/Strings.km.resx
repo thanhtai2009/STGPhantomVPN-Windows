@@ -205,4 +205,10 @@
   <data name="ip_section" xml:space="preserve"><value>អាសយដ្ឋាន IP សាធារណៈ</value></data>
   <data name="logs_section" xml:space="preserve"><value>កំណត់ហេតុ</value></data>
   <data name="logs_section_summary" xml:space="preserve"><value>កំណត់ហេតុកម្មវិធី និង OpenVPN រក្សាទុកតែលើកុំព្យូទ័រនេះ ហើយជួយរកមូលហេតុដែលការតភ្ជាប់បរាជ័យ។</value></data>
+
+  <data name="lang_ja" xml:space="preserve"><value>ភាសាជប៉ុន</value></data>
+  <data name="lang_ko" xml:space="preserve"><value>ភាសាកូរ៉េ</value></data>
+  <data name="lang_zh_tw" xml:space="preserve"><value>ភាសាចិនបុរាណ</value></data>
+  <data name="lang_th" xml:space="preserve"><value>ភាសាថៃ</value></data>
+  <data name="lang_my" xml:space="preserve"><value>ភាសាមីយ៉ាន់ម៉ា</value></data>
 </root>

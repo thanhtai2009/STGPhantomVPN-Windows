@@ -15,7 +15,7 @@ namespace STGPhantomVPN.Services
         public static Loc Instance { get; } = new Loc();
 
         /// <summary>Languages offered in Settings. Add a Strings.&lt;code&gt;.resx and an entry here to add one.</summary>
-        public static readonly string[] Supported = { "vi", "en", "zh-CN", "km" };
+        public static readonly string[] Supported = { "vi", "en", "zh-CN", "km", "ja", "ko", "zh-TW", "th", "my" };
 
         readonly ResourceManager _rm = new ResourceManager("STGPhantomVPN.Resources.Strings", typeof(Loc).Assembly);
         CultureInfo _culture = new CultureInfo("vi");

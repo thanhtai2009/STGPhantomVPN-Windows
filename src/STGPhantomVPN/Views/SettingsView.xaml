@@ -54,6 +54,21 @@
                             <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="lang"
                                          IsChecked="{Binding Language, Converter={StaticResource EqualsParam}, ConverterParameter=km}"
                                          Content="{Binding [lang_km], Source={x:Static svc:Loc.Instance}}" />
+                            <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="lang"
+                                         IsChecked="{Binding Language, Converter={StaticResource EqualsParam}, ConverterParameter=ja}"
+                                         Content="{Binding [lang_ja], Source={x:Static svc:Loc.Instance}}" />
+                            <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="lang"
+                                         IsChecked="{Binding Language, Converter={StaticResource EqualsParam}, ConverterParameter=ko}"
+                                         Content="{Binding [lang_ko], Source={x:Static svc:Loc.Instance}}" />
+                            <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="lang"
+                                         IsChecked="{Binding Language, Converter={StaticResource EqualsParam}, ConverterParameter=zh-TW}"
+                                         Content="{Binding [lang_zh_tw], Source={x:Static svc:Loc.Instance}}" />
+                            <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="lang"
+                                         IsChecked="{Binding Language, Converter={StaticResource EqualsParam}, ConverterParameter=th}"
+                                         Content="{Binding [lang_th], Source={x:Static svc:Loc.Instance}}" />
+                            <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="lang"
+                                         IsChecked="{Binding Language, Converter={StaticResource EqualsParam}, ConverterParameter=my}"
+                                         Content="{Binding [lang_my], Source={x:Static svc:Loc.Instance}}" />
                         </WrapPanel>
                     </views:SettingsCard.Footer>
                 </views:SettingsCard>

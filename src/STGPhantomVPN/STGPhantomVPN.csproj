@@ -21,7 +21,7 @@
     <Prefer32Bit>false</Prefer32Bit>
     <Nullable>disable</Nullable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
-    <SatelliteResourceLanguages>vi;zh-CN;km</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>vi;zh-CN;km;ja;ko;zh-TW;th;my</SatelliteResourceLanguages>
   </PropertyGroup>
 
   <ItemGroup>
@@ -48,8 +48,13 @@
     <None Update="Assets\vpngate_fallback.csv" CopyToOutputDirectory="PreserveNewest" />
     <EmbeddedResource Update="Resources\Strings.resx" LogicalName="STGPhantomVPN.Resources.Strings.resources" />
     <EmbeddedResource Update="Resources\Strings.vi.resx" LogicalName="STGPhantomVPN.Resources.Strings.vi.resources" />
-    <!-- zh-CN and km are machine-assisted drafts; they need review by native speakers before release. -->
+    <!-- zh-CN, km, ja, ko, zh-TW, th, and my are machine-assisted drafts; review with native speakers before release. -->
     <EmbeddedResource Update="Resources\Strings.zh-CN.resx" LogicalName="STGPhantomVPN.Resources.Strings.zh-CN.resources" />
     <EmbeddedResource Update="Resources\Strings.km.resx" LogicalName="STGPhantomVPN.Resources.Strings.km.resources" />
+    <EmbeddedResource Update="Resources\Strings.ja.resx" LogicalName="STGPhantomVPN.Resources.Strings.ja.resources" />
+    <EmbeddedResource Update="Resources\Strings.ko.resx" LogicalName="STGPhantomVPN.Resources.Strings.ko.resources" />
+    <EmbeddedResource Update="Resources\Strings.zh-TW.resx" LogicalName="STGPhantomVPN.Resources.Strings.zh-TW.resources" />
+    <EmbeddedResource Update="Resources\Strings.th.resx" LogicalName="STGPhantomVPN.Resources.Strings.th.resources" />
+    <EmbeddedResource Update="Resources\Strings.my.resx" LogicalName="STGPhantomVPN.Resources.Strings.my.resources" />
   </ItemGroup>
 </Project>

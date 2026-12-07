@@ -1,0 +1,633 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="app_name" xml:space="preserve">
+    <value>STG Phantom VPN</value>
+  </data>
+  <data name="credits" xml:space="preserve">
+    <value>ออกแบบโดย TaiNT13@PNC STG</value>
+  </data>
+  <data name="nav_home" xml:space="preserve">
+    <value>บ้าน</value>
+  </data>
+  <data name="nav_servers" xml:space="preserve">
+    <value>เซิร์ฟเวอร์</value>
+  </data>
+  <data name="nav_settings" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="status_connected" xml:space="preserve">
+    <value>เชื่อมต่อแล้ว</value>
+  </data>
+  <data name="status_not_connected" xml:space="preserve">
+    <value>ไม่ได้เชื่อมต่อ</value>
+  </data>
+  <data name="status_connecting" xml:space="preserve">
+    <value>กำลังเชื่อมต่อ</value>
+  </data>
+  <data name="status_disconnecting" xml:space="preserve">
+    <value>กำลังตัดการเชื่อมต่อ</value>
+  </data>
+  <data name="status_server_refused" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ปฏิเสธการเชื่อมต่อ</value>
+  </data>
+  <data name="status_error" xml:space="preserve">
+    <value>เกิดข้อผิดพลาด</value>
+  </data>
+  <data name="subtitle_connected" xml:space="preserve">
+    <value>คุณเชื่อมต่อกับเซิร์ฟเวอร์ VPNGate สาธารณะ</value>
+  </data>
+  <data name="subtitle_ready" xml:space="preserve">
+    <value>พร้อมเชื่อมต่อ</value>
+  </data>
+  <data name="subtitle_connecting" xml:space="preserve">
+    <value>กำลังสร้างการเชื่อมต่อ...</value>
+  </data>
+  <data name="subtitle_disconnecting" xml:space="preserve">
+    <value>กำลังปิดอุโมงค์...</value>
+  </data>
+  <data name="no_server" xml:space="preserve">
+    <value>ไม่มีเซิร์ฟเวอร์</value>
+  </data>
+  <data name="tap_to_choose" xml:space="preserve">
+    <value>คลิกเพื่อเลือก</value>
+  </data>
+  <data name="connection_time" xml:space="preserve">
+    <value>เวลาเชื่อมต่อ</value>
+  </data>
+  <data name="data_transferred" xml:space="preserve">
+    <value>ถ่ายโอนข้อมูลแล้ว</value>
+  </data>
+  <data name="download_speed" xml:space="preserve">
+    <value>ดาวน์โหลด</value>
+  </data>
+  <data name="upload_speed" xml:space="preserve">
+    <value>อัปโหลด</value>
+  </data>
+  <data name="connect" xml:space="preserve">
+    <value>เชื่อมต่อ</value>
+  </data>
+  <data name="disconnect" xml:space="preserve">
+    <value>ตัดการเชื่อมต่อ</value>
+  </data>
+  <data name="connecting_ellipsis" xml:space="preserve">
+    <value>กำลังเชื่อมต่อ...</value>
+  </data>
+  <data name="servers_title" xml:space="preserve">
+    <value>เซิร์ฟเวอร์</value>
+  </data>
+  <data name="servers_subtitle" xml:space="preserve">
+    <value>รายการไม่สมบูรณ์ เนื่องจากวิธีการทำงานของ VPNGate</value>
+  </data>
+  <data name="servers_refresh" xml:space="preserve">
+    <value>อัปเดต</value>
+  </data>
+  <data name="search_hint" xml:space="preserve">
+    <value>ค้นหาประเทศ, โฮสต์, IP...</value>
+  </data>
+  <data name="sort_score" xml:space="preserve">
+    <value>คะแนน</value>
+  </data>
+  <data name="sort_ping" xml:space="preserve">
+    <value>ปิง</value>
+  </data>
+  <data name="sort_speed" xml:space="preserve">
+    <value>ความเร็ว</value>
+  </data>
+  <data name="sort_country" xml:space="preserve">
+    <value>ประเทศ</value>
+  </data>
+  <data name="servers_count" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ {0}</value>
+  </data>
+  <data name="no_servers" xml:space="preserve">
+    <value>ไม่มีเซิร์ฟเวอร์ คลิกอัปเดตเพื่อรีเฟรชรายการ VPNGate</value>
+  </data>
+  <data name="volunteer_disclaimer" xml:space="preserve">
+    <value>เซิร์ฟเวอร์บางแห่งอาจออฟไลน์เนื่องจากเป็นเซิร์ฟเวอร์ VPN สาธารณะที่ดำเนินการโดยอาสาสมัคร</value>
+  </data>
+  <data name="error_select_server" xml:space="preserve">
+    <value>โปรดเลือกเซิร์ฟเวอร์ก่อน</value>
+  </data>
+  <data name="error_invalid_config" xml:space="preserve">
+    <value>การกำหนดค่า OpenVPN ไม่ถูกต้อง</value>
+  </data>
+  <data name="error_connect_failed" xml:space="preserve">
+    <value>การเชื่อมต่อล้มเหลว</value>
+  </data>
+  <data name="error_auth_failed" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ขอบัญชีและปฏิเสธบัญชี VPNGate vpn/vpn เลือกเซิร์ฟเวอร์อื่น</value>
+  </data>
+  <data name="error_openvpn_missing" xml:space="preserve">
+    <value>ไม่ได้ติดตั้ง OpenVPN 2.6 ติดตั้งจากแท็บหน้าแรก จากนั้นลองอีกครั้ง</value>
+  </data>
+  <data name="error_driver_missing" xml:space="preserve">
+    <value>ไม่มีอะแดปเตอร์เครือข่าย VPN ที่ใช้งานได้ (TAP-Windows6 / Wintun / ovpn-dco) ติดตั้ง OpenVPN อีกครั้งพร้อมไดรเวอร์</value>
+  </data>
+  <data name="error_service_missing" xml:space="preserve">
+    <value>OpenVPN Interactive Service ไม่ทำงาน ติดตั้ง OpenVPN ใหม่จากแท็บหน้าแรกหรือเริ่มบริการ "OpenVPNServiceInteractive"</value>
+  </data>
+  <data name="error_connection_lost" xml:space="preserve">
+    <value>การเชื่อมต่อ VPN ขาดหายไป เชื่อมต่ออีกครั้งหรือเลือกเซิร์ฟเวอร์อื่น</value>
+  </data>
+  <data name="error_load_servers" xml:space="preserve">
+    <value>ไม่สามารถโหลดเซิร์ฟเวอร์ VPNGate</value>
+  </data>
+  <data name="error_load_servers_timeout" xml:space="preserve">
+    <value>หมดเวลาโหลดเซิร์ฟเวอร์ VPNGate ตรวจสอบการเชื่อมต่อของคุณแล้วคลิกอัปเดต</value>
+  </data>
+  <data name="refreshing_servers_before_connect" xml:space="preserve">
+    <value>กำลังรีเฟรชรายการเซิร์ฟเวอร์ก่อนเชื่อมต่อ...</value>
+  </data>
+  <data name="connect_timeout_title" xml:space="preserve">
+    <value>การเชื่อมต่อหมดเวลา</value>
+  </data>
+  <data name="connect_timeout_message" xml:space="preserve">
+    <value>ไม่สามารถเชื่อมต่อกับ {0} ภายใน {1} วินาที เซิร์ฟเวอร์อาจโอเวอร์โหลดหรือถูกบล็อกบนเครือข่ายของคุณ ลองเชื่อมต่อผ่านเซิร์ฟเวอร์อื่น</value>
+  </data>
+  <data name="connect_timeout_another" xml:space="preserve">
+    <value>ลองเซิร์ฟเวอร์อื่น</value>
+  </data>
+  <data name="connect_timeout_server_list" xml:space="preserve">
+    <value>รายการเซิร์ฟเวอร์</value>
+  </data>
+  <data name="cancel_action" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="connect_timeout_no_other" xml:space="preserve">
+    <value>ไม่มีเซิร์ฟเวอร์อื่นที่พร้อมใช้งาน รีเฟรชรายการเซิร์ฟเวอร์แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="openvpn_card_title" xml:space="preserve">
+    <value>จำเป็นต้องมี OpenVPN</value>
+  </data>
+  <data name="openvpn_card_body" xml:space="preserve">
+    <value>STG Phantom VPN ใช้ไคลเอนต์ OpenVPN Community 2.6 อย่างเป็นทางการและไดรเวอร์เครือข่าย (TAP-Windows6, Wintun, ovpn-dco) ตัวติดตั้งถูกดาวน์โหลดจาก openvpn.net และตรวจสอบกับ SHA-256 ก่อนที่จะรัน</value>
+  </data>
+  <data name="openvpn_install" xml:space="preserve">
+    <value>ติดตั้ง OpenVPN {0}</value>
+  </data>
+  <data name="installing" xml:space="preserve">
+    <value>กำลังติดตั้ง...</value>
+  </data>
+  <data name="downloading" xml:space="preserve">
+    <value>กำลังดาวน์โหลด… {0}%</value>
+  </data>
+  <data name="install_download_failed" xml:space="preserve">
+    <value>การดาวน์โหลดล้มเหลว ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="install_hash_mismatch" xml:space="preserve">
+    <value>โปรแกรมติดตั้งที่ดาวน์โหลดไม่ตรงกับ SHA-256 ที่คาดไว้และถูกลบไปแล้ว</value>
+  </data>
+  <data name="install_msi_failed" xml:space="preserve">
+    <value>โปรแกรมติดตั้งไม่เสร็จสิ้น ลองอีกครั้งหรือติดตั้งด้วยตนเอง</value>
+  </data>
+  <data name="install_uac_declined" xml:space="preserve">
+    <value>ไม่ได้รับอนุญาตจากผู้ดูแลระบบ ดังนั้นจึงไม่มีการติดตั้งอะไรเลย</value>
+  </data>
+  <data name="install_done" xml:space="preserve">
+    <value>ติดตั้งสำเร็จแล้ว</value>
+  </data>
+  <data name="openvpn_found" xml:space="preserve">
+    <value>โอเพ่น VPN: {0}</value>
+  </data>
+  <data name="openvpn_not_found" xml:space="preserve">
+    <value>OpenVPN: ไม่ได้ติดตั้ง</value>
+  </data>
+  <data name="settings_title" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="appearance" xml:space="preserve">
+    <value>ลักษณะที่ปรากฏ</value>
+  </data>
+  <data name="theme" xml:space="preserve">
+    <value>ธีม</value>
+  </data>
+  <data name="theme_system" xml:space="preserve">
+    <value>ติดตามระบบ</value>
+  </data>
+  <data name="theme_light" xml:space="preserve">
+    <value>เบา</value>
+  </data>
+  <data name="theme_dark" xml:space="preserve">
+    <value>มืด</value>
+  </data>
+  <data name="language" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="lang_vi" xml:space="preserve">
+    <value>เตียงเวียต</value>
+  </data>
+  <data name="lang_en" xml:space="preserve">
+    <value>อังกฤษ</value>
+  </data>
+  <data name="lang_zh_cn" xml:space="preserve">
+    <value>简体中文</value>
+  </data>
+  <data name="lang_km" xml:space="preserve">
+    <value>ดี</value>
+  </data>
+  <data name="connection_section" xml:space="preserve">
+    <value>การเชื่อมต่อ</value>
+  </data>
+  <data name="allow_local_lan" xml:space="preserve">
+    <value>อนุญาตเครือข่ายท้องถิ่น (LAN)</value>
+  </data>
+  <data name="allow_local_lan_summary" xml:space="preserve">
+    <value>เมื่อเปิด อุปกรณ์บนเครือข่ายท้องถิ่นของคุณ (เครื่องพิมพ์ NAS ฯลฯ) ยังคงสามารถเข้าถึงได้ในขณะที่เชื่อมต่อ VPN นำไปใช้ในการเชื่อมต่อครั้งถัดไป</value>
+  </data>
+  <data name="block_dns" xml:space="preserve">
+    <value>บล็อก DNS นอกอุโมงค์</value>
+  </data>
+  <data name="block_dns_summary" xml:space="preserve">
+    <value>ป้องกันการรั่วไหลของ DNS ขณะเชื่อมต่อ ปิดหากเว็บไซต์หยุดแก้ไขบนเซิร์ฟเวอร์บางเครื่อง</value>
+  </data>
+  <data name="about" xml:space="preserve">
+    <value>เกี่ยวกับ</value>
+  </data>
+  <data name="about_version" xml:space="preserve">
+    <value>เวอร์ชัน {0}</value>
+  </data>
+  <data name="vpn_engine" xml:space="preserve">
+    <value>เครื่องยนต์ VPN</value>
+  </data>
+  <data name="vpn_engine_body" xml:space="preserve">
+    <value>ใช้ไคลเอนต์ OpenVPN Community 2.6 อย่างเป็นทางการผ่าน OpenVPN Interactive Service ดังนั้นแอปจึงทำงานโดยไม่มีสิทธิ์ของผู้ดูแลระบบ โปรไฟล์ VPNGate จะถูกกรองก่อนใช้งาน: สคริปต์ ปลั๊กอิน การจัดการ และคำสั่งไฟล์จะถูกลบออก และ OpenVPN ทำงานด้วย --script-security 1 บนอะแดปเตอร์ TAP-Windows6</value>
+  </data>
+  <data name="privacy_note" xml:space="preserve">
+    <value>หมายเหตุความเป็นส่วนตัว</value>
+  </data>
+  <data name="privacy_note_body" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ VPNGate เป็น VPN สาธารณะ อย่าใช้สำหรับการรับส่งข้อมูลที่มีความละเอียดอ่อน การรับส่งข้อมูลอาจถูกบันทึกโดยผู้ให้บริการ VPN สาธารณะ</value>
+  </data>
+  <data name="credits_heading" xml:space="preserve">
+    <value>เครดิต</value>
+  </data>
+  <data name="credit_designer" xml:space="preserve">
+    <value>ออกแบบโดย TaiNT13@PNC STG</value>
+  </data>
+  <data name="credit_vpngate" xml:space="preserve">
+    <value>ประตู VPN: รายการ VPN สาธารณะ (vpngate.net)</value>
+  </data>
+  <data name="credit_openvpn" xml:space="preserve">
+    <value>ใช้ OpenVPN® Community 2.6 (GPLv2) ติดตั้งจาก openvpn.net ที่มา: github.com/OpenVPN/openvpn/tree/v2.6.23</value>
+  </data>
+  <data name="open_licenses" xml:space="preserve">
+    <value>เปิดโฟลเดอร์ใบอนุญาต</value>
+  </data>
+  <data name="credit_flags" xml:space="preserve">
+    <value>ธงประเทศ: ไอคอนรูปธง โดย Panayiotis Lipiridis (MIT)</value>
+  </data>
+  <data name="feedback_hint" xml:space="preserve">
+    <value>คลิกเพื่อส่งข้อเสนอแนะทางอีเมล</value>
+  </data>
+  <data name="feedback_mail_subject" xml:space="preserve">
+    <value>ข้อเสนอแนะ STG Phantom VPN</value>
+  </data>
+  <data name="open_logs" xml:space="preserve">
+    <value>เปิดโฟลเดอร์บันทึก</value>
+  </data>
+  <data name="tap_dialog_title" xml:space="preserve">
+    <value>ต้องใช้ไดรเวอร์ TAP-Windows6</value>
+  </data>
+  <data name="tap_body_missing" xml:space="preserve">
+    <value>ติดตั้ง OpenVPN แล้ว แต่ไดรเวอร์เครือข่าย TAP-Windows6 ที่เซิร์ฟเวอร์ VPNGate ต้องการหายไป STG Phantom VPN สามารถเพิ่มได้จากตัวติดตั้ง OpenVPN {0} อย่างเป็นทางการ ซึ่งได้รับการตรวจสอบด้วย SHA-256 และลายเซ็น OpenVPN Inc. ก่อนที่จะรัน Windows จะขออนุญาตผู้ดูแลระบบหนึ่งครั้ง</value>
+  </data>
+  <data name="tap_body_create" xml:space="preserve">
+    <value>ติดตั้งไดรเวอร์ TAP-Windows6 แล้ว แต่ไม่มีอะแดปเตอร์เครือข่าย TAP-Windows6 STG Phantom VPN สามารถสร้างได้ด้วยเครื่องมือ tapctl ที่ลงนามของ OpenVPN Windows จะขออนุญาตผู้ดูแลระบบหนึ่งครั้ง</value>
+  </data>
+  <data name="tap_body_inactive" xml:space="preserve">
+    <value>มีอะแดปเตอร์เครือข่าย TAP-Windows6 แต่ถูกปิดใช้งานหรือไม่พร้อมใช้งาน เปิดใช้งานในแผงควบคุม &gt; การเชื่อมต่อเครือข่าย หรือให้ STG Phantom VPN สร้างอะแดปเตอร์ใหม่ Windows จะขออนุญาตผู้ดูแลระบบหนึ่งครั้ง</value>
+  </data>
+  <data name="tap_install_action" xml:space="preserve">
+    <value>ติดตั้งไดรเวอร์</value>
+  </data>
+  <data name="tap_create_action" xml:space="preserve">
+    <value>สร้างอะแดปเตอร์</value>
+  </data>
+  <data name="tap_later_action" xml:space="preserve">
+    <value>ไม่ใช่ตอนนี้</value>
+  </data>
+  <data name="tap_confirm_question" xml:space="preserve">
+    <value>อนุญาตให้ STG Phantom VPN ติดตั้งตอนนี้หรือไม่</value>
+  </data>
+  <data name="tap_later_note" xml:space="preserve">
+    <value>หากคุณเลือก ไม่ใช่ตอนนี้ จะไม่มีการติดตั้งใดๆ ไว้ และแอปจะถามอีกครั้งเมื่อคุณเชื่อมต่อกับเซิร์ฟเวอร์ VPNGate เท่านั้น</value>
+  </data>
+  <data name="close_action" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="tap_ready_title" xml:space="preserve">
+    <value>TAP-Windows6 พร้อมแล้ว</value>
+  </data>
+  <data name="tap_ready_body" xml:space="preserve">
+    <value>ติดตั้งไดรเวอร์และอะแดปเตอร์เครือข่ายแล้ว คุณสามารถเชื่อมต่อได้ทันที</value>
+  </data>
+  <data name="tap_still_missing" xml:space="preserve">
+    <value>TAP-Windows6 ยังไม่พร้อมใช้งาน รีสตาร์ท Windows แล้วลองอีกครั้ง หากยังคงอยู่ ให้เปิดการตั้งค่า &gt; แอป &gt; OpenVPN &gt; แก้ไข เปิดใช้งาน TAP-Windows6 และตรวจสอบบันทึก</value>
+  </data>
+  <data name="install_openvpn_newer" xml:space="preserve">
+    <value>มีการติดตั้ง OpenVPN ที่ใหม่กว่าไว้แล้ว ดังนั้นตัวติดตั้งแบบรวมจึงไม่สามารถเปลี่ยนได้ เปิดการตั้งค่า &gt; แอป &gt; OpenVPN &gt; แก้ไข เปิดใช้งาน TAP-Windows6 จากนั้นลองอีกครั้ง</value>
+  </data>
+  <data name="tap_repairing" xml:space="preserve">
+    <value>กำลังตั้งค่า TAP-Windows6...</value>
+  </data>
+  <data name="tap_status_ready" xml:space="preserve">
+    <value>TAP-Windows6: พร้อมแล้ว</value>
+  </data>
+  <data name="tap_status_inactive" xml:space="preserve">
+    <value>TAP-Windows6: อะแดปเตอร์ถูกปิดใช้งานหรือไม่พร้อมใช้งาน</value>
+  </data>
+  <data name="tap_status_no_adapter" xml:space="preserve">
+    <value>TAP-Windows6: ติดตั้งไดรเวอร์แล้ว ไม่มีอะแดปเตอร์</value>
+  </data>
+  <data name="tap_status_missing" xml:space="preserve">
+    <value>TAP-Windows6: ไม่ได้ติดตั้ง</value>
+  </data>
+  <data name="system_section" xml:space="preserve">
+    <value>ระบบ</value>
+  </data>
+  <data name="about_os" xml:space="preserve">
+    <value>ตรวจพบ: {0}</value>
+  </data>
+  <data name="prereq_title" xml:space="preserve">
+    <value>จำเป็นต้องมีการอัพเดต Windows</value>
+  </data>
+  <data name="prereq_warn_title" xml:space="preserve">
+    <value>ใบรับรองหลักหายไป</value>
+  </data>
+  <data name="prereq_body" xml:space="preserve">
+    <value>ไม่สามารถติดตั้งหรือใช้งาน OpenVPN บนพีซีเครื่องนี้ได้จนกว่าจะติดตั้งการอัปเดตของ Microsoft ด้านล่างนี้ ติดตั้ง รีสตาร์ท Windows จากนั้นกดตรวจสอบอีกครั้ง</value>
+  </data>
+  <data name="prereq_kb2999226" xml:space="preserve">
+    <value>Universal C Runtime ที่จำเป็นสำหรับ OpenVPN และ OpenSSL</value>
+  </data>
+  <data name="prereq_kb4474419" xml:space="preserve">
+    <value>รองรับการลงนามโค้ด SHA-2 จำเป็นในการโหลดไดรเวอร์เครือข่าย TAP-Windows6</value>
+  </data>
+  <data name="prereq_kb4019990" xml:space="preserve">
+    <value>D3DCompiler_47 จำเป็นโดย .NET Framework 4.8 บน Windows 7</value>
+  </data>
+  <data name="prereq_open_catalog" xml:space="preserve">
+    <value>เปิดแค็ตตาล็อก Microsoft Update</value>
+  </data>
+  <data name="prereq_roots_missing" xml:space="preserve">
+    <value>ใบรับรองหลักเหล่านี้ยังไม่อยู่ในที่เก็บใบรับรอง Windows: {0} โดยปกติ Windows จะดาวน์โหลดโดยอัตโนมัติเมื่อจำเป็นครั้งแรก หากการดาวน์โหลดหรือการเชื่อมต่อล้มเหลวโดยมีข้อผิดพลาดของใบรับรอง ให้ติดตั้งการอัปเดตใบรับรองหลักล่าสุดจาก Windows Update แล้วลองอีกครั้ง</value>
+  </data>
+  <data name="prereq_roots_policy" xml:space="preserve">
+    <value>การอัปเดตใบรับรองหลักอัตโนมัติจะถูกปิดตามนโยบายบนพีซีเครื่องนี้ ดังนั้นจึงต้องติดตั้งใบรับรองเหล่านี้ด้วยตนเอง</value>
+  </data>
+  <data name="prereq_recheck" xml:space="preserve">
+    <value>ตรวจสอบอีกครั้ง</value>
+  </data>
+  <data name="prereq_checking" xml:space="preserve">
+    <value>กำลังตรวจสอบ...</value>
+  </data>
+  <data name="prereq_still_missing" xml:space="preserve">
+    <value>ยังคงหายไป: {0} การอัปเดตบางอย่างจะมีผลหลังจากรีสตาร์ท Windows เท่านั้น</value>
+  </data>
+  <data name="prereq_all_ok" xml:space="preserve">
+    <value>ติดตั้งการอัปเดต Windows ที่จำเป็นทั้งหมดแล้ว</value>
+  </data>
+  <data name="prereq_blocked_notice" xml:space="preserve">
+    <value>ติดตั้งการอัปเดต Windows ที่จำเป็นก่อนใช้ OpenVPN</value>
+  </data>
+  <data name="prereq_show" xml:space="preserve">
+    <value>ดูการอัปเดตที่จำเป็น</value>
+  </data>
+  <data name="tray_open" xml:space="preserve">
+    <value>เปิด STG Phantom VPN</value>
+  </data>
+  <data name="tray_connect" xml:space="preserve">
+    <value>เชื่อมต่อ</value>
+  </data>
+  <data name="tray_disconnect" xml:space="preserve">
+    <value>ตัดการเชื่อมต่อ</value>
+  </data>
+  <data name="tray_exit" xml:space="preserve">
+    <value>ออก</value>
+  </data>
+  <data name="tray_hint_title" xml:space="preserve">
+    <value>STG Phantom VPN ยังคงทำงานอยู่</value>
+  </data>
+  <data name="tray_hint_body" xml:space="preserve">
+    <value>แอปยังคงทำงานในพื้นที่แจ้งเตือนและ VPN ของคุณยังคงเชื่อมต่ออยู่ คลิกที่ไอคอนเพื่อเปิด หรือคลิกขวาแล้วเลือกออกเพื่อออก</value>
+  </data>
+  <data name="exit_confirm_body" xml:space="preserve">
+    <value>VPN ยังคงเชื่อมต่ออยู่ ตัดการเชื่อมต่อและออกจาก STG Phantom VPN หรือไม่</value>
+  </data>
+  <data name="minimize_to_tray" xml:space="preserve">
+    <value>ย่อเล็กสุดไปที่ถาดระบบเมื่อปิด</value>
+  </data>
+  <data name="minimize_to_tray_summary" xml:space="preserve">
+    <value>การปิดหน้าต่างจะทำให้แอปและ VPN ทำงานในพื้นที่แจ้งเตือน ปิดเพื่อออกเมื่อปิดหน้าต่าง</value>
+  </data>
+  <data name="dns_label" xml:space="preserve">
+    <value>DNS ขณะเชื่อมต่อ</value>
+  </data>
+  <data name="dns_summary" xml:space="preserve">
+    <value>เลือกผู้ที่ตอบการค้นหา DNS ในขณะที่เปิด VPN ตัวแก้ไขสาธารณะสามารถทำงานได้เร็วขึ้นหรือกรองโฆษณาและมัลแวร์</value>
+  </data>
+  <data name="dns_server_default" xml:space="preserve">
+    <value>DNS เซิร์ฟเวอร์ VPN (ค่าเริ่มต้น)</value>
+  </data>
+  <data name="dns_server_default_detail" xml:space="preserve">
+    <value>ใช้ DNS ที่เซิร์ฟเวอร์ VPNGate มอบให้</value>
+  </data>
+  <data name="dns_custom" xml:space="preserve">
+    <value>กำหนดเอง</value>
+  </data>
+  <data name="dns_custom_detail" xml:space="preserve">
+    <value>ป้อนที่อยู่ IPv4 ของคุณเอง</value>
+  </data>
+  <data name="dns_primary" xml:space="preserve">
+    <value>DNS หลัก</value>
+  </data>
+  <data name="dns_secondary" xml:space="preserve">
+    <value>DNS รอง (ไม่จำเป็น)</value>
+  </data>
+  <data name="dns_invalid" xml:space="preserve">
+    <value>ไม่ใช่ที่อยู่ IPv4 สาธารณะที่ถูกต้อง เช่น 1.1.1.1 ไม่สามารถใช้ที่อยู่ส่วนตัวและท้องถิ่นได้</value>
+  </data>
+  <data name="dns_custom_required" xml:space="preserve">
+    <value>ป้อน DNS หลัก จนกว่าจะถึงตอนนั้น DNS ของเซิร์ฟเวอร์จะถูกนำมาใช้</value>
+  </data>
+  <data name="dns_block_note" xml:space="preserve">
+    <value>ด้วย DNS ของคุณเอง DNS ที่อยู่นอกอุโมงค์จะถูกบล็อกเสมอ ดังนั้นการค้นหาจึงไม่รั่วไหล</value>
+  </data>
+  <data name="settings_apply_next" xml:space="preserve">
+    <value>เชื่อมต่อแล้ว: การตั้งค่าการเชื่อมต่อใหม่จะมีผลในครั้งถัดไปที่คุณเชื่อมต่อ</value>
+  </data>
+  <data name="reconnect_now" xml:space="preserve">
+    <value>เชื่อมต่อใหม่ทันที</value>
+  </data>
+  <data name="credit_dns" xml:space="preserve">
+    <value>โลโก้ผู้ให้บริการ DNS: Cloudflare, Google, Quad9, OpenDNS (Cisco) และ AdGuard เป็นเครื่องหมายการค้าของเจ้าของ</value>
+  </data>
+  <data name="error_server_refused" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ {0} ปฏิเสธการเชื่อมต่อ (AUTH_FAILED) นี่เป็นปัญหาฝั่งเซิร์ฟเวอร์ VPNGate (โอเวอร์โหลดหรืออยู่นอกที่อยู่) ไม่ใช่รหัสผ่านหรือการตั้งค่าของคุณ เลือกเซิร์ฟเวอร์อื่น</value>
+  </data>
+  <data name="auto_next_server_note" xml:space="preserve">
+    <value>{0} ปฏิเสธการเชื่อมต่อ กำลังพยายาม {1}...</value>
+  </data>
+  <data name="connect_timeout_message_network" xml:space="preserve">
+    <value>ไม่มีการตอบกลับจากเซิร์ฟเวอร์ {0} ภายใน {1} วินาที เซิร์ฟเวอร์อาจออฟไลน์หรือโอเวอร์โหลด หรือพอร์ตถูกบล็อกบนเครือข่ายของคุณ ลองเซิร์ฟเวอร์อื่น</value>
+  </data>
+  <data name="connect_timeout_message_handshake" xml:space="preserve">
+    <value>เซิร์ฟเวอร์ {0} ตอบกลับแต่ตั้งค่าเซสชันไม่เสร็จภายใน {1} วินาที มันอาจจะโอเวอร์โหลด ลองเซิร์ฟเวอร์อื่น</value>
+  </data>
+  <data name="connect_timeout_message_adapter" xml:space="preserve">
+    <value>เชื่อมต่อกับเซิร์ฟเวอร์ {0} แต่อะแด็ปเตอร์ TAP ไม่ได้รับที่อยู่ IP ภายใน {1} วินาที ลองใช้เซิร์ฟเวอร์อื่น หากสิ่งนี้เกิดขึ้นกับทุกเซิร์ฟเวอร์ ให้เปิดบันทึกและตรวจสอบไดรเวอร์ TAP-Windows6</value>
+  </data>
+  <data name="show_logs" xml:space="preserve">
+    <value>ดูบันทึก</value>
+  </data>
+  <data name="log_viewer_title" xml:space="preserve">
+    <value>บันทึกการเชื่อมต่อ</value>
+  </data>
+  <data name="log_viewer_file" xml:space="preserve">
+    <value>ไฟล์บันทึก</value>
+  </data>
+  <data name="log_kind_app" xml:space="preserve">
+    <value>แอพ</value>
+  </data>
+  <data name="log_refresh" xml:space="preserve">
+    <value>รีเฟรช</value>
+  </data>
+  <data name="log_copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="log_copied" xml:space="preserve">
+    <value>คัดลอกบันทึกไปยังคลิปบอร์ดแล้ว</value>
+  </data>
+  <data name="log_copy_failed" xml:space="preserve">
+    <value>ไม่สามารถคัดลอก: {0}</value>
+  </data>
+  <data name="log_open_folder" xml:space="preserve">
+    <value>เปิดโฟลเดอร์บันทึก</value>
+  </data>
+  <data name="log_empty" xml:space="preserve">
+    <value>ยังไม่มีบันทึก</value>
+  </data>
+  <data name="log_truncated" xml:space="preserve">
+    <value>ไฟล์ขนาดใหญ่: แสดงเฉพาะ {0} สุดท้ายเท่านั้น เปิดโฟลเดอร์บันทึกเพื่อดูทั้งหมด</value>
+  </data>
+  <data name="log_read_failed" xml:space="preserve">
+    <value>ไม่สามารถอ่านไฟล์บันทึก: {0}</value>
+  </data>
+  <data name="block_ipv6" xml:space="preserve">
+    <value>บล็อกการรั่วไหลของ IPv6</value>
+  </data>
+  <data name="block_ipv6_summary" xml:space="preserve">
+    <value>VPNGate เป็น IPv4 เท่านั้น เมื่อเปิด การเชื่อมต่อ IPv6 ทั้งหมดจะถูกบล็อกในขณะที่เชื่อมต่อ VPN ดังนั้น IP จริงของคุณจะไม่รั่วไหลผ่าน IPv6 ลบออกเมื่อตัดการเชื่อมต่อหรือออกจากแอป เซสชันที่เชื่อมโยงจะใช้บล็อก Windows Firewall (WFP) ซึ่งจะขอสิทธิ์ผู้ดูแลระบบ (UAC) หนึ่งครั้งต่อการเรียกใช้แอป</value>
+  </data>
+  <data name="kill_switch" xml:space="preserve">
+    <value>ฆ่าสวิตช์</value>
+  </data>
+  <data name="kill_switch_summary" xml:space="preserve">
+    <value>อินเทอร์เน็ตยังคงใช้งานได้ในขณะที่ไม่ได้เชื่อมต่อ VPN Kill Switch จะเปิดใช้งานก่อนการเชื่อมต่อครั้งถัดไปหรือการเชื่อมต่อใหม่ และบล็อกแอปทั้งหมดไม่ให้ส่งการรับส่งข้อมูลนอกอุโมงค์ VPN ยกเว้นไปยังเซิร์ฟเวอร์ VPN หากอุโมงค์ลดลงกะทันหัน การจราจรจะยังคงถูกบล็อกจนกว่าคุณจะเชื่อมต่อใหม่หรือปิดฟีเจอร์นี้ การยกเลิกการเชื่อมต่อด้วยตนเองจะคืนค่าอินเทอร์เน็ต หากคุณเปิดใช้งานในระหว่างเซสชัน VPN ให้เชื่อมต่อใหม่เพื่อใช้งาน การรับส่งข้อมูล LAN ภายในยังได้รับอนุญาตเมื่ออนุญาต Local LAN เปิดอยู่ Windows ขอสิทธิ์ผู้ดูแลระบบ (UAC) ตัวกรองชั่วคราวจะถูกลบออกเมื่อ STG Phantom VPN ออก</value>
+  </data>
+  <data name="kill_switch_disconnect_blocked" xml:space="preserve">
+    <value>ไม่สามารถยืนยันได้ว่า Kill Switch ทำงานอยู่ ดังนั้นการเชื่อมต่อ VPN ในปัจจุบันจึงยังคงทำงานอยู่</value>
+  </data>
+  <data name="ip_real" xml:space="preserve">
+    <value>ไอพีจริง</value>
+  </data>
+  <data name="ip_vpn" xml:space="preserve">
+    <value>วีพีพีเอ็น ไอพี</value>
+  </data>
+  <data name="ip_check" xml:space="preserve">
+    <value>ตรวจสอบไอพี</value>
+  </data>
+  <data name="ip_copy" xml:space="preserve">
+    <value>คัดลอกไอพี</value>
+  </data>
+  <data name="ip_checking_short" xml:space="preserve">
+    <value>กำลังตรวจสอบ...</value>
+  </data>
+  <data name="ip_status_checking" xml:space="preserve">
+    <value>กำลังตรวจสอบ IP สาธารณะ...</value>
+  </data>
+  <data name="ip_check_failed" xml:space="preserve">
+    <value>ไม่สามารถตรวจสอบ IP ได้ (ออฟไลน์หรือบริการตรวจสอบไม่ตอบ)</value>
+  </data>
+  <data name="ip_status_not_tunneled" xml:space="preserve">
+    <value>VPN IP เท่ากับ IP จริง: การรับส่งข้อมูลไม่ได้ผ่าน VPN</value>
+  </data>
+  <data name="ip_status_v6_leak" xml:space="preserve">
+    <value>IPv6 รั่วไหล: {0} ยังคงสามารถเข้าถึงได้ภายนอก VPN ตัดการเชื่อมต่อและเชื่อมต่ออีกครั้ง</value>
+  </data>
+  <data name="ip_status_v6_leak_off" xml:space="preserve">
+    <value>IPv6 รั่วไหล: {0} ข้าม VPN เปิด "บล็อกการรั่วไหลของ IPv6" ในการตั้งค่า</value>
+  </data>
+  <data name="ip_status_ok_server" xml:space="preserve">
+    <value>การรับส่งข้อมูลผ่าน VPN (ตรงกับ IP ของเซิร์ฟเวอร์) ไม่มีการรั่วไหลของ IPv6</value>
+  </data>
+  <data name="ip_status_ok" xml:space="preserve">
+    <value>การรับส่งข้อมูลผ่าน VPN (แตกต่างจาก IP จริง) ไม่มีการรั่วไหลของ IPv6</value>
+  </data>
+  <data name="log_clear" xml:space="preserve">
+    <value>ล้างบันทึก</value>
+  </data>
+  <data name="log_clear_title" xml:space="preserve">
+    <value>ล้างบันทึก</value>
+  </data>
+  <data name="log_clear_confirm" xml:space="preserve">
+    <value>ลบแอพและบันทึก OpenVPN ทั้งหมดใช่ไหม สิ่งนี้ไม่สามารถยกเลิกได้</value>
+  </data>
+  <data name="log_clear_active_note" xml:space="preserve">
+    <value>บันทึกของการเชื่อมต่อที่ทำงานอยู่จะว่างเปล่าแทนที่จะถูกลบ</value>
+  </data>
+  <data name="log_cleared" xml:space="preserve">
+    <value>ล้างไฟล์บันทึก {0} แล้ว</value>
+  </data>
+  <data name="log_clear_failed" xml:space="preserve">
+    <value>ไม่สามารถลบไฟล์ {0} ได้</value>
+  </data>
+  <data name="caption_minimize" xml:space="preserve">
+    <value>ย่อเล็กสุด</value>
+  </data>
+  <data name="caption_maximize" xml:space="preserve">
+    <value>ขยายใหญ่สุด</value>
+  </data>
+  <data name="caption_restore" xml:space="preserve">
+    <value>คืนค่า</value>
+  </data>
+  <data name="caption_close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="ip_section" xml:space="preserve">
+    <value>ที่อยู่ IP สาธารณะ</value>
+  </data>
+  <data name="logs_section" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="logs_section_summary" xml:space="preserve">
+    <value>บันทึกของแอปและ OpenVPN จะยังคงอยู่ในพีซีเครื่องนี้ และช่วยค้นหาสาเหตุที่การเชื่อมต่อล้มเหลว</value>
+  </data>
+  <data name="lang_ja" xml:space="preserve">
+    <value>ภาษาญี่ปุ่น</value>
+  </data>
+  <data name="lang_ko" xml:space="preserve">
+    <value>ภาษาเกาหลี</value>
+  </data>
+  <data name="lang_zh_tw" xml:space="preserve">
+    <value>ภาษาจีนตัวเต็ม</value>
+  </data>
+  <data name="lang_th" xml:space="preserve">
+    <value>ภาษาไทย</value>
+  </data>
+  <data name="lang_my" xml:space="preserve">
+    <value>ภาษาพม่า</value>
+  </data>
+</root>

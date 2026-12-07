@@ -70,7 +70,7 @@ mkdir -p "$PKG"
 cp "$BIN"/STGPhantomVPN.exe "$BIN"/STGPhantomVPN.exe.config "$PKG/"
 # No third-party DLLs since 1.0.10 (the Fluent theme is part of the exe); copy any that a future reference adds.
 compgen -G "$BIN/*.dll" >/dev/null && cp "$BIN"/*.dll "$PKG/"
-cp -r "$BIN/vi" "$BIN/zh-CN" "$BIN/km" "$BIN/Assets" "$PKG/"
+cp -r "$BIN/vi" "$BIN/zh-CN" "$BIN/km" "$BIN/ja" "$BIN/ko" "$BIN/zh-TW" "$BIN/th" "$BIN/my" "$BIN/Assets" "$PKG/"
 cp -r "$ROOT/licenses" "$PKG/licenses"
 cp "$ROOT/README.md" "$ROOT/README.vi.md" "$PKG/"
 
