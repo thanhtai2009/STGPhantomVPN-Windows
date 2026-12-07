@@ -1,6 +1,6 @@
 **English** | [Tiếng Việt](README.vi.md)
 
-# STG Phantom VPN for Windows - 1.2.2
+# STG Phantom VPN for Windows - 1.2.3
 
 <p align="center"><img src="assets/screenshots/home-en.png" alt="STG Phantom VPN - Home screen" width="720"></p>
 
@@ -24,7 +24,7 @@ A free VPN app for Windows that connects you to VPN Gate's public servers in jus
 
 ## Installation
 
-1. Download `STGPhantomVPN-Setup-1.2.2.exe` (recommended) or the portable `STGPhantomVPN-Windows-1.2.2.zip`.
+1. Download `STGPhantomVPN-Setup-1.2.3.exe` (recommended) or the portable `STGPhantomVPN-Windows-1.2.3.zip`.
 2. Run the installer and follow the steps. For the portable version, extract the whole folder and run `STGPhantomVPN.exe`.
 3. The app is not code-signed yet, so Windows SmartScreen may warn you. Compare the SHA-256 with the accompanying `.sha256` file, then choose **More info → Run anyway**.
 
