@@ -5,7 +5,7 @@
 ; AppDir is the same folder that goes into the portable zip (exe, DLLs, satellite folders, Assets, licenses).
 
 #ifndef AppVersion
-  #define AppVersion "1.2.3"
+  #define AppVersion "1.2.4"
 #endif
 #ifndef AppDir
   #error Define AppDir: the staged application folder.

@@ -1,6 +1,6 @@
 [English](README.md) | **Tiếng Việt**
 
-# STG Phantom VPN for Windows - 1.2.3
+# STG Phantom VPN for Windows - 1.2.4
 
 <p align="center"><img src="assets/screenshots/home-vi.png" alt="STG Phantom VPN - Màn hình Trang chủ" width="720"></p>
 
@@ -14,7 +14,7 @@
 - Có Kill Switch tùy chọn ở cấp toàn hệ thống: chặn lưu lượng gửi ra ngoài tunnel VPN khi ứng dụng đang chạy.
 - Giao diện phong cách Windows 11 (Fluent): nền Mica trên Windows 11, tự theo chế độ sáng/tối của hệ thống.
 - Chạy nền dưới khay hệ thống, VPN vẫn giữ kết nối khi đóng cửa sổ.
-- Giao diện tiếng Việt, English, 简体中文 và ភាសាខ្មែរ.
+- Giao diện tiếng Việt, English, 简体中文, ភាសាខ្មែរ, 日本語, 한국어, 繁體中文, ไทย và မြန်မာ.
 
 ## Yêu cầu hệ thống
 
@@ -24,7 +24,7 @@
 
 ## Cài đặt
 
-1. Tải `STGPhantomVPN-Setup-1.2.3.exe` (khuyên dùng) hoặc bản portable `STGPhantomVPN-Windows-1.2.3.zip`.
+1. Tải `STGPhantomVPN-Setup-1.2.4.exe` (khuyên dùng) hoặc bản portable `STGPhantomVPN-Windows-1.2.4.zip`.
 2. Chạy trình cài đặt và làm theo hướng dẫn. Với bản portable, giải nén toàn bộ thư mục rồi chạy `STGPhantomVPN.exe`.
 3. Ứng dụng chưa được ký số nên Windows SmartScreen có thể cảnh báo. Đối chiếu mã SHA-256 với tệp `.sha256` đi kèm, sau đó chọn **Thông tin thêm → Vẫn chạy**.
 

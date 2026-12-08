@@ -1,6 +1,6 @@
 **English** | [Tiếng Việt](README.vi.md)
 
-# STG Phantom VPN for Windows - 1.2.3
+# STG Phantom VPN for Windows - 1.2.4
 
 <p align="center"><img src="assets/screenshots/home-en.png" alt="STG Phantom VPN - Home screen" width="720"></p>
 
@@ -14,7 +14,7 @@ A free VPN app for Windows that connects you to VPN Gate's public servers in jus
 - Optional system-wide kill switch: blocks outbound traffic outside the VPN tunnel while the app is running.
 - Windows 11 (Fluent) style interface: Mica background on Windows 11, follows the system light/dark mode.
 - Runs in the background from the system tray; the VPN stays connected when the window is closed.
-- Interface in Tiếng Việt, English, 简体中文 and ភាសាខ្មែរ.
+- Interface in Vietnamese, English, Simplified Chinese, Khmer, Japanese, Korean, Traditional Chinese, Thai and Burmese.
 
 ## System requirements
 
@@ -24,7 +24,7 @@ A free VPN app for Windows that connects you to VPN Gate's public servers in jus
 
 ## Installation
 
-1. Download `STGPhantomVPN-Setup-1.2.3.exe` (recommended) or the portable `STGPhantomVPN-Windows-1.2.3.zip`.
+1. Download `STGPhantomVPN-Setup-1.2.4.exe` (recommended) or the portable `STGPhantomVPN-Windows-1.2.4.zip`.
 2. Run the installer and follow the steps. For the portable version, extract the whole folder and run `STGPhantomVPN.exe`.
 3. The app is not code-signed yet, so Windows SmartScreen may warn you. Compare the SHA-256 with the accompanying `.sha256` file, then choose **More info → Run anyway**.
 
