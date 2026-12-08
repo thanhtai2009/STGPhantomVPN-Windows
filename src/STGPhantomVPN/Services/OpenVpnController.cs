@@ -53,6 +53,7 @@ namespace STGPhantomVPN.Services
         StreamWriter _mgmtWriter;
         ConnectOptions _options;
         TunnelLayer _layer;
+        uint _tunnelInterfaceIndex;
         volatile string _lastState;
         /// <summary>Servers that refused a routed session during this run of the app; they start bridged.</summary>
         readonly HashSet<string> _bridgedServers = new HashSet<string>(StringComparer.Ordinal);
@@ -115,6 +116,7 @@ namespace STGPhantomVPN.Services
                 _errorDetail = null;
                 _options = options;
                 _layer = layer;
+                _tunnelInterfaceIndex = 0;
                 _lastState = null;
                 CurrentServer = server;
                 BytesIn = BytesOut = DownBytesPerSec = UpBytesPerSec = 0;
@@ -678,10 +680,11 @@ namespace STGPhantomVPN.Services
         void OnConnected(int session, string detail, string localIp)
         {
             ConnectOptions options;
-            lock (_gate) options = _options;
+            uint tunnelInterfaceIndex;
+            lock (_gate) { options = _options; tunnelInterfaceIndex = _tunnelInterfaceIndex; }
             if (Ipv6Guard.Instance.KillSwitchRequested)
             {
-                var luid = TunnelInterfaceLocator.FindLuid(localIp);
+                var luid = TunnelInterfaceLocator.FindLuid(localIp, tunnelInterfaceIndex);
                 if (luid == 0 || !Ipv6Guard.Instance.SetKillSwitchTunnel(luid))
                 {
                     Remember(VpnErrors.ConnectFailed, "The VPN tunnel interface could not be added to the kill switch");
@@ -706,6 +709,12 @@ namespace STGPhantomVPN.Services
 
         void OnLogLine(string flags, string message)
         {
+            if (TunnelInterfaceLocator.TryParseOpenVpnInterfaceIndex(message, out var interfaceIndex))
+            {
+                lock (_gate) _tunnelInterfaceIndex = interfaceIndex;
+                Log.Info("OpenVPN tunnel adapter interface index " + interfaceIndex);
+            }
+
             if (TunnelPlan.IsServerRefusal(message))
                 Remember(VpnErrors.ServerRefused, message.Trim());
             else if (message.IndexOf("There are no TAP-Windows", StringComparison.OrdinalIgnoreCase) >= 0 ||

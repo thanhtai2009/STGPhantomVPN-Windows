@@ -59,6 +59,7 @@ namespace STGPhantomVPN.Tests
             LogFileRules(root);
             Ipv6LeakRules(root);
             Ipv6FirewallRules(root);
+            TunnelInterfaceLocatorRules();
             BuildDocsRules(root);
             PublicIpRules(root);
             LogCleanupRules(root);
@@ -274,6 +275,15 @@ namespace STGPhantomVPN.Tests
             Check(vm.Contains("RaiseDns(); RaiseIp();"), "changing language refreshes the public IP status");
             Check(app.Contains("Ipv6Guard.Instance.Dispose()"), "app exit ends the helper");
             Check(new[] { "2000::", "2fff:ffff::1", "3000::1", "3fff:ffff:ffff::1" }.All(a => !P(a, true)), "no rule permits global unicast (2000::/3), even with allow-LAN");
+        }
+
+        static void TunnelInterfaceLocatorRules()
+        {
+            Check(TunnelInterfaceLocator.TryParseOpenVpnInterfaceIndex(
+                "Successful ARP Flush on interface [11] {36F74D63-9057-45DE-A732-8325BB4654CE}", out var index) && index == 11,
+                "reads the OpenVPN TAP interface index when CONNECTED has no local IP");
+            Check(!TunnelInterfaceLocator.TryParseOpenVpnInterfaceIndex("Initialization Sequence Completed", out _),
+                "ignores unrelated OpenVPN log lines when looking for the tunnel interface");
         }
 
         /// <summary>1.0.11: the source builds on Windows and Linux; English docs by default with Vietnamese copies.</summary>
