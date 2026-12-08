@@ -616,18 +616,18 @@
     <value>အက်ပ်နှင့် OpenVPN မှတ်တမ်းများသည် ဤ PC တွင်ရှိနေကာ ချိတ်ဆက်မှုပျက်ကွက်ရခြင်းကို ရှာဖွေရန် ကူညီပေးပါ။</value>
   </data>
   <data name="lang_ja" xml:space="preserve">
-    <value>ဂျပန်ဘာသာ</value>
+    <value>日本語</value>
   </data>
   <data name="lang_ko" xml:space="preserve">
-    <value>ကိုရီးယားဘာသာ</value>
+    <value>한국어</value>
   </data>
   <data name="lang_zh_tw" xml:space="preserve">
-    <value>ရိုးရာတရုတ်ဘာသာ</value>
+    <value>繁體中文</value>
   </data>
   <data name="lang_th" xml:space="preserve">
-    <value>ထိုင်းဘာသာ</value>
+    <value>ไทย</value>
   </data>
   <data name="lang_my" xml:space="preserve">
-    <value>မြန်မာဘာသာ</value>
+    <value>မြန်မာ</value>
   </data>
 </root>

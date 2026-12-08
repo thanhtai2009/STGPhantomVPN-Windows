@@ -12,6 +12,7 @@ namespace STGPhantomVPN
         readonly MainViewModel _vm;
         readonly TrayIcon _tray;
         bool _exitRequested, _sessionEnding, _exiting;
+        bool _setupExitRequested;
 
         public MainWindow(AppSettings settings)
         {
@@ -119,6 +120,17 @@ namespace STGPhantomVPN
                 if (answer != MessageBoxResult.Yes) return;
                 await _vm.StopOpenVpnIfActiveAsync();
             }
+            _exitRequested = true;
+            Close();
+        }
+
+        /// <summary>Setup requests a graceful exit before replacing files, even when the window is hidden in the tray.</summary>
+        internal async System.Threading.Tasks.Task CloseForSetupAsync()
+        {
+            if (_exiting || _setupExitRequested) return;
+            _setupExitRequested = true;
+            try { await _vm.StopOpenVpnIfActiveAsync(); }
+            catch (Exception ex) { Log.Error("Stopping the VPN before an update failed", ex); }
             _exitRequested = true;
             Close();
         }

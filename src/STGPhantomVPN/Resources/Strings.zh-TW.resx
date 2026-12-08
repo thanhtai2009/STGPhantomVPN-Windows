@@ -616,18 +616,18 @@
     <value>應用程式和 OpenVPN 日誌保留在此電腦上，並協助找出連線失敗的原因。</value>
   </data>
   <data name="lang_ja" xml:space="preserve">
-    <value>日語</value>
+    <value>日本語</value>
   </data>
   <data name="lang_ko" xml:space="preserve">
-    <value>韓語</value>
+    <value>한국어</value>
   </data>
   <data name="lang_zh_tw" xml:space="preserve">
     <value>繁體中文</value>
   </data>
   <data name="lang_th" xml:space="preserve">
-    <value>泰語</value>
+    <value>ไทย</value>
   </data>
   <data name="lang_my" xml:space="preserve">
-    <value>緬甸語</value>
+    <value>မြန်မာ</value>
   </data>
 </root>

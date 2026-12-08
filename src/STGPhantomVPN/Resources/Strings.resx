@@ -206,9 +206,9 @@
   <data name="logs_section" xml:space="preserve"><value>Logs</value></data>
   <data name="logs_section_summary" xml:space="preserve"><value>App and OpenVPN logs stay on this PC and help find out why a connection failed.</value></data>
 
-  <data name="lang_ja" xml:space="preserve"><value>Japanese</value></data>
-  <data name="lang_ko" xml:space="preserve"><value>Korean</value></data>
-  <data name="lang_zh_tw" xml:space="preserve"><value>Traditional Chinese</value></data>
-  <data name="lang_th" xml:space="preserve"><value>Thai</value></data>
-  <data name="lang_my" xml:space="preserve"><value>Burmese</value></data>
+  <data name="lang_ja" xml:space="preserve"><value>日本語</value></data>
+  <data name="lang_ko" xml:space="preserve"><value>한국어</value></data>
+  <data name="lang_zh_tw" xml:space="preserve"><value>繁體中文</value></data>
+  <data name="lang_th" xml:space="preserve"><value>ไทย</value></data>
+  <data name="lang_my" xml:space="preserve"><value>မြန်မာ</value></data>
 </root>

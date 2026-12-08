@@ -616,18 +616,18 @@
     <value>앱 및 OpenVPN 로그는 이 PC에 유지되며 연결이 실패한 이유를 찾는 데 도움이 됩니다.</value>
   </data>
   <data name="lang_ja" xml:space="preserve">
-    <value>일본어</value>
+    <value>日本語</value>
   </data>
   <data name="lang_ko" xml:space="preserve">
     <value>한국어</value>
   </data>
   <data name="lang_zh_tw" xml:space="preserve">
-    <value>중국어(번체)</value>
+    <value>繁體中文</value>
   </data>
   <data name="lang_th" xml:space="preserve">
-    <value>태국어</value>
+    <value>ไทย</value>
   </data>
   <data name="lang_my" xml:space="preserve">
-    <value>미얀마어</value>
+    <value>မြန်မာ</value>
   </data>
 </root>

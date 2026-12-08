@@ -975,6 +975,9 @@ namespace STGPhantomVPN.Tests
             var buildInstaller = File.ReadAllText(Path.Combine(root, "build", "build-installer.sh"));
             Check(iss.Contains("AppId={" + InstallInfo.AppId + "\r\n"), "installer AppId matches InstallInfo.AppId");
             Check(iss.Contains("AppMutex=" + InstallInfo.SingleInstanceMutex + "\r\n") && appXaml.Contains("InstallInfo.SingleInstanceMutex"), "installer AppMutex is the app's mutex");
+            Check(iss.Contains("CloseApplications=force") && iss.Contains("function PrepareToInstall") &&
+                  iss.Contains("OpenEventW@kernel32.dll") && iss.Contains(InstallInfo.SetupCloseEvent) && appXaml.Contains("InstallInfo.SetupCloseEvent"),
+                  "installer requests a graceful app exit and force-closes only as fallback");
             Check(iss.Contains("DefaultDirName={autopf}\\{#AppName}") && iss.Contains("#define AppName \"" + InstallInfo.DefaultFolderName + "\""), "installs to Program Files\\" + InstallInfo.DefaultFolderName);
             Check(iss.Contains("PrivilegesRequired=admin\r\n") && !iss.Contains("PrivilegesRequiredOverridesAllowed"), "admin-only install");
             Check(iss.Contains("MinVersion=6.1sp1\r\n"), "MinVersion 6.1sp1");
@@ -1034,6 +1037,12 @@ namespace STGPhantomVPN.Tests
                     Check(Ph(neutral[k]) == Ph(t[k]), culture + ": placeholders match for " + k);
                     Check(t[k].Trim().Length > 0, culture + ": non-empty " + k);
                 }
+                var nativeLanguageNames = new Dictionary<string, string>
+                {
+                    ["lang_ja"] = "日本語", ["lang_ko"] = "한국어", ["lang_zh_tw"] = "繁體中文",
+                    ["lang_th"] = "ไทย", ["lang_my"] = "မြန်မာ",
+                };
+                Check(nativeLanguageNames.All(p => t.ContainsKey(p.Key) && t[p.Key] == p.Value), culture + ": language selector uses native language names");
                 Check(csproj.Contains("Resources\\Strings." + culture + ".resx\" LogicalName=\"STGPhantomVPN.Resources.Strings." + culture + ".resources\""), culture + ": csproj LogicalName entry");
                 Check(Regex.IsMatch(csproj, "<SatelliteResourceLanguages>[^<]*\\b" + Regex.Escape(culture) + "\\b"), culture + ": listed in SatelliteResourceLanguages");
                 Check(loc.Contains("\"" + culture + "\""), culture + ": in Loc.Supported");

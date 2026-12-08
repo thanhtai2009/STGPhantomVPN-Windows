@@ -619,15 +619,15 @@
     <value>日本語</value>
   </data>
   <data name="lang_ko" xml:space="preserve">
-    <value>韓国語</value>
+    <value>한국어</value>
   </data>
   <data name="lang_zh_tw" xml:space="preserve">
     <value>繁體中文</value>
   </data>
   <data name="lang_th" xml:space="preserve">
-    <value>タイ語</value>
+    <value>ไทย</value>
   </data>
   <data name="lang_my" xml:space="preserve">
-    <value>ミャンマー語</value>
+    <value>မြန်မာ</value>
   </data>
 </root>

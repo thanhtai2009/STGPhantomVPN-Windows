@@ -14,6 +14,8 @@ namespace STGPhantomVPN.Core
         public const string SingleInstanceMutex = @"Global\STGPhantomVPN.SingleInstance";
         /// <summary>Set by a second launch in the same session to bring the running window to the front.</summary>
         public const string ActivateEvent = @"Local\STGPhantomVPN.Activate";
+        /// <summary>Set by Setup so the running app exits cleanly before its files are replaced.</summary>
+        public const string SetupCloseEvent = @"Local\STGPhantomVPN.SetupClose";
     }
 
     /// <summary>

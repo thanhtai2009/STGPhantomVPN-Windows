@@ -616,18 +616,18 @@
     <value>บันทึกของแอปและ OpenVPN จะยังคงอยู่ในพีซีเครื่องนี้ และช่วยค้นหาสาเหตุที่การเชื่อมต่อล้มเหลว</value>
   </data>
   <data name="lang_ja" xml:space="preserve">
-    <value>ภาษาญี่ปุ่น</value>
+    <value>日本語</value>
   </data>
   <data name="lang_ko" xml:space="preserve">
-    <value>ภาษาเกาหลี</value>
+    <value>한국어</value>
   </data>
   <data name="lang_zh_tw" xml:space="preserve">
-    <value>ภาษาจีนตัวเต็ม</value>
+    <value>繁體中文</value>
   </data>
   <data name="lang_th" xml:space="preserve">
-    <value>ภาษาไทย</value>
+    <value>ไทย</value>
   </data>
   <data name="lang_my" xml:space="preserve">
-    <value>ภาษาพม่า</value>
+    <value>မြန်မာ</value>
   </data>
 </root>

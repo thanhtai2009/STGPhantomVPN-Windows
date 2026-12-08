@@ -206,9 +206,9 @@
   <data name="logs_section" xml:space="preserve"><value>Nhật ký</value></data>
   <data name="logs_section_summary" xml:space="preserve"><value>Nhật ký ứng dụng và OpenVPN chỉ lưu trên máy này, giúp tìm lỗi khi kết nối thất bại.</value></data>
 
-  <data name="lang_ja" xml:space="preserve"><value>Tiếng Nhật</value></data>
-  <data name="lang_ko" xml:space="preserve"><value>Tiếng Hàn</value></data>
-  <data name="lang_zh_tw" xml:space="preserve"><value>Hoa phồn thể</value></data>
-  <data name="lang_th" xml:space="preserve"><value>Tiếng Thái</value></data>
-  <data name="lang_my" xml:space="preserve"><value>Tiếng Myanmar</value></data>
+  <data name="lang_ja" xml:space="preserve"><value>日本語</value></data>
+  <data name="lang_ko" xml:space="preserve"><value>한국어</value></data>
+  <data name="lang_zh_tw" xml:space="preserve"><value>繁體中文</value></data>
+  <data name="lang_th" xml:space="preserve"><value>ไทย</value></data>
+  <data name="lang_my" xml:space="preserve"><value>မြန်မာ</value></data>
 </root>

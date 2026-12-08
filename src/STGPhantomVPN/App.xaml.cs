@@ -15,6 +15,8 @@ namespace STGPhantomVPN
         Mutex _single;
         EventWaitHandle _activate;
         RegisteredWaitHandle _activateWait;
+        EventWaitHandle _setupClose;
+        RegisteredWaitHandle _setupCloseWait;
 
         protected override void OnStartup(StartupEventArgs e)
         {
@@ -51,6 +53,7 @@ namespace STGPhantomVPN
             var window = new MainWindow(settings);
             MainWindow = window;
             ListenForActivation(window);
+            ListenForSetupClose(window);
             SessionEnding += (s, a) => window.OnSessionEnding();
             window.Show();
         }
@@ -90,6 +93,21 @@ namespace STGPhantomVPN
             }
         }
 
+        void ListenForSetupClose(MainWindow window)
+        {
+            try
+            {
+                _setupClose = new EventWaitHandle(false, EventResetMode.AutoReset, InstallInfo.SetupCloseEvent);
+                _setupCloseWait = ThreadPool.RegisterWaitForSingleObject(_setupClose,
+                    (state, timedOut) => Dispatcher.BeginInvoke(new Action(async () => await window.CloseForSetupAsync())),
+                    null, Timeout.Infinite, false);
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException || ex is IOException || ex is WaitHandleCannotBeOpenedException)
+            {
+                Log.Warn("Setup close event unavailable: " + ex.Message);
+            }
+        }
+
         const int AsfwAny = -1;
 
         [DllImport("user32.dll")]
@@ -107,6 +125,8 @@ namespace STGPhantomVPN
             Services.Ipv6Guard.Instance.Dispose();
             _activateWait?.Unregister(null);
             _activate?.Dispose();
+            _setupCloseWait?.Unregister(null);
+            _setupClose?.Dispose();
             try { _single?.ReleaseMutex(); } catch (ApplicationException) { }
             base.OnExit(e);
         }

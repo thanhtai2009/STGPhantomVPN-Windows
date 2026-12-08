@@ -5,7 +5,7 @@
 ; AppDir is the same folder that goes into the portable zip (exe, DLLs, satellite folders, Assets, licenses).
 
 #ifndef AppVersion
-  #define AppVersion "1.2.4"
+  #define AppVersion "1.2.5"
 #endif
 #ifndef AppDir
   #error Define AppDir: the staged application folder.
@@ -55,7 +55,9 @@ UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName} {#AppVersion}
 ; Single-instance mutex from App.xaml.cs (InstallInfo.SingleInstanceMutex).
 AppMutex=Global\STGPhantomVPN.SingleInstance
-CloseApplications=yes
+; The app receives SetupCloseEvent first and exits cleanly. Restart Manager force-close is a fallback for
+; older app versions or stuck windows, preventing an update from leaving locked files until reboot.
+CloseApplications=force
 RestartApplications=no
 ShowLanguageDialog=auto
 SetupLogging=yes
@@ -117,6 +119,49 @@ Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags
 [Code]
 const
   NetFx48Release = 528040;
+  EventModifyState = $0002;
+  SetupCloseEventName = 'Local\STGPhantomVPN.SetupClose';
+
+function OpenEvent(dwDesiredAccess: LongWord; bInheritHandle: LongBool; lpName: String): THandle;
+  external 'OpenEventW@kernel32.dll stdcall';
+function SetEvent(hEvent: THandle): LongBool;
+  external 'SetEvent@kernel32.dll stdcall';
+function CloseHandle(hObject: THandle): LongBool;
+  external 'CloseHandle@kernel32.dll stdcall';
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  EventHandle: THandle;
+  Attempt: Integer;
+begin
+  Result := '';
+  EventHandle := OpenEvent(EventModifyState, False, SetupCloseEventName);
+  if EventHandle = 0 then
+  begin
+    Log('No running app setup-close event; Restart Manager will close older app versions');
+    Exit;
+  end;
+  try
+    if not SetEvent(EventHandle) then
+      Log('Could not signal the running app to close; Restart Manager will retry')
+    else
+    begin
+      Log('Asked the running app to close gracefully before updating');
+      for Attempt := 1 to 60 do
+      begin
+        if not CheckForMutexes('Global\STGPhantomVPN.SingleInstance') then
+          Break;
+        Sleep(250);
+      end;
+      if CheckForMutexes('Global\STGPhantomVPN.SingleInstance') then
+        Log('The app did not exit in time; Restart Manager will close it')
+      else
+        Log('The running app exited before file replacement');
+    end;
+  finally
+    CloseHandle(EventHandle);
+  end;
+end;
 
 function IsNetFx48Installed: Boolean;
 var
