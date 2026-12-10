@@ -62,7 +62,7 @@ namespace STGPhantomVPN.Core
             "setenv-safe", "management", "management-client", "management-hold", "management-query-passwords",
             "log", "log-append", "config", "cd", "chroot", "writepid", "status", "daemon", "service",
             "askpass", "tls-export-cert", "dev-node", "up-delay", "up-restart", "down-pre", "iproute",
-            "route-pre-down", "x509-track", "echo", "pkcs11-providers", "engine", "providers",
+            "x509-track", "echo", "pkcs11-providers", "engine", "providers",
             "http-proxy", "socks-proxy", "http-proxy-user-pass", "crl-verify", "capath", "dh",
             "secret", "replay-persist", "pull-filter", "route-nopull", "ifconfig", "route", "dhcp-option",
             "windows-driver", "ip-win32", "route-method", "tap-sleep", "register-dns",

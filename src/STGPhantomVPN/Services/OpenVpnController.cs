@@ -61,13 +61,15 @@ namespace STGPhantomVPN.Services
         long _lastIn, _lastOut;
         DateTime _lastSample;
 
+        long _bytesIn, _bytesOut, _downBytesPerSec, _upBytesPerSec;
+
         public VpnState State { get; private set; } = VpnState.Disconnected;
         public VpnServer CurrentServer { get; private set; }
         public DateTime? ConnectedSinceUtc { get; private set; }
-        public long BytesIn { get; private set; }
-        public long BytesOut { get; private set; }
-        public long DownBytesPerSec { get; private set; }
-        public long UpBytesPerSec { get; private set; }
+        public long BytesIn => Interlocked.Read(ref _bytesIn);
+        public long BytesOut => Interlocked.Read(ref _bytesOut);
+        public long DownBytesPerSec => Interlocked.Read(ref _downBytesPerSec);
+        public long UpBytesPerSec => Interlocked.Read(ref _upBytesPerSec);
         public string ErrorKey => _errorKey;
         public string ErrorDetail => _errorDetail;
         /// <summary>Layer of the current or last attempt.</summary>
@@ -119,7 +121,7 @@ namespace STGPhantomVPN.Services
                 _tunnelInterfaceIndex = 0;
                 _lastState = null;
                 CurrentServer = server;
-                BytesIn = BytesOut = DownBytesPerSec = UpBytesPerSec = 0;
+                ResetTrafficCounters();
                 ConnectedSinceUtc = null;
             }
             SetState(VpnState.Connecting);
@@ -431,7 +433,7 @@ namespace STGPhantomVPN.Services
             lock (_gate)
             {
                 ConnectedSinceUtc = null;
-                DownBytesPerSec = UpBytesPerSec = 0;
+                ResetTrafficCounters();
                 _errorKey = null;
                 _errorDetail = null;
             }
@@ -518,7 +520,7 @@ namespace STGPhantomVPN.Services
             lock (_gate)
             {
                 ConnectedSinceUtc = null;
-                DownBytesPerSec = UpBytesPerSec = 0;
+                ResetTrafficCounters();
                 if (_errorKey == null) _errorKey = wasConnected ? VpnErrors.ConnectionLost : VpnErrors.ConnectFailed;
                 server = CurrentServer;
                 options = _options;
@@ -607,6 +609,7 @@ namespace STGPhantomVPN.Services
                 return;
             }
 
+            var handedOff = false;
             try
             {
                 var stream = client.GetStream();
@@ -614,9 +617,10 @@ namespace STGPhantomVPN.Services
                 var writer = new StreamWriter(stream, new UTF8Encoding(false)) { AutoFlush = true, NewLine = "\n" };
                 lock (_gate)
                 {
-                    if (session != _session) { client.Close(); return; }
+                    if (session != _session) return;
                     _mgmt = client;
                     _mgmtWriter = writer;
+                    handedOff = true;
                 }
                 writer.WriteLine(password);
                 writer.WriteLine("state on");
@@ -636,6 +640,13 @@ namespace STGPhantomVPN.Services
             catch (IOException) { }
             catch (ObjectDisposedException) { }
             catch (Exception ex) { Log.Error("Management interface loop failed", ex); }
+            finally
+            {
+                if (!handedOff)
+                {
+                    try { client.Close(); } catch (Exception) { }
+                }
+            }
         }
 
         void HandleManagementLine(int session, string line)
@@ -733,14 +744,22 @@ namespace STGPhantomVPN.Services
             var dt = (now - _lastSample).TotalSeconds;
             if (dt > 0.2 && _lastIn > 0)
             {
-                DownBytesPerSec = (long)Math.Max(0, (bin - _lastIn) / dt);
-                UpBytesPerSec = (long)Math.Max(0, (bout - _lastOut) / dt);
+                Interlocked.Exchange(ref _downBytesPerSec, (long)Math.Max(0, (bin - _lastIn) / dt));
+                Interlocked.Exchange(ref _upBytesPerSec, (long)Math.Max(0, (bout - _lastOut) / dt));
             }
             _lastIn = bin;
             _lastOut = bout;
             _lastSample = now;
-            BytesIn = bin;
-            BytesOut = bout;
+            Interlocked.Exchange(ref _bytesIn, bin);
+            Interlocked.Exchange(ref _bytesOut, bout);
+        }
+
+        void ResetTrafficCounters()
+        {
+            Interlocked.Exchange(ref _bytesIn, 0);
+            Interlocked.Exchange(ref _bytesOut, 0);
+            Interlocked.Exchange(ref _downBytesPerSec, 0);
+            Interlocked.Exchange(ref _upBytesPerSec, 0);
         }
 
         bool SendManagement(string command)

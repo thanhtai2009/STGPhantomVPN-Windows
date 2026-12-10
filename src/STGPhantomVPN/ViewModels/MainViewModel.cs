@@ -41,7 +41,7 @@ namespace STGPhantomVPN.ViewModels
             _vpn.ConnectTimedOut += (s, stage) => _ui.BeginInvoke(new Action(() => OnConnectTimedOut(s, stage)));
             Loc.Instance.PropertyChanged += (s, e) => { RefreshTexts(); BuildDnsChoices(); RaiseDns(); RaiseIp(); };
 
-            ConnectToggleCommand = new AsyncCommand(ConnectToggleAsync, () => !IsBusy);
+            ConnectToggleCommand = new AsyncCommand(ConnectToggleAsync, () => _vpn.State != VpnState.Disconnecting);
             ConnectServerCommand = new AsyncCommand(p => SelectAndConnectAsync(p as VpnServer), p => p is VpnServer);
             RefreshCommand = new RelayCommand(() => RefreshServers(), () => !IsLoading);
             GoToServersCommand = new RelayCommand(() => SelectedTab = TabServers);
@@ -131,9 +131,13 @@ namespace STGPhantomVPN.ViewModels
             set
             {
                 if (value == null || !Set(ref _selected, value)) return;
-                _settings.SelectedHost = value.HostName;
-                _settings.SelectedIp = value.Ip;
-                SettingsStore.Save(_settings);
+                if (!string.Equals(_settings.SelectedHost, value.HostName, StringComparison.Ordinal) ||
+                    !string.Equals(_settings.SelectedIp, value.Ip, StringComparison.Ordinal))
+                {
+                    _settings.SelectedHost = value.HostName;
+                    _settings.SelectedIp = value.Ip;
+                    SettingsStore.Save(_settings);
+                }
                 RefreshTexts();
             }
         }
@@ -233,7 +237,7 @@ namespace STGPhantomVPN.ViewModels
 
         async Task ConnectToggleAsync()
         {
-            if (_vpn.State == VpnState.Connected)
+            if (_vpn.State == VpnState.Connected || _vpn.State == VpnState.Connecting)
             {
                 _timedOut.Clear();
                 _notice = null;
@@ -943,8 +947,6 @@ namespace STGPhantomVPN.ViewModels
             if (!ok) Log.Warn("Kill switch is configured but could not be armed for the selected VPN server");
             return ok;
         }
-
-        bool CanArmKillSwitchNow => _vpn.State == VpnState.Disconnected || _vpn.State == VpnState.Error || _vpn.State == VpnState.Refused;
 
         /// <summary>One row of the DNS picker.</summary>
         public sealed class DnsChoice
