@@ -56,6 +56,9 @@
                 <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="sort"
                              IsChecked="{Binding Sort, Converter={StaticResource EqualsParam}, ConverterParameter=Country}"
                              Content="{Binding [sort_country], Source={x:Static svc:Loc.Instance}}" />
+                <ToggleButton Style="{StaticResource Fluent.Choice}"
+                              IsChecked="{Binding FavoritesOnly}"
+                              Content="{Binding [favorites_only], Source={x:Static svc:Loc.Instance}}" />
             </WrapPanel>
         </DockPanel>
 
@@ -109,6 +112,23 @@
                                             ToolTip="{Binding Operator}">
                                         <DockPanel>
                                             <views:CountryBadge DockPanel.Dock="Left" Code="{Binding CountryCode}" />
+                                            <Button DockPanel.Dock="Right" Style="{StaticResource Fluent.IconButton}" Width="28" Height="28" Margin="4,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    Command="{Binding DataContext.ToggleFavoriteCommand, ElementName=Root}" CommandParameter="{Binding}"
+                                                    ToolTip="{Binding [favorite_toggle_tip], Source={x:Static svc:Loc.Instance}}">
+                                                <views:Glyph Kind="Heart" Width="15" Height="15" StrokeWeight="1.8">
+                                                    <views:Glyph.Style>
+                                                        <Style TargetType="views:Glyph">
+                                                            <Setter Property="Foreground" Value="{DynamicResource Fluent.TextTertiary}" />
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding IsFavorite}" Value="True">
+                                                                    <Setter Property="Foreground" Value="{DynamicResource Fluent.AccentText}" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </views:Glyph.Style>
+                                                </views:Glyph>
+                                            </Button>
                                             <views:Glyph DockPanel.Dock="Right" Kind="CheckCircle" Width="20" Height="20" VerticalAlignment="Center"
                                                          Foreground="{DynamicResource Fluent.AccentText}">
                                                 <views:Glyph.Visibility>

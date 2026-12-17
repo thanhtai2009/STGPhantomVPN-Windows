@@ -111,6 +111,12 @@
                             </Hyperlink>
                         </TextBlock>
                     </views:InfoBar>
+                    <views:InfoBar Margin="0,0,0,4" Message="{Binding UpdateStatusText}"
+                                   Visibility="{Binding HasNewUpdate, Converter={StaticResource BoolToVis}}">
+                        <Button Style="{StaticResource Fluent.AccentButton}" Command="{Binding UpdateNowCommand}"
+                                views:FluentAssist.IsBusy="{Binding IsUpdating}"
+                                Content="{Binding [update_now], Source={x:Static svc:Loc.Instance}}" />
+                    </views:InfoBar>
                 </StackPanel>
 
                 <StackPanel x:Name="Secondary" Grid.Row="1">
@@ -170,10 +176,11 @@
                                         </Style>
                                     </Ellipse.Style>
                                 </Ellipse>
-                                <TextBlock FontSize="12" TextWrapping="Wrap" Text="{Binding IpStatusText}">
+                                <TextBlock FontSize="12" TextTrimming="CharacterEllipsis" ToolTip="{Binding IpStatusText}" Text="{Binding IpStatusText}">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
                                             <Setter Property="Foreground" Value="{DynamicResource Fluent.TextSecondary}" />
+                                            <Setter Property="TextWrapping" Value="NoWrap" />
                                             <Style.Triggers>
                                                 <DataTrigger Binding="{Binding IpStatusKind}" Value="ok">
                                                     <Setter Property="Foreground" Value="{DynamicResource Fluent.Success}" />
@@ -181,6 +188,7 @@
                                                 <DataTrigger Binding="{Binding IpStatusKind}" Value="warn">
                                                     <Setter Property="Foreground" Value="{DynamicResource Fluent.Critical}" />
                                                     <Setter Property="FontWeight" Value="SemiBold" />
+                                                    <Setter Property="TextWrapping" Value="Wrap" />
                                                 </DataTrigger>
                                             </Style.Triggers>
                                         </Style>

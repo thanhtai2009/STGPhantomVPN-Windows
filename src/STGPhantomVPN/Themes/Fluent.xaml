@@ -239,7 +239,7 @@
     </Style>
 
     <!-- Choice pill (RadioButton): segmented selector for theme, language and sort order. -->
-    <Style x:Key="Fluent.Choice" TargetType="RadioButton">
+    <Style x:Key="Fluent.Choice" TargetType="ToggleButton">
         <Setter Property="Margin" Value="0,0,6,6" />
         <Setter Property="Padding" Value="12,5,12,6" />
         <Setter Property="MinHeight" Value="32" />
@@ -247,7 +247,7 @@
         <Setter Property="FocusVisualStyle" Value="{DynamicResource Fluent.FocusVisual}" />
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="RadioButton">
+                <ControlTemplate TargetType="ToggleButton">
                     <Border x:Name="Bd" CornerRadius="4" BorderThickness="1" SnapsToDevicePixels="True"
                             Background="{DynamicResource Fluent.ControlFill}" BorderBrush="{DynamicResource Fluent.ControlStrokeStrong}">
                         <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True" />

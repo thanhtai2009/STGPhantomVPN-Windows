@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -629,5 +629,44 @@
   </data>
   <data name="lang_my" xml:space="preserve">
     <value>မြန်မာ</value>
+  </data>
+  <data name="auto_reconnect_summary" xml:space="preserve">
+    <value>VPNトンネルが予期せず切断された場合に自動で再接続します</value>
+  </data>
+  <data name="update_check_failed" xml:space="preserve">
+    <value>アップデートを確認できませんでした。</value>
+  </data>
+  <data name="favorites_only" xml:space="preserve">
+    <value>お気に入り</value>
+  </data>
+  <data name="update_latest" xml:space="preserve">
+    <value>最新バージョンを使用しています。</value>
+  </data>
+  <data name="update_checking" xml:space="preserve">
+    <value>アップデートを確認中…</value>
+  </data>
+  <data name="auto_reconnect" xml:space="preserve">
+    <value>自動再接続</value>
+  </data>
+  <data name="update_check" xml:space="preserve">
+    <value>アップデートを確認</value>
+  </data>
+  <data name="favorite_toggle_tip" xml:space="preserve">
+    <value>お気に入りに追加/削除</value>
+  </data>
+  <data name="update_download" xml:space="preserve">
+    <value>アップデートをダウンロード</value>
+  </data>
+  <data name="update_available" xml:space="preserve">
+    <value>新しいバージョン {0} が利用可能です！</value>
+  </data>
+  <data name="update_now" xml:space="preserve">
+    <value>今すぐ更新</value>
+  </data>
+  <data name="update_confirm_body" xml:space="preserve">
+    <value>バージョン {0} をダウンロードしてインストールしますか？VPN（接続中の場合）を切断して再起動します。</value>
+  </data>
+  <data name="update_failed" xml:space="preserve">
+    <value>更新に失敗しました。再試行するかGitHubから手動でダウンロードしてください。</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -629,5 +629,44 @@
   </data>
   <data name="lang_my" xml:space="preserve">
     <value>မြန်မာ</value>
+  </data>
+  <data name="auto_reconnect_summary" xml:space="preserve">
+    <value>VPN ချိတ်ဆက်မှု မမျှော်လင့်ဘဲ ပြတ်တောက်ပါက အလိုအလျောက် ပြန်ချိတ်ဆက်မည်</value>
+  </data>
+  <data name="update_check_failed" xml:space="preserve">
+    <value>အပ်ဒိတ် စစ်ဆေး၍မရပါ။</value>
+  </data>
+  <data name="favorites_only" xml:space="preserve">
+    <value>အကြိုက်ဆုံးများ</value>
+  </data>
+  <data name="update_latest" xml:space="preserve">
+    <value>နောက်ဆုံးဗားရှင်းကို အသုံးပြုနေပါသည်။</value>
+  </data>
+  <data name="update_checking" xml:space="preserve">
+    <value>အပ်ဒိတ် စစ်ဆေးနေသည်…</value>
+  </data>
+  <data name="auto_reconnect" xml:space="preserve">
+    <value>အလိုအလျောက် ပြန်ချိတ်ဆက်ရန်</value>
+  </data>
+  <data name="update_check" xml:space="preserve">
+    <value>အပ်ဒိတ် စစ်ဆေးရန်</value>
+  </data>
+  <data name="favorite_toggle_tip" xml:space="preserve">
+    <value>အကြိုက်ဆုံး ပြောင်းရန်</value>
+  </data>
+  <data name="update_download" xml:space="preserve">
+    <value>အပ်ဒိတ် ဒေါင်းလုဒ်လုပ်ရန်</value>
+  </data>
+  <data name="update_available" xml:space="preserve">
+    <value>ဗားရှင်းအသစ် {0} ရရှိနိုင်ပါပြီ!</value>
+  </data>
+  <data name="update_now" xml:space="preserve">
+    <value>ယခု အပ်ဒိတ်လုပ်ရန်</value>
+  </data>
+  <data name="update_confirm_body" xml:space="preserve">
+    <value>ဗားရှင်း {0} ကို ယခု ဒေါင်းလုဒ်လုပ်ပြီး ထည့်သွင်းမည်လား? VPN (ချိတ်ဆက်ထားပါက) ဖြတ်တောက်ပြီး အက်ပ်ကို ပြန်စပါမည်။</value>
+  </data>
+  <data name="update_failed" xml:space="preserve">
+    <value>အပ်ဒိတ် မအောင်မြင်ပါ။ ထပ်မံကြိုးစားပါ သို့မဟုတ် GitHub မှ ကိုယ်တိုင်ဒေါင်းလုဒ်လုပ်ပါ။</value>
   </data>
 </root>

@@ -163,6 +163,7 @@ namespace STGPhantomVPN
             _vm.PropertyChanged -= OnViewModelChanged;
             _vm.Shutdown();
             _tray.Dispose();
+            if (!_sessionEnding) Application.Current?.Shutdown();
         }
     }
 }

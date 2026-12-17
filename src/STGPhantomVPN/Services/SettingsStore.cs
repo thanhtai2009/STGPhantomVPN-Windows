@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Json;
@@ -36,6 +37,10 @@ namespace STGPhantomVPN.Services
         [DataMember] public bool Ipv6BlockOff { get; set; }
         /// <summary>When enabled, block system outbound traffic outside the VPN while this app is running.</summary>
         [DataMember] public bool KillSwitchEnabled { get; set; }
+        /// <summary>Automatically reconnect when an active tunnel drops unexpectedly.</summary>
+        [DataMember] public bool AutoReconnect { get; set; }
+        /// <summary>Keys (HostName|Ip) of servers pinned as favorites.</summary>
+        [DataMember] public List<string> FavoriteServers { get; set; } = new List<string>();
     }
 
     public static class SettingsStore
@@ -54,6 +59,7 @@ namespace STGPhantomVPN.Services
                         if (s != null)
                         {
                             if (string.IsNullOrEmpty(s.Language)) s.Language = "vi";
+                            if (s.FavoriteServers == null) s.FavoriteServers = new List<string>();
                             return s;
                         }
                     }

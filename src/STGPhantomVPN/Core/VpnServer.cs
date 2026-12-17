@@ -19,6 +19,7 @@ namespace STGPhantomVPN.Core
         public int NumVpnSessions { get; set; }
         public string Operator { get; set; } = "";
         public string OpenVpnConfigBase64 { get; set; } = "";
+        public bool IsFavorite { get; set; }
 
         public string Key => HostName + "|" + Ip;
         public string DisplayName => string.IsNullOrWhiteSpace(HostName) ? Ip : HostName;
@@ -155,10 +156,13 @@ namespace STGPhantomVPN.Core
             return rows;
         }
 
-        public static List<VpnServer> FilterAndSort(IEnumerable<VpnServer> servers, string query, ServerSort sort)
+        public static List<VpnServer> FilterAndSort(IEnumerable<VpnServer> servers, string query, ServerSort sort,
+            ISet<string> favorites = null, bool favoritesOnly = false)
         {
             var q = (query ?? "").Trim().ToLowerInvariant();
             var list = servers;
+            if (favoritesOnly)
+                list = favorites == null ? Enumerable.Empty<VpnServer>() : list.Where(s => favorites.Contains(s.Key));
             if (q.Length > 0)
             {
                 list = list.Where(s =>
@@ -176,8 +180,11 @@ namespace STGPhantomVPN.Core
                 case ServerSort.Country: sorted = list.OrderBy(s => s.CountryLong, StringComparer.OrdinalIgnoreCase); break;
                 default: sorted = list.OrderByDescending(s => s.Score); break;
             }
-            // Vietnam servers stay on top; OrderBy is stable so the chosen sort is kept inside each group.
-            return sorted.OrderBy(s => s.IsVietnam ? 0 : 1).ToList();
+            // Favorites first, then Vietnam servers; OrderBy is stable so the chosen sort is kept inside each group.
+            return sorted
+                .OrderBy(s => favorites != null && favorites.Contains(s.Key) ? 0 : 1)
+                .ThenBy(s => s.IsVietnam ? 0 : 1)
+                .ToList();
         }
 
         /// <summary>TCP profiles with a reported ping first, then the highest score.</summary>

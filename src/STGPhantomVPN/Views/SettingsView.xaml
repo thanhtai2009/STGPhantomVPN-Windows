@@ -95,6 +95,10 @@
                                     Description="{Binding [kill_switch_summary], Source={x:Static svc:Loc.Instance}}">
                     <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding KillSwitch}" />
                 </views:SettingsCard>
+                <views:SettingsCard Icon="Refresh" Header="{Binding [auto_reconnect], Source={x:Static svc:Loc.Instance}}"
+                                    Description="{Binding [auto_reconnect_summary], Source={x:Static svc:Loc.Instance}}">
+                    <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding AutoReconnect}" />
+                </views:SettingsCard>
 
                 <!-- DNS while connected: server default, public resolvers, or custom IPv4 -->
                 <views:SettingsCard Icon="Dns" Header="{Binding [dns_label], Source={x:Static svc:Loc.Instance}}"
@@ -158,6 +162,16 @@
                                 <TextBlock Style="{StaticResource Fluent.Caption}" Text="{Binding VersionText}" />
                             </StackPanel>
                         </DockPanel>
+                        <WrapPanel Margin="0,10,0,0">
+                            <Button Margin="0,0,8,0" Command="{Binding CheckUpdateCommand}" views:FluentAssist.IsBusy="{Binding IsCheckingUpdate}"
+                                    Content="{Binding [update_check], Source={x:Static svc:Loc.Instance}}" />
+                            <Button Style="{StaticResource Fluent.AccentButton}" Command="{Binding UpdateNowCommand}"
+                                    views:FluentAssist.IsBusy="{Binding IsUpdating}"
+                                    Content="{Binding [update_now], Source={x:Static svc:Loc.Instance}}"
+                                    Visibility="{Binding HasNewUpdate, Converter={StaticResource BoolToVis}}" />
+                        </WrapPanel>
+                        <TextBlock Margin="0,6,0,0" Style="{StaticResource Fluent.Caption}" Text="{Binding UpdateStatusText}"
+                                   Visibility="{Binding UpdateStatusText, Converter={StaticResource NonEmptyToVis}}" />
                         <Rectangle Height="1" Margin="0,12" Fill="{DynamicResource Fluent.Divider}" />
                         <TextBlock FontWeight="SemiBold" Text="{Binding [vpn_engine], Source={x:Static svc:Loc.Instance}}" />
                         <TextBlock Style="{StaticResource Fluent.Caption}" Text="{Binding [vpn_engine_body], Source={x:Static svc:Loc.Instance}}" />

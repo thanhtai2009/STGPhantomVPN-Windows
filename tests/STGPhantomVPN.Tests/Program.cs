@@ -53,6 +53,7 @@ namespace STGPhantomVPN.Tests
             TrayRules(root);
             OpenVpnOnly(root);
             CompactWindow(root);
+            UpdateCheckerAndFavorites();
             BrandRules(root);
             DnsRules(root);
             TunnelRules(root);
@@ -1247,7 +1248,8 @@ namespace STGPhantomVPN.Tests
                 var text = File.ReadAllText(file);
                 var wireGuardAllowed = file.EndsWith("ElevatedHelper.cs", StringComparison.Ordinal);
                 Check(wireGuardAllowed || !Regex.IsMatch(text, @"wireguard|\bwg_|""wg-", RegexOptions.IgnoreCase), "no WireGuard in " + Path.GetFileName(file));
-                Check(!Regex.IsMatch(text, BannedProfile, RegexOptions.IgnoreCase), "no author profile blurb in " + Path.GetFileName(file));
+                var profileAllowed = file.EndsWith("UpdateChecker.cs", StringComparison.Ordinal);
+                Check(profileAllowed || !Regex.IsMatch(text, BannedProfile, RegexOptions.IgnoreCase), "no author profile blurb in " + Path.GetFileName(file));
             }
             var helper = File.ReadAllText(Path.Combine(src, "Services", "ElevatedHelper.cs"));
             Check(!helper.Contains("installtunnelservice") && !helper.Contains("uninstalltunnelservice"), "helper never touches WireGuard tunnels");
@@ -1600,6 +1602,28 @@ namespace STGPhantomVPN.Tests
             Check(vi["dns_server_default"] == "DNS của máy chủ VPN (mặc định)" && vi["dns_custom"] == "Tùy chỉnh", "Vietnamese DNS picker labels");
             var notices = File.ReadAllText(Path.Combine(root, "licenses", "THIRD-PARTY-NOTICES.txt"));
             Check(notices.Contains("DNS provider logos") && notices.Contains("trademarks of their respective owners"), "DNS logos noted as owners' trademarks");
+        }
+
+        static void UpdateCheckerAndFavorites()
+        {
+            var newer = UpdateChecker.ParseLatestRelease("{\"tag_name\":\"v1.2.8\",\"html_url\":\"https://github.com/thanhtai2009/STGPhantomVPN-Windows/releases/tag/v1.2.8\",\"assets\":[{\"browser_download_url\":\"https://github.com/thanhtai2009/STGPhantomVPN-Windows/releases/download/v1.2.8/STGPhantomVPN-Setup-1.2.8.exe\"},{\"browser_download_url\":\"https://github.com/thanhtai2009/STGPhantomVPN-Windows/releases/download/v1.2.8/STGPhantomVPN-Setup-1.2.8.exe.sha256\"},{\"browser_download_url\":\"https://github.com/thanhtai2009/STGPhantomVPN-Windows/releases/download/v1.2.8/STGPhantomVPN-Windows-1.2.8.zip\"}]}", "1.2.7");
+            Check(newer != null && newer.IsUpdateAvailable && newer.LatestVersion == "1.2.8" &&
+                  newer.InstallerUrl != null && newer.InstallerShaUrl != null && newer.PortableUrl != null,
+                  "UpdateChecker detects newer release and asset URLs");
+            var sha = UpdateChecker.ParseSha256("91128614589ac814afd388f66a9eaa3957eb64ec12de2c73f908727cafcf6f61  STGPhantomVPN-Setup-1.2.8.exe\n", "STGPhantomVPN-Setup-1.2.8.exe");
+            Check(sha == "91128614589ac814afd388f66a9eaa3957eb64ec12de2c73f908727cafcf6f61", "UpdateChecker parses SHA-256 asset line");
+            var same = UpdateChecker.ParseLatestRelease("{\"tag_name\":\"v1.2.7\"}", "1.2.7");
+            Check(same != null && !same.IsUpdateAvailable, "UpdateChecker ignores same version");
+            var untrusted = UpdateChecker.ParseLatestRelease("{\"tag_name\":\"v1.2.8\",\"html_url\":\"https://evil.example/payload\"}", "1.2.7");
+            Check(untrusted != null && UpdateChecker.IsTrustedReleaseUrl(untrusted.ReleaseUrl), "UpdateChecker rejects untrusted release URLs");
+
+            var s1 = new VpnServer { HostName = "us1", Ip = "1.1.1.1", CountryShort = "US", Score = 500 };
+            var s2 = new VpnServer { HostName = "jp1", Ip = "2.2.2.2", CountryShort = "JP", Score = 100 };
+            var favs = new HashSet<string>(StringComparer.Ordinal) { s2.Key };
+            var sorted = ServerPicker.FilterAndSort(new[] { s1, s2 }, "", ServerSort.Score, favs);
+            Check(sorted.Count == 2 && sorted[0].Key == s2.Key, "Favorites sort before non-favorites");
+            var only = ServerPicker.FilterAndSort(new[] { s1, s2 }, "", ServerSort.Score, favs, favoritesOnly: true);
+            Check(only.Count == 1 && only[0].Key == s2.Key, "FavoritesOnly filters to favorite servers");
         }
     }
 }

@@ -7,9 +7,9 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>STGPhantomVPN</AssemblyName>
     <RootNamespace>STGPhantomVPN</RootNamespace>
-    <Version>1.2.6</Version>
-    <FileVersion>1.2.6.0</FileVersion>
-    <InformationalVersion>1.2.6</InformationalVersion>
+    <Version>1.2.7</Version>
+    <FileVersion>1.2.7.0</FileVersion>
+    <InformationalVersion>1.2.7</InformationalVersion>
     <Product>STG Phantom VPN</Product>
     <Company>PNC STG</Company>
     <Authors>TaiNT13@PNC STG</Authors>
@@ -30,6 +30,7 @@
 
   <ItemGroup>
     <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression.FileSystem" />
     <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Management" />

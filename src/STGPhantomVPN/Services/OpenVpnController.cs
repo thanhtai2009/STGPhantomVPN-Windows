@@ -146,8 +146,7 @@ namespace STGPhantomVPN.Services
 
             if (options.KillSwitch && Ipv6Guard.Instance.KillSwitchRequested)
             {
-                var endpoint = TunnelPlan.IsIPv4(sanitized.RemoteHost) ? IPAddress.Parse(sanitized.RemoteHost) :
-                    TunnelPlan.IsIPv4(server.Ip) ? IPAddress.Parse(server.Ip) : null;
+                var endpoint = ResolveKillSwitchEndpoint(sanitized.RemoteHost, server.Ip);
                 var protocol = sanitized.IsUdp ? (byte)17 : (byte)6;
                 if (endpoint == null || !Ipv6Guard.Instance.EnableKillSwitch(endpoint, sanitized.RemotePort, protocol, options.AllowLocalLan))
                 {
@@ -305,6 +304,23 @@ namespace STGPhantomVPN.Services
                 a.Append(" --route 192.168.0.0 255.255.0.0 net_gateway");
             }
             return a.ToString();
+        }
+
+        /// <summary>Resolves the IPv4 endpoint for the kill switch, pre-resolving hostnames before WFP blocks DNS.</summary>
+        public static IPAddress ResolveKillSwitchEndpoint(string remoteHost, string fallbackIp)
+        {
+            if (TunnelPlan.IsIPv4(remoteHost)) return IPAddress.Parse(remoteHost.Trim());
+            if (!string.IsNullOrWhiteSpace(remoteHost))
+            {
+                try
+                {
+                    var addrs = Dns.GetHostAddresses(remoteHost.Trim());
+                    var v4 = addrs.FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork);
+                    if (v4 != null) return v4;
+                }
+                catch (Exception ex) { Log.Warn("Could not resolve VPN host " + remoteHost + " for kill switch: " + ex.Message); }
+            }
+            return TunnelPlan.IsIPv4(fallbackIp) ? IPAddress.Parse(fallbackIp.Trim()) : null;
         }
 
         static string LayerName(TunnelLayer layer) => layer == TunnelLayer.Bridged ? "bridged/tap" : "routed/tun";

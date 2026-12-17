@@ -22,6 +22,7 @@ namespace STGPhantomVPN.ViewModels
         readonly OpenVpnController _vpn = new OpenVpnController();
         readonly DispatcherTimer _ticker;
         readonly HashSet<string> _timedOut = new HashSet<string>(StringComparer.Ordinal);
+        readonly HashSet<string> _favorites;
         readonly Dispatcher _ui;
 
         List<VpnServer> _all = new List<VpnServer>();
@@ -34,6 +35,7 @@ namespace STGPhantomVPN.ViewModels
         public MainViewModel(AppSettings settings)
         {
             _settings = settings;
+            _favorites = new HashSet<string>(settings.FavoriteServers ?? new List<string>(), StringComparer.Ordinal);
             Ipv6Guard.Instance.SetKillSwitchRequested(settings.KillSwitchEnabled);
             _ui = Application.Current.Dispatcher;
 
@@ -58,6 +60,10 @@ namespace STGPhantomVPN.ViewModels
             OpenLicensesCommand = new RelayCommand(() => OpenShell(System.IO.Path.Combine(AppPaths.AppDir, "licenses")));
             FeedbackCommand = new RelayCommand(SendFeedback);
             SetSortCommand = new RelayCommand(p => { if (p is ServerSort s) Sort = s; });
+            ToggleFavoriteCommand = new RelayCommand(p => ToggleFavorite(p as VpnServer));
+            CheckUpdateCommand = new AsyncCommand(() => CheckForUpdatesAsync(false), () => !IsCheckingUpdate && !IsUpdating);
+            OpenUpdateReleaseCommand = new RelayCommand(() => { if (UpdateChecker.IsTrustedReleaseUrl(_updateUrl)) OpenShell(_updateUrl); });
+            UpdateNowCommand = new AsyncCommand(UpdateNowAsync, () => HasNewUpdate && !IsUpdating);
             PrereqRecheckCommand = new AsyncCommand(RecheckPrerequisitesAsync, () => !IsPrereqBusy);
             PrereqDismissCommand = new RelayCommand(() => PrereqDialogOpen = false, () => !IsPrereqBusy);
             ShowPrereqCommand = new RelayCommand(OpenPrereqDialog);
@@ -81,6 +87,7 @@ namespace STGPhantomVPN.ViewModels
             RefreshServers();
             _ = StartupChecksAsync();
             _ = RefreshRealIpAsync();
+            _ = CheckForUpdatesAsync(true);
         }
 
         bool _shutDown;
@@ -112,6 +119,9 @@ namespace STGPhantomVPN.ViewModels
 
         ServerSort _sort = ServerSort.Score;
         public ServerSort Sort { get => _sort; set { if (Set(ref _sort, value)) ApplyFilter(); } }
+
+        bool _favoritesOnly;
+        public bool FavoritesOnly { get => _favoritesOnly; set { if (Set(ref _favoritesOnly, value)) ApplyFilter(); } }
 
         bool _isLoading;
         public bool IsLoading { get => _isLoading; private set { if (Set(ref _isLoading, value)) Raise(nameof(ShowListSpinner)); } }
@@ -145,6 +155,7 @@ namespace STGPhantomVPN.ViewModels
         public ICommand RefreshCommand { get; }
         public ICommand ConnectServerCommand { get; }
         public ICommand SetSortCommand { get; }
+        public ICommand ToggleFavoriteCommand { get; }
         public ICommand GoToServersCommand { get; }
 
         public void RefreshServers()
@@ -183,9 +194,21 @@ namespace STGPhantomVPN.ViewModels
 
         void ApplyServerList(List<VpnServer> list)
         {
+            foreach (var s in list) s.IsFavorite = _favorites.Contains(s.Key);
             _all = list;
             Raise(nameof(ShowListSpinner));
             RestoreSelection();
+            ApplyFilter();
+        }
+
+        void ToggleFavorite(VpnServer server)
+        {
+            if (server == null) return;
+            if (_favorites.Contains(server.Key)) _favorites.Remove(server.Key);
+            else _favorites.Add(server.Key);
+            server.IsFavorite = _favorites.Contains(server.Key);
+            _settings.FavoriteServers = _favorites.ToList();
+            SettingsStore.Save(_settings);
             ApplyFilter();
         }
 
@@ -201,7 +224,7 @@ namespace STGPhantomVPN.ViewModels
 
         void ApplyFilter()
         {
-            FilteredServers = ServerPicker.FilterAndSort(_all, _query, _sort);
+            FilteredServers = ServerPicker.FilterAndSort(_all, _query, _sort, _favorites, _favoritesOnly);
             Raise(nameof(ServerCountText));
             Raise(nameof(ShowEmptyList));
         }
@@ -342,22 +365,50 @@ namespace STGPhantomVPN.ViewModels
         {
             if (_vpn.State != VpnState.Disconnected && _vpn.State != VpnState.Error && _vpn.State != VpnState.Refused)
             {
-                await _vpn.DisconnectAsync();
+                await _vpn.DisconnectAsync(releaseKillSwitch: true);
                 RefreshTexts();
+            }
+            else
+            {
+                Ipv6Guard.Instance.DisableKillSwitch();
             }
         }
 
         public bool IsOpenVpnActive => _vpn.State == VpnState.Connected || _vpn.State == VpnState.Connecting;
 
+        bool _autoReconnecting;
+
         void OnVpnStateChanged()
         {
-            if (_vpn.State == VpnState.Connected) _timedOut.Clear();
+            if (_vpn.State == VpnState.Connected)
+            {
+                _timedOut.Clear();
+                _autoReconnecting = false;
+            }
             Raise(nameof(ConnectionSettingsPending));
             if (_vpn.State == VpnState.Error && _vpn.ErrorKey == VpnErrors.DriverMissing) _ = CheckTapAsync(TapPromptTrigger.DriverError);
+            if (_vpn.State == VpnState.Error && _vpn.ErrorKey == VpnErrors.ConnectionLost && AutoReconnect && !_autoReconnecting)
+                _ = TryAutoReconnectAsync();
             if (_vpn.State == VpnState.Refused) OnServerRefused();
             OnIpStateChanged();
             RefreshTexts();
             CommandManager.InvalidateRequerySuggested();
+        }
+
+        async Task TryAutoReconnectAsync()
+        {
+            var server = _vpn.CurrentServer ?? _selected;
+            if (server == null || _shutDown) return;
+            _autoReconnecting = true;
+            try
+            {
+                Log.Info("Connection lost; auto-reconnecting to " + server.DisplayName + " in 3s");
+                await Task.Delay(3000);
+                if (_shutDown || !AutoReconnect || _vpn.State != VpnState.Error) return;
+                await ConnectAsync(server, automatic: true);
+            }
+            catch (Exception ex) { Log.Error("Auto-reconnect failed", ex); }
+            finally { _autoReconnecting = false; }
         }
 
         /// <summary>
@@ -396,7 +447,7 @@ namespace STGPhantomVPN.ViewModels
             {
                 case VpnState.Connected:
                     StatusTitle = Loc.T("status_connected");
-                    StatusSubtitle = Loc.T("subtitle_connected");
+                    StatusSubtitle = Loc.T("subtitle_connected") + Environment.NewLine + "DNS: " + ActiveDnsLabel();
                     break;
                 case VpnState.Connecting:
                     StatusTitle = Loc.T("status_connecting");
@@ -936,12 +987,136 @@ namespace STGPhantomVPN.ViewModels
             }
         }
 
+        public bool AutoReconnect
+        {
+            get => _settings.AutoReconnect;
+            set
+            {
+                if (_settings.AutoReconnect == value) return;
+                _settings.AutoReconnect = value;
+                SettingsStore.Save(_settings);
+                Raise();
+            }
+        }
+
+        string ActiveDnsLabel()
+        {
+            if (_vpn.Layer == TunnelLayer.Bridged || _selectedDns == null || string.IsNullOrEmpty(_selectedDns.Id))
+                return Loc.T("dns_server_default");
+            if (_selectedDns.Id == PublicDns.CustomId)
+                return PublicDns.TryParseResolver(CustomDns1, out _) ? CustomDns1 : Loc.T("dns_server_default");
+            return _selectedDns.Name;
+        }
+
+        bool _isCheckingUpdate;
+        public bool IsCheckingUpdate { get => _isCheckingUpdate; private set => Set(ref _isCheckingUpdate, value); }
+
+        bool _isUpdating;
+        public bool IsUpdating { get => _isUpdating; private set => Set(ref _isUpdating, value); }
+
+        bool _hasNewUpdate;
+        public bool HasNewUpdate { get => _hasNewUpdate; private set => Set(ref _hasNewUpdate, value); }
+
+        string _updateStatusText;
+        public string UpdateStatusText { get => _updateStatusText; private set => Set(ref _updateStatusText, value); }
+
+        string _updateUrl;
+        UpdateCheckResult _latestRelease;
+
+        public ICommand CheckUpdateCommand { get; }
+        public ICommand OpenUpdateReleaseCommand { get; }
+        public ICommand UpdateNowCommand { get; }
+
+        async Task CheckForUpdatesAsync(bool silent)
+        {
+            if (IsCheckingUpdate) return;
+            IsCheckingUpdate = true;
+            if (!silent) UpdateStatusText = Loc.T("update_checking");
+            try
+            {
+                var res = await UpdateChecker.CheckLatestAsync(CancellationToken.None);
+                if (res == null)
+                {
+                    if (!silent) UpdateStatusText = Loc.T("update_check_failed");
+                    return;
+                }
+                if (res.IsUpdateAvailable)
+                {
+                    _latestRelease = res;
+                    _updateUrl = res.ReleaseUrl;
+                    HasNewUpdate = true;
+                    UpdateStatusText = Loc.F("update_available", res.LatestVersion);
+                }
+                else
+                {
+                    _latestRelease = null;
+                    HasNewUpdate = false;
+                    UpdateStatusText = silent ? null : Loc.T("update_latest");
+                }
+            }
+            catch (Exception ex)
+            {
+                Log.Warn("Update check failed: " + ex.Message);
+                if (!silent) UpdateStatusText = Loc.T("update_check_failed");
+            }
+            finally { IsCheckingUpdate = false; }
+        }
+
+        async Task UpdateNowAsync()
+        {
+            if (_latestRelease == null || IsUpdating) return;
+            var owner = Application.Current?.MainWindow;
+            var confirm = owner != null
+                ? MessageBox.Show(owner, Loc.F("update_confirm_body", _latestRelease.LatestVersion), AppVersion.AppName,
+                    MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes)
+                : MessageBox.Show(Loc.F("update_confirm_body", _latestRelease.LatestVersion), AppVersion.AppName,
+                    MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.Yes);
+            if (confirm != MessageBoxResult.Yes) return;
+
+            var isInstaller = UpdateChecker.IsInstalledCopy(AppPaths.AppDir);
+            if ((isInstaller && string.IsNullOrEmpty(_latestRelease.InstallerUrl)) ||
+                (!isInstaller && string.IsNullOrEmpty(_latestRelease.PortableUrl)))
+            {
+                if (UpdateChecker.IsTrustedReleaseUrl(_updateUrl)) OpenShell(_updateUrl);
+                return;
+            }
+
+            IsUpdating = true;
+            var progress = new Progress<double>(p => UpdateStatusText = Loc.F("downloading", (int)(p * 100)));
+            try
+            {
+                UpdateStatusText = Loc.F("downloading", 0);
+                var file = await UpdateService.DownloadAndVerifyAsync(_latestRelease, isInstaller, progress, CancellationToken.None);
+                if (string.IsNullOrEmpty(file))
+                {
+                    UpdateStatusText = Loc.T("update_failed");
+                    return;
+                }
+                await StopOpenVpnIfActiveAsync();
+                if (isInstaller) UpdateService.LaunchInstaller(file);
+                else UpdateService.LaunchPortableUpdater(file, AppPaths.AppDir);
+
+                if (Application.Current?.MainWindow is MainWindow mw) await mw.CloseForSetupAsync();
+                else Application.Current?.Shutdown();
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Self-update failed", ex);
+                UpdateStatusText = Loc.T("update_failed");
+            }
+            finally
+            {
+                IsUpdating = false;
+                if (_latestRelease != null && UpdateStatusText == null)
+                    UpdateStatusText = Loc.F("update_available", _latestRelease.LatestVersion);
+            }
+        }
+
         bool ArmKillSwitch(VpnServer server)
         {
             if (server == null) return false;
             var sanitized = OvpnSanitizer.Sanitize(server.DecodeOpenVpnConfig());
-            var endpoint = TunnelPlan.IsIPv4(sanitized.RemoteHost) ? System.Net.IPAddress.Parse(sanitized.RemoteHost) :
-                TunnelPlan.IsIPv4(server.Ip) ? System.Net.IPAddress.Parse(server.Ip) : null;
+            var endpoint = OpenVpnController.ResolveKillSwitchEndpoint(sanitized.RemoteHost, server.Ip);
             var ok = sanitized.IsUsable && endpoint != null && Ipv6Guard.Instance.EnableKillSwitch(endpoint,
                 sanitized.RemotePort, sanitized.IsUdp ? (byte)17 : (byte)6, _settings.AllowLocalLan);
             if (!ok) Log.Warn("Kill switch is configured but could not be armed for the selected VPN server");

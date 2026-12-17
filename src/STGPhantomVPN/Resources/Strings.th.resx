@@ -1,4 +1,4 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -629,5 +629,44 @@
   </data>
   <data name="lang_my" xml:space="preserve">
     <value>မြန်မာ</value>
+  </data>
+  <data name="auto_reconnect_summary" xml:space="preserve">
+    <value>เชื่อมต่อใหม่อัตโนมัติหากการเชื่อมต่อ VPN หลุดโดยไม่คาดคิด</value>
+  </data>
+  <data name="update_check_failed" xml:space="preserve">
+    <value>ไม่สามารถตรวจสอบการอัปเดตได้</value>
+  </data>
+  <data name="favorites_only" xml:space="preserve">
+    <value>รายการโปรด</value>
+  </data>
+  <data name="update_latest" xml:space="preserve">
+    <value>คุณกำลังใช้เวอร์ชันล่าสุดอยู่</value>
+  </data>
+  <data name="update_checking" xml:space="preserve">
+    <value>กำลังตรวจสอบการอัปเดต…</value>
+  </data>
+  <data name="auto_reconnect" xml:space="preserve">
+    <value>เชื่อมต่อใหม่อัตโนมัติ</value>
+  </data>
+  <data name="update_check" xml:space="preserve">
+    <value>ตรวจสอบการอัปเดต</value>
+  </data>
+  <data name="favorite_toggle_tip" xml:space="preserve">
+    <value>สลับรายการโปรด</value>
+  </data>
+  <data name="update_download" xml:space="preserve">
+    <value>ดาวน์โหลดอัปเดต</value>
+  </data>
+  <data name="update_available" xml:space="preserve">
+    <value>มีเวอร์ชันใหม่ {0} พร้อมให้ดาวน์โหลด!</value>
+  </data>
+  <data name="update_now" xml:space="preserve">
+    <value>อัปเดตทันที</value>
+  </data>
+  <data name="update_confirm_body" xml:space="preserve">
+    <value>ดาวน์โหลดและติดตั้งเวอร์ชัน {0} ตอนนี้หรือไม่? แอปจะตัดการเชื่อมต่อ VPN (หากเชื่อมต่ออยู่) และเริ่มใหม่</value>
+  </data>
+  <data name="update_failed" xml:space="preserve">
+    <value>อัปเดตไม่สำเร็จ โปรดลองอีกครั้งหรือดาวน์โหลดด้วยตนเองจาก GitHub</value>
   </data>
 </root>
