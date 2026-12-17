@@ -92,7 +92,7 @@ namespace STGPhantomVPN.Core
 
     public static class AppVersion
     {
-        public const string Current = "1.2.7";
+        public const string Current = "1.2.8";
         public const string AppName = "STG Phantom VPN";
     }
 }

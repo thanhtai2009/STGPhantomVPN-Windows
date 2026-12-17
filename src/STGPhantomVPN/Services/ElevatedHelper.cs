@@ -82,7 +82,8 @@ namespace STGPhantomVPN.Services
                     while (true)
                     {
                         var i = System.Threading.WaitHandle.WaitAny(handles);
-                        if (i <= 1) break;
+                        if (i != 2 || app.HasExited) break;
+                        update.Reset();
                         try
                         {
                             var state = Ipv6Guard.ReadState(token);
