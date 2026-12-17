@@ -210,8 +210,20 @@
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
-                                        <views:InfoBar Margin="0,12,0,0" Severity="Warning" Message="{Binding PrereqRootWarning}"
-                                                       Visibility="{Binding HasPrereqRootWarning, Converter={StaticResource BoolToVis}}" />
+                                        <StackPanel Margin="0,12,0,0" Visibility="{Binding HasPrereqRootWarning, Converter={StaticResource BoolToVis}}">
+                                            <views:InfoBar Severity="Warning" Message="{Binding PrereqRootWarning}" />
+                                            <WrapPanel Margin="0,8,0,0">
+                                                <Button Style="{StaticResource Fluent.AccentButton}" Margin="0,0,8,0"
+                                                        Command="{Binding InstallRootCertsCommand}"
+                                                        Content="{Binding [prereq_install_roots], Source={x:Static svc:Loc.Instance}}" />
+                                                <Button Command="{Binding OpenUpdateLinkCommand}" CommandParameter="{Binding RootCertCatalogUrl}">
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <views:Glyph Kind="OpenInNew" Width="14" Height="14" VerticalAlignment="Center" />
+                                                        <TextBlock Margin="6,0,0,0" VerticalAlignment="Center" Text="KB931125" />
+                                                    </StackPanel>
+                                                </Button>
+                                            </WrapPanel>
+                                        </StackPanel>
                                         <ProgressBar Margin="0,16,0,0" Style="{StaticResource Fluent.ProgressBar}"
                                                      Visibility="{Binding IsPrereqBusy, Converter={StaticResource BoolToVis}}" />
                                         <TextBlock Margin="0,8,0,0" Style="{StaticResource Muted}" Text="{Binding PrereqMessage}"

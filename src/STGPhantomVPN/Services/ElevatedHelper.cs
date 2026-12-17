@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 using System.Security.Principal;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -38,6 +40,7 @@ namespace STGPhantomVPN.Services
                 {
                     case "install-msi": return args.Length == 4 ? InstallMsi(args[2], args[3]) : ExitBadArgs;
                     case "tap-create": return args.Length == 2 ? CreateTapAdapter() : ExitBadArgs;
+                    case "sync-roots": return args.Length == 2 ? SyncRootCertificates() : ExitBadArgs;
                     case "remove-data": return args.Length == 2 ? RemoveSecureData() : ExitBadArgs;
                     case Ipv6Firewall.HelperVerb: return RunIpv6Guard(args);
                     default: return ExitBadArgs;
@@ -176,6 +179,47 @@ namespace STGPhantomVPN.Services
                 var code = RunWait(path, "create --hwid " + CommandLine.Quote(TapDetector.HardwareId));
                 Log.Info("tapctl create exit code " + code);
                 return code == 0 ? ExitOk : ExitFailed;
+            }
+        }
+
+        /// <summary>Installs the pinned official root certificates (DigiCert Trusted Root G4, ISRG Root X1) into LocalMachine\Root.</summary>
+        static int SyncRootCertificates()
+        {
+            var targets = new[]
+            {
+                (Resource: "STGPhantomVPN.Assets.Roots.DigiCertTrustedRootG4.crt", Cert: Prerequisites.DigiCertTrustedRootG4),
+                (Resource: "STGPhantomVPN.Assets.Roots.ISRG_Root_X1.crt", Cert: Prerequisites.IsrgRootX1),
+            };
+            var asm = Assembly.GetExecutingAssembly();
+            using (var store = new X509Store(StoreName.Root, StoreLocation.LocalMachine))
+            {
+                store.Open(OpenFlags.ReadWrite);
+                try
+                {
+                    foreach (var (resName, expected) in targets)
+                    {
+                        if (store.Certificates.Find(X509FindType.FindByThumbprint, expected.Sha1Thumbprint, false).Count > 0)
+                            continue;
+                        using (var s = asm.GetManifestResourceStream(resName))
+                        {
+                            if (s == null) { Log.Error("Missing embedded root resource " + resName); return ExitFailed; }
+                            using (var ms = new MemoryStream())
+                            {
+                                s.CopyTo(ms);
+                                var cert = new X509Certificate2(ms.ToArray());
+                                if (!string.Equals(cert.Thumbprint, expected.Sha1Thumbprint, StringComparison.OrdinalIgnoreCase))
+                                {
+                                    Log.Error("Thumbprint mismatch for " + expected.Name);
+                                    return ExitHashMismatch;
+                                }
+                                store.Add(cert);
+                                Log.Info("Installed root certificate " + expected.Name + " (" + expected.Sha1Thumbprint + ")");
+                            }
+                        }
+                    }
+                    return ExitOk;
+                }
+                finally { store.Close(); }
             }
         }
 

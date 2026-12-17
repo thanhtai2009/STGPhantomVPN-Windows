@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>เชื่อมต่อกับเซิร์ฟเวอร์ที่เลือกโดยอัตโนมัติเมื่อแอปเริ่มทำงาน</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>อัปเดตใบรับรองราก</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>กำลังดาวน์โหลดและติดตั้งใบรับรองรากจาก Windows Update…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>อัปเดตใบรับรองรากอัตโนมัติไม่สำเร็จ โปรดเปิด KB931125 เพื่อติดตั้งด้วยตนเอง</value>
+  </data>
 </root>

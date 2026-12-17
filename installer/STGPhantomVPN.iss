@@ -5,7 +5,7 @@
 ; AppDir is the same folder that goes into the portable zip (exe, DLLs, satellite folders, Assets, licenses).
 
 #ifndef AppVersion
-  #define AppVersion "1.2.9"
+  #define AppVersion "1.3.0"
 #endif
 #ifndef AppDir
   #error Define AppDir: the staged application folder.
@@ -18,6 +18,7 @@
 #define AppExe "STGPhantomVPN.exe"
 #define AppPublisher "PNC STG"
 #define NetFxUrl "https://dotnet.microsoft.com/download/dotnet-framework/net48"
+#define NetFxWebUrl "https://go.microsoft.com/fwlink/?LinkId=2085155"
 
 [Setup]
 ; Fixed for the life of the product; must match InstallInfo.AppId in Core/HelperPlacement.cs.
@@ -82,6 +83,15 @@ Name: "chinesesimplified"; MessagesFile: "Languages\ChineseSimplified.isl"
 english.NetFxMissing={#AppName} needs Microsoft .NET Framework 4.8, which is not installed on this computer.%n%nDownload it from Microsoft:%n%1%n%nOpen the download page now? Setup will exit; run it again after installing .NET Framework 4.8.
 vietnamese.NetFxMissing={#AppName} cần Microsoft .NET Framework 4.8 nhưng máy này chưa cài.%n%nTải từ trang chính thức của Microsoft:%n%1%n%nMở trang tải ngay? Trình cài đặt sẽ thoát; hãy chạy lại sau khi cài .NET Framework 4.8.
 chinesesimplified.NetFxMissing={#AppName} 需要 Microsoft .NET Framework 4.8，但此计算机尚未安装。%n%n请从 Microsoft 官方网站下载：%n%1%n%n现在打开下载页面吗？安装程序将退出；安装 .NET Framework 4.8 后请重新运行。
+english.NetFxInstallPrompt={#AppName} requires Microsoft .NET Framework 4.8, which is not installed on this computer.%n%nDownload and install Microsoft .NET Framework 4.8 automatically now?
+vietnamese.NetFxInstallPrompt={#AppName} cần Microsoft .NET Framework 4.8 nhưng máy này chưa cài.%n%nBạn có muốn trình cài đặt tự tải và cài Microsoft .NET Framework 4.8 ngay bây giờ không?
+chinesesimplified.NetFxInstallPrompt={#AppName} 需要 Microsoft .NET Framework 4.8，但此计算机尚未安装。%n%n是否立即自动下载并安装 Microsoft .NET Framework 4.8？
+english.NetFxDownloading=Downloading Microsoft .NET Framework 4.8...
+vietnamese.NetFxDownloading=Đang tải Microsoft .NET Framework 4.8...
+chinesesimplified.NetFxDownloading=正在下载 Microsoft .NET Framework 4.8...
+english.NetFxInstalling=Installing Microsoft .NET Framework 4.8 (this may take a few minutes)...
+vietnamese.NetFxInstalling=Đang cài đặt Microsoft .NET Framework 4.8 (có thể mất vài phút)...
+chinesesimplified.NetFxInstalling=正在安装 Microsoft .NET Framework 4.8（可能需要几分钟）...
 english.Win7Note=Windows 7 SP1: on first start the app checks for the required updates (KB2999226, KB4474419, KB4019990) and shows Microsoft Update Catalog links for any that are missing.
 vietnamese.Win7Note=Windows 7 SP1: khi chạy lần đầu, ứng dụng sẽ kiểm tra các bản cập nhật cần thiết (KB2999226, KB4474419, KB4019990) và hiện liên kết Microsoft Update Catalog cho bản còn thiếu.
 chinesesimplified.Win7Note=Windows 7 SP1：应用首次启动时会检查所需更新（KB2999226、KB4474419、KB4019990），并为缺少的更新显示 Microsoft Update Catalog 链接。
@@ -163,6 +173,20 @@ begin
   end;
 end;
 
+var
+  DownloadPage: TDownloadWizardPage;
+  NetFxNeedsRestart: Boolean;
+
+function OnDownloadProgress(const Url, FileName: String; const Progress, ProgressMax: Int64): Boolean;
+begin
+  Result := True;
+end;
+
+procedure InitializeWizard;
+begin
+  DownloadPage := CreateDownloadPage(SetupMessage(msgWizardPreparing), CustomMessage('NetFxDownloading'), @OnDownloadProgress);
+end;
+
 function IsNetFx48Installed: Boolean;
 var
   Release: Cardinal;
@@ -172,16 +196,72 @@ begin
 end;
 
 function InitializeSetup: Boolean;
+begin
+  NetFxNeedsRestart := False;
+  Result := True;
+end;
+
+procedure PromptManualNetFx;
 var
   ErrorCode: Integer;
 begin
-  Result := IsNetFx48Installed;
-  if not Result then
+  if SuppressibleMsgBox(FmtMessage(CustomMessage('NetFxMissing'), ['{#NetFxUrl}']), mbCriticalError, MB_YESNO, IDNO) = IDYES then
+    ShellExecAsOriginalUser('open', '{#NetFxUrl}', '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+end;
+
+function InstallNetFx48: Boolean;
+var
+  InstallerPath: String;
+  ResultCode: Integer;
+begin
+  Result := False;
+  DownloadPage.Clear;
+  DownloadPage.Add('{#NetFxWebUrl}', 'ndp48-web.exe', '');
+  DownloadPage.Show;
+  try
+    try
+      DownloadPage.Download;
+      InstallerPath := ExpandConstant('{tmp}\ndp48-web.exe');
+      DownloadPage.SetText(CustomMessage('NetFxInstalling'), '');
+      DownloadPage.SetProgress(100, 100);
+      if not Exec(InstallerPath, '/passive /norestart', '', SW_SHOW, ewWaitUntilTerminated, ResultCode) then
+        ResultCode := -1;
+      Log('.NET Framework 4.8 installer exit code: ' + IntToStr(ResultCode));
+      if ResultCode = 3010 then
+        NetFxNeedsRestart := True;
+      Result := ((ResultCode = 0) or (ResultCode = 3010)) and IsNetFx48Installed;
+    except
+      Log('Failed to download or install .NET Framework 4.8: ' + GetExceptionMessage);
+      Result := False;
+    end;
+  finally
+    DownloadPage.Hide;
+  end;
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  Result := True;
+  if (CurPageID = wpReady) and (not IsNetFx48Installed) then
   begin
     Log('.NET Framework 4.8 (Release >= 528040) not found');
-    if SuppressibleMsgBox(FmtMessage(CustomMessage('NetFxMissing'), ['{#NetFxUrl}']), mbCriticalError, MB_YESNO, IDNO) = IDYES then
-      ShellExecAsOriginalUser('open', '{#NetFxUrl}', '', '', SW_SHOWNORMAL, ewNoWait, ErrorCode);
+    if SuppressibleMsgBox(CustomMessage('NetFxInstallPrompt'), mbConfirmation, MB_YESNO, IDYES) <> IDYES then
+    begin
+      PromptManualNetFx;
+      Result := False;
+      Exit;
+    end;
+    if not InstallNetFx48 then
+    begin
+      PromptManualNetFx;
+      Result := False;
+    end;
   end;
+end;
+
+function NeedRestart: Boolean;
+begin
+  Result := NetFxNeedsRestart;
 end;
 
 function IsWindows7: Boolean;

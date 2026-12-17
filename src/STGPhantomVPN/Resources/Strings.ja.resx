@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>アプリ起動時に選択中のサーバーへ自動接続します</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>ルート証明書を更新</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>Windows Update からルート証明書をダウンロードしてインストールしています…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>ルート証明書の自動更新に失敗しました。KB931125 を開いて手動でインストールしてください。</value>
+  </data>
 </root>

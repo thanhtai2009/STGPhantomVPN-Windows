@@ -95,6 +95,9 @@ namespace STGPhantomVPN.Core
         /// <summary>Root of the Let's Encrypt certificates used by the download and VPN Gate hosts.</summary>
         public static readonly RootCertificate IsrgRootX1 = new RootCertificate("ISRG Root X1", "CABD2A79A1076A31F21D253635CB039D4329A5E8");
 
+        /// <summary>Microsoft Update Catalog search for the Windows Root Certificate Program update (KB931125).</summary>
+        public const string RootCertUpdateUrl = "https://www.catalog.update.microsoft.com/Search.aspx?q=KB931125";
+
         public const string UcrtFile = "ucrtbase.dll";
         public const string D3DCompilerFile = "d3dcompiler_47.dll";
         public const string KernelFile = "ntoskrnl.exe";

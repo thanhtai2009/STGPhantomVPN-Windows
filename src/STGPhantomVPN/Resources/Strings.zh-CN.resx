@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>应用启动时自动连接到所选服务器</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>更新根证书</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>正在从 Windows Update 下载并安装根证书…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>自动更新根证书失败。请打开 KB931125 手动下载安装。</value>
+  </data>
 </root>

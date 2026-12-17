@@ -69,6 +69,7 @@ namespace STGPhantomVPN.ViewModels
             OpenUpdateReleaseCommand = new RelayCommand(() => { if (UpdateChecker.IsTrustedReleaseUrl(_updateUrl)) OpenShell(_updateUrl); });
             UpdateNowCommand = new AsyncCommand(UpdateNowAsync, () => HasNewUpdate && !IsUpdating);
             PrereqRecheckCommand = new AsyncCommand(RecheckPrerequisitesAsync, () => !IsPrereqBusy);
+            InstallRootCertsCommand = new AsyncCommand(InstallRootCertsAsync, () => !IsPrereqBusy);
             PrereqDismissCommand = new RelayCommand(() => PrereqDialogOpen = false, () => !IsPrereqBusy);
             ShowPrereqCommand = new RelayCommand(OpenPrereqDialog);
             ReconnectCommand = new AsyncCommand(ReconnectAsync, () => !IsBusy);
@@ -743,7 +744,9 @@ namespace STGPhantomVPN.ViewModels
         public bool HasPrereqMessage => !string.IsNullOrEmpty(PrereqMessage);
 
         public ICommand PrereqRecheckCommand { get; }
+        public ICommand InstallRootCertsCommand { get; }
         public ICommand PrereqDismissCommand { get; }
+        public string RootCertCatalogUrl => Prerequisites.RootCertUpdateUrl;
         public ICommand ShowPrereqCommand { get; }
         public ICommand OpenUpdateLinkCommand { get; }
 
@@ -804,6 +807,26 @@ namespace STGPhantomVPN.ViewModels
             RefreshTexts();
             await DetectOpenVpnAsync();
             if (_openVpnPath != null) await CheckTapAsync(PrereqDialogOpen ? (TapPromptTrigger?)null : TapPromptTrigger.Startup);
+        }
+
+        async Task InstallRootCertsAsync()
+        {
+            IsPrereqBusy = true;
+            PrereqMessage = Loc.T("prereq_installing_roots");
+            int code;
+            try { code = await Elevation.RunHelperAsync("sync-roots"); }
+            catch (Exception ex)
+            {
+                Log.Error("Root certificate sync failed", ex);
+                code = ElevatedHelper.ExitFailed;
+            }
+            if (code == 0)
+            {
+                await RecheckPrerequisitesAsync();
+                return;
+            }
+            IsPrereqBusy = false;
+            PrereqMessage = Loc.T(code == -1 ? "install_uac_declined" : "prereq_roots_failed");
         }
 
         void UpdatePrereqTexts()

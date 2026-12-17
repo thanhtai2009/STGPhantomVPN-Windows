@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>앱이 시작될 때 선택한 서버에 자동으로 연결합니다</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>루트 인증서 업데이트</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>Windows Update에서 루트 인증서를 다운로드하여 설치하는 중…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>루트 인증서 자동 업데이트에 실패했습니다. KB931125를 열어 수동으로 설치하세요.</value>
+  </data>
 </root>

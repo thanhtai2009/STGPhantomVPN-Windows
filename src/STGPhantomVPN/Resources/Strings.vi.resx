@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>Tự động kết nối tới máy chủ đã chọn lúc khởi chạy</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>Cập nhật chứng chỉ gốc</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>Đang tải và cài chứng chỉ gốc từ Windows Update…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>Không tự cập nhật được chứng chỉ gốc. Hãy mở KB931125 để tải và cài thủ công.</value>
+  </data>
 </root>

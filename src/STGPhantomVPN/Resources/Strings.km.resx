@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>ភ្ជាប់ទៅម៉ាស៊ីនមេដែលបានជ្រើសរើសដោយស្វ័យប្រវត្តិ</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>ធ្វើបច្ចុប្បន្នភាពវិញ្ញាបនបត្រឫស</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>កំពុងទាញយក និងដំឡើងវិញ្ញាបនបត្រឫសពី Windows Update…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>ការធ្វើបច្ចុប្បន្នភាពវិញ្ញាបនបត្រឫសដោយស្វ័យប្រវត្តិបានបរាជ័យ។ សូមបើក KB931125 ដើម្បីដំឡើងដោយដៃ។</value>
+  </data>
 </root>

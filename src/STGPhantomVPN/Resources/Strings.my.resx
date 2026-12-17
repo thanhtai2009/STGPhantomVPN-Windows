@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>အက်ပ်စတင်ချိန်တွင် ရွေးချယ်ထားသော ဆာဗာသို့ အလိုအလျောက်ချိတ်ဆက်မည်</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>Root လက်မှတ်များ အပ်ဒိတ်လုပ်ရန်</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>Windows Update မှ root လက်မှတ်များကို ဒေါင်းလုဒ်လုပ်၍ ထည့်သွင်းနေသည်…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>Root လက်မှတ် အလိုအလျောက် အပ်ဒိတ်မအောင်မြင်ပါ။ ကိုယ်တိုင်ထည့်သွင်းရန် KB931125 ကိုဖွင့်ပါ။</value>
+  </data>
 </root>

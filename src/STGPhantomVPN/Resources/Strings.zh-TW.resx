@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>應用程式啟動時自動連線至所選伺服器</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>更新根憑證</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>正在從 Windows Update 下載並安裝根憑證…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>自動更新根憑證失敗。請開啟 KB931125 手動下載安裝。</value>
+  </data>
 </root>

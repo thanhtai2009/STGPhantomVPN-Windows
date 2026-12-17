@@ -705,4 +705,13 @@
   <data name="auto_connect_start_summary" xml:space="preserve">
     <value>Automatically connect to the selected server when the app starts</value>
   </data>
+  <data name="prereq_install_roots" xml:space="preserve">
+    <value>Update root certificates</value>
+  </data>
+  <data name="prereq_installing_roots" xml:space="preserve">
+    <value>Downloading and installing root certificates from Windows Update…</value>
+  </data>
+  <data name="prereq_roots_failed" xml:space="preserve">
+    <value>Automatic root certificate update failed. Open KB931125 to install manually.</value>
+  </data>
 </root>
