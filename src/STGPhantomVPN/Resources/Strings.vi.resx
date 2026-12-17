@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>Cập nhật thất bại. Vui lòng thử lại hoặc tải thủ công trên GitHub.</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>Ví dụ: 192.168.10.0/24, vietcombank.com.vn</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>Tự mở thu gọn dưới khay hệ thống khi đăng nhập</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>Khởi động cùng Windows</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>Tên Wi-Fi (SSID) tin cậy, cách nhau bằng dấu phẩy hoặc xuống dòng</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>Tự kết nối khi mở app</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>Tự bảo vệ trên Wi-Fi lạ</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>Đo ping</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>Tin cậy Wi-Fi này</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>Cho phép các IP/CIDR hoặc tên miền đi thẳng không qua VPN</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>Split Tunneling</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>Tự bật VPN khi vào mạng Wi-Fi không nằm trong danh sách tin cậy</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>Tự động kết nối tới máy chủ đã chọn lúc khởi chạy</value>
+  </data>
 </root>

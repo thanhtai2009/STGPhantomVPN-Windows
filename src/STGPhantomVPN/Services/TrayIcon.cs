@@ -82,6 +82,12 @@ namespace STGPhantomVPN.Services
             _icon.ShowBalloonTip(5000, Loc.T("tray_hint_title"), Loc.T("tray_hint_body"), Forms.ToolTipIcon.Info);
         }
 
+        public void ShowNotification(string title, string message, bool warning = false)
+        {
+            if (_disposed || string.IsNullOrEmpty(message)) return;
+            _icon.ShowBalloonTip(3000, title ?? AppVersion.AppName, message, warning ? Forms.ToolTipIcon.Warning : Forms.ToolTipIcon.Info);
+        }
+
         void OnViewModelChanged(object sender, PropertyChangedEventArgs e)
         {
             switch (e.PropertyName)

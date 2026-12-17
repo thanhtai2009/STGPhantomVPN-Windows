@@ -54,6 +54,7 @@ namespace STGPhantomVPN.ViewModels
         /// <summary>"ok", "warn" or "" (neutral), for the verdict colour.</summary>
         public string IpStatusKind { get; private set; } = "";
         public string IpStatusText { get; private set; } = "";
+        public string ActiveSystemDnsText { get; private set; } = "—";
 
         bool CanMeasureReal => _vpn.State == VpnState.Disconnected || _vpn.State == VpnState.Error || _vpn.State == VpnState.Refused;
 
@@ -194,8 +195,9 @@ namespace STGPhantomVPN.ViewModels
         void RaiseIp()
         {
             UpdateIpStatus();
+            ActiveSystemDnsText = PublicDns.ActiveSystemDnsSummary();
             foreach (var p in new[] { nameof(IsCheckingIp), nameof(RealIpText), nameof(RealIpDetails), nameof(RealIpCode), nameof(RealIpv6Text),
-                                      nameof(VpnIpText), nameof(VpnIpDetails), nameof(VpnIpCode), nameof(VpnIpv6Text), nameof(IpStatusKind), nameof(IpStatusText) })
+                                      nameof(VpnIpText), nameof(VpnIpDetails), nameof(VpnIpCode), nameof(VpnIpv6Text), nameof(IpStatusKind), nameof(IpStatusText), nameof(ActiveSystemDnsText) })
                 Raise(p);
             CommandManager.InvalidateRequerySuggested();
         }

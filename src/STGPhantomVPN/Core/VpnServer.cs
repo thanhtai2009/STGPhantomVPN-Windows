@@ -20,6 +20,7 @@ namespace STGPhantomVPN.Core
         public string Operator { get; set; } = "";
         public string OpenVpnConfigBase64 { get; set; } = "";
         public bool IsFavorite { get; set; }
+        public int? MeasuredPingMs { get; set; }
 
         public string Key => HostName + "|" + Ip;
         public string DisplayName => string.IsNullOrWhiteSpace(HostName) ? Ip : HostName;
@@ -29,7 +30,7 @@ namespace STGPhantomVPN.Core
             string.Equals(CountryShort, "VN", StringComparison.OrdinalIgnoreCase) ||
             CountryLong.IndexOf("Viet", StringComparison.OrdinalIgnoreCase) >= 0;
 
-        public string PingText => Ping > 0 ? Ping + " ms" : "—";
+        public string PingText => MeasuredPingMs.HasValue ? MeasuredPingMs.Value + " ms" : Ping > 0 ? Ping + " ms" : "—";
         public string SpeedText => Formatters.FormatLinkSpeed(Speed);
 
         /// <summary>Decodes the embedded OpenVPN profile; null when it is not a plausible client config.</summary>
@@ -138,6 +139,7 @@ namespace STGPhantomVPN.Core
     }
 
     public enum ServerSort { Score, Ping, Speed, Country }
+    public enum ProtocolFilter { All, Tcp, Udp }
 
     /// <summary>Sorting and default-pick rules mirrored from the Android app.</summary>
     public static class ServerPicker
@@ -157,12 +159,14 @@ namespace STGPhantomVPN.Core
         }
 
         public static List<VpnServer> FilterAndSort(IEnumerable<VpnServer> servers, string query, ServerSort sort,
-            ISet<string> favorites = null, bool favoritesOnly = false)
+            ISet<string> favorites = null, bool favoritesOnly = false, ProtocolFilter protocol = ProtocolFilter.All)
         {
             var q = (query ?? "").Trim().ToLowerInvariant();
             var list = servers;
             if (favoritesOnly)
                 list = favorites == null ? Enumerable.Empty<VpnServer>() : list.Where(s => favorites.Contains(s.Key));
+            if (protocol == ProtocolFilter.Tcp) list = list.Where(s => s.PrefersTcp());
+            else if (protocol == ProtocolFilter.Udp) list = list.Where(s => !s.PrefersTcp());
             if (q.Length > 0)
             {
                 list = list.Where(s =>
@@ -175,7 +179,10 @@ namespace STGPhantomVPN.Core
             IEnumerable<VpnServer> sorted;
             switch (sort)
             {
-                case ServerSort.Ping: sorted = list.OrderBy(s => s.Ping <= 0).ThenBy(s => s.Ping); break;
+                case ServerSort.Ping:
+                    sorted = list.OrderBy(s => (s.MeasuredPingMs ?? (s.Ping > 0 ? s.Ping : int.MaxValue)))
+                                 .ThenBy(s => s.Ping <= 0);
+                    break;
                 case ServerSort.Speed: sorted = list.OrderByDescending(s => s.Speed); break;
                 case ServerSort.Country: sorted = list.OrderBy(s => s.CountryLong, StringComparer.OrdinalIgnoreCase); break;
                 default: sorted = list.OrderByDescending(s => s.Score); break;

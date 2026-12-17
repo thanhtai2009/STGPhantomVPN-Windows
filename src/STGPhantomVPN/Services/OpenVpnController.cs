@@ -303,6 +303,11 @@ namespace STGPhantomVPN.Services
                 a.Append(" --route 172.16.0.0 255.240.0.0 net_gateway");
                 a.Append(" --route 192.168.0.0 255.255.0.0 net_gateway");
             }
+            if (!string.IsNullOrWhiteSpace(options.SplitTunnelBypassList))
+            {
+                var routes = SplitTunnel.ResolveBypassRoutes(options.SplitTunnelBypassList);
+                foreach (var r in SplitTunnel.OpenVpnOptions(routes)) a.Append(' ').Append(r);
+            }
             return a.ToString();
         }
 
@@ -834,5 +839,6 @@ namespace STGPhantomVPN.Services
         public bool KillSwitch { get; set; }
         /// <summary>Resolvers replacing the server's DNS; null keeps what the server pushes.</summary>
         public string[] DnsServers { get; set; }
+        public string SplitTunnelBypassList { get; set; }
     }
 }

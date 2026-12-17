@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>Update failed. Please try again or download manually from GitHub.</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>Example: 192.168.10.0/24, example.com</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>Start minimized in the notification area when signing in</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>Launch at Windows startup</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>Trusted Wi-Fi SSIDs (comma or newline separated)</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>Auto-connect on startup</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>Auto-protect on untrusted Wi-Fi</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>Ping test</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>Trust current</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>Bypass the VPN for specific IPv4 addresses, CIDRs, or domains</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>Split Tunneling</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>Automatically connect VPN when joining a Wi-Fi not in the trusted list</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>Automatically connect to the selected server when the app starts</value>
+  </data>
 </root>

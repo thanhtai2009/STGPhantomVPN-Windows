@@ -76,6 +76,14 @@
                                     Description="{Binding [minimize_to_tray_summary], Source={x:Static svc:Loc.Instance}}">
                     <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding MinimizeToTray}" />
                 </views:SettingsCard>
+                <views:SettingsCard Icon="Windows" Header="{Binding [launch_startup], Source={x:Static svc:Loc.Instance}}"
+                                    Description="{Binding [launch_startup_summary], Source={x:Static svc:Loc.Instance}}">
+                    <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding LaunchAtStartup}" />
+                </views:SettingsCard>
+                <views:SettingsCard Icon="Power" Header="{Binding [auto_connect_start], Source={x:Static svc:Loc.Instance}}"
+                                    Description="{Binding [auto_connect_start_summary], Source={x:Static svc:Loc.Instance}}">
+                    <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding AutoConnectOnStart}" />
+                </views:SettingsCard>
 
                 <!-- Connection -->
                 <TextBlock Style="{StaticResource Fluent.SectionHeader}" Text="{Binding [connection_section], Source={x:Static svc:Loc.Instance}}" />
@@ -98,6 +106,31 @@
                 <views:SettingsCard Icon="Refresh" Header="{Binding [auto_reconnect], Source={x:Static svc:Loc.Instance}}"
                                     Description="{Binding [auto_reconnect_summary], Source={x:Static svc:Loc.Instance}}">
                     <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding AutoReconnect}" />
+                </views:SettingsCard>
+                <views:SettingsCard Icon="Shield" Header="{Binding [wifi_autoprotect], Source={x:Static svc:Loc.Instance}}"
+                                    Description="{Binding [wifi_autoprotect_summary], Source={x:Static svc:Loc.Instance}}">
+                    <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding AutoProtectUntrustedWifi}" />
+                    <views:SettingsCard.Footer>
+                        <StackPanel Visibility="{Binding AutoProtectUntrustedWifi, Converter={StaticResource BoolToVis}}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Command="{Binding TrustCurrentWifiCommand}"
+                                        Content="{Binding [wifi_trust_current], Source={x:Static svc:Loc.Instance}}" />
+                                <TextBox Style="{StaticResource Fluent.TextBox}"
+                                         Text="{Binding TrustedWifiSsids, UpdateSourceTrigger=PropertyChanged, Delay=400}"
+                                         views:FluentAssist.Placeholder="{Binding [wifi_trusted_hint], Source={x:Static svc:Loc.Instance}}" />
+                            </DockPanel>
+                        </StackPanel>
+                    </views:SettingsCard.Footer>
+                </views:SettingsCard>
+                <views:SettingsCard Icon="Network" Header="{Binding [split_tunnel], Source={x:Static svc:Loc.Instance}}"
+                                    Description="{Binding [split_tunnel_summary], Source={x:Static svc:Loc.Instance}}">
+                    <ToggleButton Style="{StaticResource Fluent.ToggleSwitch}" IsChecked="{Binding SplitTunnelEnabled}" />
+                    <views:SettingsCard.Footer>
+                        <TextBox Visibility="{Binding SplitTunnelEnabled, Converter={StaticResource BoolToVis}}"
+                                 Style="{StaticResource Fluent.TextBox}" AcceptsReturn="True" MinHeight="56"
+                                 Text="{Binding SplitTunnelBypassList, UpdateSourceTrigger=PropertyChanged, Delay=400}"
+                                 views:FluentAssist.Placeholder="{Binding [split_tunnel_hint], Source={x:Static svc:Loc.Instance}}" />
+                    </views:SettingsCard.Footer>
                 </views:SettingsCard>
 
                 <!-- DNS while connected: server default, public resolvers, or custom IPv4 -->

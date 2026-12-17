@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -55,7 +56,17 @@ namespace STGPhantomVPN
             ListenForActivation(window);
             ListenForSetupClose(window);
             SessionEnding += (s, a) => window.OnSessionEnding();
-            window.Show();
+            var startMinimized = e.Args.Any(a => string.Equals(a, "--minimized", StringComparison.OrdinalIgnoreCase));
+            if (startMinimized)
+            {
+                window.WindowState = WindowState.Minimized;
+                window.Show();
+                window.Hide();
+            }
+            else
+            {
+                window.Show();
+            }
         }
 
         /// <summary>

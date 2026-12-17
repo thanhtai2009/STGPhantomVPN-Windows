@@ -25,6 +25,7 @@ namespace STGPhantomVPN
             _vm = new MainViewModel(settings);
             DataContext = _vm;
             _vm.PropertyChanged += OnViewModelChanged;
+            _vm.TrayNotifyRequested += (t, m, w) => { if (!IsVisible) _tray.ShowNotification(t, m, w); };
             _tray = new TrayIcon(_vm);
             _tray.OpenRequested += ShowFromTray;
             _tray.ExitRequested += () => _ = ExitFromTrayAsync();

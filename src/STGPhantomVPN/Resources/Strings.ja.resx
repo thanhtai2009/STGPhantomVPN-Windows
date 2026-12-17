@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>更新に失敗しました。再試行するかGitHubから手動でダウンロードしてください。</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>例: 192.168.10.0/24, example.com</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>サインイン時にトレイに最小化して起動します</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>Windows 起動時に実行</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>信頼する Wi-Fi SSID（カンマまたは改行区切り）</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>起動時に自動接続</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>信頼できない Wi-Fi で自動保護</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>Ping 測定</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>現在の Wi-Fi を信頼</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>指定した IPv4 / CIDR / ドメインを VPN 経由せず直接接続します</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>スプリットトンネリング</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>信頼済みリストにない Wi-Fi に接続すると自動で VPN を有効にします</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>アプリ起動時に選択中のサーバーへ自動接続します</value>
+  </data>
 </root>

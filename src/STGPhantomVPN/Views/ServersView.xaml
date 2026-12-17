@@ -35,14 +35,19 @@
 
         <!-- Sort chips; the update button (spinner while the background fetch runs) sits on the same row -->
         <DockPanel Grid.Row="2" Margin="0,8,0,0">
-            <Button DockPanel.Dock="Right" Margin="8,0,0,6" VerticalAlignment="Center" Command="{Binding RefreshCommand}"
-                    views:FluentAssist.IsBusy="{Binding IsLoading}">
-                <StackPanel Orientation="Horizontal">
-                    <views:Glyph Kind="Refresh" Width="16" Height="16" VerticalAlignment="Center"
-                                 Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}, ConverterParameter=invert}" />
-                    <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding [servers_refresh], Source={x:Static svc:Loc.Instance}}" />
-                </StackPanel>
-            </Button>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="8,0,0,6" VerticalAlignment="Center">
+                <Button Margin="0,0,6,0" Command="{Binding MeasurePingCommand}"
+                        views:FluentAssist.IsBusy="{Binding IsMeasuringPing}"
+                        Content="{Binding [measure_ping], Source={x:Static svc:Loc.Instance}}" />
+                <Button Command="{Binding RefreshCommand}"
+                        views:FluentAssist.IsBusy="{Binding IsLoading}">
+                    <StackPanel Orientation="Horizontal">
+                        <views:Glyph Kind="Refresh" Width="16" Height="16" VerticalAlignment="Center"
+                                     Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}, ConverterParameter=invert}" />
+                        <TextBlock Margin="8,0,0,0" VerticalAlignment="Center" Text="{Binding [servers_refresh], Source={x:Static svc:Loc.Instance}}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
             <WrapPanel VerticalAlignment="Center">
                 <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="sort"
                              IsChecked="{Binding Sort, Converter={StaticResource EqualsParam}, ConverterParameter=Score}"
@@ -59,6 +64,15 @@
                 <ToggleButton Style="{StaticResource Fluent.Choice}"
                               IsChecked="{Binding FavoritesOnly}"
                               Content="{Binding [favorites_only], Source={x:Static svc:Loc.Instance}}" />
+                <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="proto"
+                             IsChecked="{Binding Protocol, Converter={StaticResource EqualsParam}, ConverterParameter=All}"
+                             Content="All" />
+                <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="proto"
+                             IsChecked="{Binding Protocol, Converter={StaticResource EqualsParam}, ConverterParameter=Tcp}"
+                             Content="TCP" />
+                <RadioButton Style="{StaticResource Fluent.Choice}" GroupName="proto"
+                             IsChecked="{Binding Protocol, Converter={StaticResource EqualsParam}, ConverterParameter=Udp}"
+                             Content="UDP" />
             </WrapPanel>
         </DockPanel>
 

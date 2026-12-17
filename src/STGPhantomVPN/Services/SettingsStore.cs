@@ -39,6 +39,16 @@ namespace STGPhantomVPN.Services
         [DataMember] public bool KillSwitchEnabled { get; set; }
         /// <summary>Automatically reconnect when an active tunnel drops unexpectedly.</summary>
         [DataMember] public bool AutoReconnect { get; set; }
+        /// <summary>Automatically connect when the app starts.</summary>
+        [DataMember] public bool AutoConnectOnStart { get; set; }
+        /// <summary>Automatically connect when joining an untrusted Wi-Fi network.</summary>
+        [DataMember] public bool AutoProtectUntrustedWifi { get; set; }
+        /// <summary>Comma or newline separated list of trusted Wi-Fi SSIDs.</summary>
+        [DataMember] public string TrustedWifiSsids { get; set; }
+        /// <summary>Enable route-based split tunneling bypass for specified IPs/CIDRs/domains.</summary>
+        [DataMember] public bool SplitTunnelEnabled { get; set; }
+        /// <summary>IPs, CIDRs, or hostnames that bypass the VPN tunnel.</summary>
+        [DataMember] public string SplitTunnelBypassList { get; set; }
         /// <summary>Keys (HostName|Ip) of servers pinned as favorites.</summary>
         [DataMember] public List<string> FavoriteServers { get; set; } = new List<string>();
     }

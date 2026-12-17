@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>အပ်ဒိတ် မအောင်မြင်ပါ။ ထပ်မံကြိုးစားပါ သို့မဟုတ် GitHub မှ ကိုယ်တိုင်ဒေါင်းလုဒ်လုပ်ပါ။</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>ဥပမာ- 192.168.10.0/24, example.com</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>ဝင်ရောက်ချိန်တွင် system tray ၌ အသေးချုံ့၍ စတင်မည်</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>Windows စတင်ချိန်တွင် ဖွင့်ရန်</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>ယုံကြည်ရသော Wi-Fi SSID များ (ကော်မာ သို့မဟုတ် လိုင်းအသစ်ဖြင့် ခွဲပါ)</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>အက်ပ်ဖွင့်ချိန်တွင် အလိုအလျောက်ချိတ်ဆက်ရန်</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>မယုံကြည်ရသော Wi-Fi တွင် အလိုအလျောက်ကာကွယ်ရန်</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>Ping စစ်ဆေးရန်</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>လက်ရှိ Wi-Fi ကို ယုံကြည်ရန်</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>သတ်မှတ်ထားသော IPv4, CIDR သို့မဟုတ် ဒိုမိန်းများကို VPN မဖြတ်ဘဲ တိုက်ရိုက်ချိတ်ဆက်ရန်</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>Split Tunneling</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>ယုံကြည်စိတ်ချရသော စာရင်းတွင်မပါသော Wi-Fi သို့ ချိတ်ဆက်ပါက VPN ကို အလိုအလျောက်ဖွင့်မည်</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>အက်ပ်စတင်ချိန်တွင် ရွေးချယ်ထားသော ဆာဗာသို့ အလိုအလျောက်ချိတ်ဆက်မည်</value>
+  </data>
 </root>

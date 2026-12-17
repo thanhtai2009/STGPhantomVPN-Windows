@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>更新失敗。請重試或從 GitHub 手動下載。</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>範例：192.168.10.0/24, example.com</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>登入 Windows 時最小化至系統匣啟動</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>開機自動啟動</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>受信任的 Wi-Fi SSID（以逗號或換行分隔）</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>啟動時自動連線</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>未知 Wi-Fi 自動保護</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>測試 Ping</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>信任目前網路</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>讓指定的 IPv4、CIDR 或網域繞過 VPN 直連</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>分流 (Split Tunneling)</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>連線至不在信任清單中的 Wi-Fi 時自動開啟 VPN</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>應用程式啟動時自動連線至所選伺服器</value>
+  </data>
 </root>

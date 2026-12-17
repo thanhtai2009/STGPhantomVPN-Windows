@@ -31,6 +31,7 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <Grid x:Name="ShieldBox" Width="104" Height="104" VerticalAlignment="Center">
                                 <Ellipse x:Name="Glow" Visibility="{Binding IsConnected, Converter={StaticResource BoolToVis}}">
@@ -140,20 +141,25 @@
                         <views:SettingsExpander.HeaderContent>
                             <TextBlock FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding ConnectionTime}" />
                         </views:SettingsExpander.HeaderContent>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition />
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition />
-                            </Grid.ColumnDefinitions>
-                            <views:StatCell Margin="4,0" Label="{Binding [data_transferred], Source={x:Static svc:Loc.Instance}}" Value="{Binding DataTransferred}" />
-                            <Rectangle Grid.Column="1" Width="1" Height="32" Fill="{DynamicResource Fluent.Divider}" />
-                            <views:StatCell Grid.Column="2" Margin="4,0" Label="{Binding [download_speed], Source={x:Static svc:Loc.Instance}}" Value="{Binding DownSpeed}" />
-                            <Rectangle Grid.Column="3" Width="1" Height="32" Fill="{DynamicResource Fluent.Divider}" />
-                            <views:StatCell Grid.Column="4" Margin="4,0" Label="{Binding [upload_speed], Source={x:Static svc:Loc.Instance}}" Value="{Binding UpSpeed}" />
-                        </Grid>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition />
+                                </Grid.ColumnDefinitions>
+                                <views:StatCell Margin="4,0" Label="{Binding [data_transferred], Source={x:Static svc:Loc.Instance}}" Value="{Binding DataTransferred}" />
+                                <Rectangle Grid.Column="1" Width="1" Height="32" Fill="{DynamicResource Fluent.Divider}" />
+                                <views:StatCell Grid.Column="2" Margin="4,0" Label="{Binding [download_speed], Source={x:Static svc:Loc.Instance}}" Value="{Binding DownSpeed}" />
+                                <Rectangle Grid.Column="3" Width="1" Height="32" Fill="{DynamicResource Fluent.Divider}" />
+                                <views:StatCell Grid.Column="4" Margin="4,0" Label="{Binding [upload_speed], Source={x:Static svc:Loc.Instance}}" Value="{Binding UpSpeed}" />
+                            </Grid>
+                            <Polyline Margin="8,6,8,0" Height="24" Stretch="Fill" StrokeThickness="1.5"
+                                      Stroke="{DynamicResource Fluent.Accent}" Points="{Binding SpeedPoints}"
+                                      Visibility="{Binding IsConnected, Converter={StaticResource BoolToVis}}" />
+                        </StackPanel>
                     </views:SettingsExpander>
 
                     <!-- Public IP (SettingsExpander-like): leak verdict in the header, real IP and VPN IP rows in the body -->
@@ -216,6 +222,7 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto" />
                                 <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
                             </Grid.RowDefinitions>
                             <TextBlock VerticalAlignment="Center" Style="{StaticResource Fluent.Caption}" Margin="0,0,10,0" Text="{Binding [ip_real], Source={x:Static svc:Loc.Instance}}" />
                             <StackPanel Grid.Column="1" VerticalAlignment="Center">
@@ -246,6 +253,10 @@
                                     Command="{Binding CopyVpnIpCommand}" ToolTip="{Binding [ip_copy], Source={x:Static svc:Loc.Instance}}">
                                 <views:Glyph Kind="Copy" Width="15" Height="15" StrokeWeight="1.8" />
                             </Button>
+
+                            <TextBlock Grid.Row="2" VerticalAlignment="Center" Style="{StaticResource Fluent.Caption}" Margin="0,4,10,0" Text="DNS" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,4,0,0" VerticalAlignment="Center"
+                                       Style="{StaticResource Fluent.Caption}" TextTrimming="CharacterEllipsis" Text="{Binding ActiveSystemDnsText}" />
                         </Grid>
                     </views:SettingsExpander>
 

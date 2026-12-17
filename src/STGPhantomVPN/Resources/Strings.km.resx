@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>ការធ្វើបច្ចុប្បន្នភាពបានបរាជ័យ។ សូមព្យាយាមម្តងទៀត ឬទាញយកដោយដៃពី GitHub។</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>ឧទាហរណ៍៖ 192.168.10.0/24, example.com</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>បើកដំណើរការដោយបង្រួមក្នុងថាសប្រព័ន្ធពេលចូលប្រើ</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>បើកដំណើរការជាមួយ Windows</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>ឈ្មោះ Wi-Fi (SSID) ដែលទុកចិត្ត (បំបែកដោយក្បៀស ឬបន្ទាត់ថ្មី)</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>ភ្ជាប់ដោយស្វ័យប្រវត្តិពេលបើកកម្មវិធី</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>ការពារស្វ័យប្រវត្តិលើ Wi-Fi មិនស្គាល់</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>តេស្ត Ping</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>ទុកចិត្ត Wi-Fi នេះ</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>អនុញ្ញាតឱ្យ IPv4, CIDR ឬ domain ឆ្លងកាត់ដោយមិនប្រើ VPN</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>Split Tunneling</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>បើក VPN ស្វ័យប្រវត្តិពេលភ្ជាប់ Wi-Fi ដែលមិននៅក្នុងបញ្ជីទុកចិត្ត</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>ភ្ជាប់ទៅម៉ាស៊ីនមេដែលបានជ្រើសរើសដោយស្វ័យប្រវត្តិ</value>
+  </data>
 </root>

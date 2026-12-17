@@ -37,8 +37,32 @@ namespace STGPhantomVPN.Core
             new DnsProvider("quad9", "Quad9", "9.9.9.9", "149.112.112.112", "Assets/Dns/quad9.png"),
             new DnsProvider("opendns", "OpenDNS (Cisco)", "208.67.222.222", "208.67.220.220", "Assets/Dns/opendns.png"),
             new DnsProvider("adguard", "AdGuard DNS", "94.140.14.14", "94.140.15.15", "Assets/Dns/adguard.png"),
+            new DnsProvider("adguard-family", "AdGuard Family", "94.140.14.15", "94.140.15.16", "Assets/Dns/adguard.png"),
+            new DnsProvider("cloudflare-security", "Cloudflare Malware Blocking", "1.1.1.2", "1.0.0.2", "Assets/Dns/cloudflare.png"),
             new DnsProvider("cloudflare-family", "Cloudflare for Families", "1.1.1.3", "1.0.0.3", "Assets/Dns/cloudflare.png"),
         };
+
+        /// <summary>Lists active system IPv4 DNS servers across Up interfaces for quick DNS-leak inspection.</summary>
+        public static string ActiveSystemDnsSummary()
+        {
+            try
+            {
+                var ips = new List<string>();
+                foreach (var nic in System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces())
+                {
+                    if (nic.OperationalStatus != System.Net.NetworkInformation.OperationalStatus.Up ||
+                        nic.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Loopback) continue;
+                    foreach (var dns in nic.GetIPProperties().DnsAddresses)
+                    {
+                        if (dns.AddressFamily != System.Net.Sockets.AddressFamily.InterNetwork) continue;
+                        var s = dns.ToString();
+                        if (!ips.Contains(s)) ips.Add(s);
+                    }
+                }
+                return ips.Count > 0 ? string.Join(" · ", ips.Take(4)) : "—";
+            }
+            catch { return "—"; }
+        }
 
         public static DnsProvider Find(string id) =>
             Providers.FirstOrDefault(p => string.Equals(p.Id, id, StringComparison.OrdinalIgnoreCase));

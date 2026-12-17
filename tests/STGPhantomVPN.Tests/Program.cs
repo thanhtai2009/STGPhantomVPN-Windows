@@ -1624,6 +1624,11 @@ namespace STGPhantomVPN.Tests
             Check(sorted.Count == 2 && sorted[0].Key == s2.Key, "Favorites sort before non-favorites");
             var only = ServerPicker.FilterAndSort(new[] { s1, s2 }, "", ServerSort.Score, favs, favoritesOnly: true);
             Check(only.Count == 1 && only[0].Key == s2.Key, "FavoritesOnly filters to favorite servers");
+
+            Check(SplitTunnel.TryParseCidr("192.168.10.5/24", out var net, out var mask) && net == "192.168.10.0" && mask == "255.255.255.0", "SplitTunnel parses CIDR");
+            var routes = SplitTunnel.ResolveBypassRoutes("10.20.0.0/16, bank.local", _ => new[] { System.Net.IPAddress.Parse("203.0.113.5") });
+            var opts = SplitTunnel.OpenVpnOptions(routes);
+            Check(opts.Count == 2 && opts[0] == "--route 10.20.0.0 255.255.0.0 net_gateway" && opts[1] == "--route 203.0.113.5 255.255.255.255 net_gateway", "SplitTunnel builds net_gateway routes");
         }
     }
 }

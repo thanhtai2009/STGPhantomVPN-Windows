@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>อัปเดตไม่สำเร็จ โปรดลองอีกครั้งหรือดาวน์โหลดด้วยตนเองจาก GitHub</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>ตัวอย่าง: 192.168.10.0/24, example.com</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>เริ่มทำงานแบบย่อไว้ในถาดระบบเมื่อเข้าสู่ระบบ</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>เปิดพร้อม Windows</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>ชื่อ Wi-Fi (SSID) ที่เชื่อถือ คั่นด้วยเครื่องหมายจุลภาคหรือขึ้นบรรทัดใหม่</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>เชื่อมต่ออัตโนมัติเมื่อเปิดแอป</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>ป้องกันอัตโนมัติบน Wi-Fi ที่ไม่รู้จัก</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>ทดสอบ Ping</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>เชื่อถือเครือข่ายนี้</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>ให้ IPv4, CIDR หรือโดเมนที่ระบุเชื่อมต่อโดยตรงไม่ผ่าน VPN</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>Split Tunneling</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>เปิด VPN อัตโนมัติเมื่อเชื่อมต่อ Wi-Fi ที่ไม่อยู่ในรายการที่เชื่อถือ</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>เชื่อมต่อกับเซิร์ฟเวอร์ที่เลือกโดยอัตโนมัติเมื่อแอปเริ่มทำงาน</value>
+  </data>
 </root>

@@ -20,6 +20,7 @@ namespace STGPhantomVPN.ViewModels
         readonly AppSettings _settings;
         readonly VpnGateClient _gate = new VpnGateClient(AppPaths.ServerCacheFile, AppPaths.BundledServerList);
         readonly OpenVpnController _vpn = new OpenVpnController();
+        readonly WifiMonitor _wifi = new WifiMonitor();
         readonly DispatcherTimer _ticker;
         readonly HashSet<string> _timedOut = new HashSet<string>(StringComparer.Ordinal);
         readonly HashSet<string> _favorites;
@@ -60,6 +61,9 @@ namespace STGPhantomVPN.ViewModels
             OpenLicensesCommand = new RelayCommand(() => OpenShell(System.IO.Path.Combine(AppPaths.AppDir, "licenses")));
             FeedbackCommand = new RelayCommand(SendFeedback);
             SetSortCommand = new RelayCommand(p => { if (p is ServerSort s) Sort = s; });
+            SetProtocolCommand = new RelayCommand(p => { if (p is ProtocolFilter f) Protocol = f; });
+            MeasurePingCommand = new AsyncCommand(MeasurePingAsync, () => !IsMeasuringPing && _filtered.Count > 0);
+            TrustCurrentWifiCommand = new RelayCommand(TrustCurrentWifi);
             ToggleFavoriteCommand = new RelayCommand(p => ToggleFavorite(p as VpnServer));
             CheckUpdateCommand = new AsyncCommand(() => CheckForUpdatesAsync(false), () => !IsCheckingUpdate && !IsUpdating);
             OpenUpdateReleaseCommand = new RelayCommand(() => { if (UpdateChecker.IsTrustedReleaseUrl(_updateUrl)) OpenShell(_updateUrl); });
@@ -88,6 +92,9 @@ namespace STGPhantomVPN.ViewModels
             _ = StartupChecksAsync();
             _ = RefreshRealIpAsync();
             _ = CheckForUpdatesAsync(true);
+            _wifi.Start(ssid => _ui.BeginInvoke(new Action(() => OnWifiSsidChanged(ssid))));
+            if (AutoConnectOnStart && SelectedServer != null && _vpn.State == VpnState.Disconnected)
+                _ = ConnectAsync(SelectedServer, automatic: true);
         }
 
         bool _shutDown;
@@ -99,6 +106,7 @@ namespace STGPhantomVPN.ViewModels
             _shutDown = true;
             _ticker.Stop();
             _refreshCts?.Cancel();
+            _wifi.Dispose();
             _vpn.Dispose();
         }
 
@@ -122,6 +130,12 @@ namespace STGPhantomVPN.ViewModels
 
         bool _favoritesOnly;
         public bool FavoritesOnly { get => _favoritesOnly; set { if (Set(ref _favoritesOnly, value)) ApplyFilter(); } }
+
+        ProtocolFilter _protocol = ProtocolFilter.All;
+        public ProtocolFilter Protocol { get => _protocol; set { if (Set(ref _protocol, value)) ApplyFilter(); } }
+
+        bool _isMeasuringPing;
+        public bool IsMeasuringPing { get => _isMeasuringPing; private set => Set(ref _isMeasuringPing, value); }
 
         bool _isLoading;
         public bool IsLoading { get => _isLoading; private set { if (Set(ref _isLoading, value)) Raise(nameof(ShowListSpinner)); } }
@@ -155,6 +169,8 @@ namespace STGPhantomVPN.ViewModels
         public ICommand RefreshCommand { get; }
         public ICommand ConnectServerCommand { get; }
         public ICommand SetSortCommand { get; }
+        public ICommand SetProtocolCommand { get; }
+        public ICommand MeasurePingCommand { get; }
         public ICommand ToggleFavoriteCommand { get; }
         public ICommand GoToServersCommand { get; }
 
@@ -224,9 +240,44 @@ namespace STGPhantomVPN.ViewModels
 
         void ApplyFilter()
         {
-            FilteredServers = ServerPicker.FilterAndSort(_all, _query, _sort, _favorites, _favoritesOnly);
+            FilteredServers = ServerPicker.FilterAndSort(_all, _query, _sort, _favorites, _favoritesOnly, _protocol);
             Raise(nameof(ServerCountText));
             Raise(nameof(ShowEmptyList));
+            CommandManager.InvalidateRequerySuggested();
+        }
+
+        async Task MeasurePingAsync()
+        {
+            if (IsMeasuringPing) return;
+            IsMeasuringPing = true;
+            try
+            {
+                var targets = _filtered.Take(20).ToList();
+                var tasks = targets.Select(async s =>
+                {
+                    var san = OvpnSanitizer.Sanitize(s.DecodeOpenVpnConfig());
+                    var host = TunnelPlan.IsIPv4(san.RemoteHost) ? san.RemoteHost : s.Ip;
+                    var port = san.RemotePort > 0 ? san.RemotePort : 443;
+                    var sw = Stopwatch.StartNew();
+                    try
+                    {
+                        using (var tcp = new System.Net.Sockets.TcpClient())
+                        {
+                            var conn = tcp.ConnectAsync(host, port);
+                            var done = await Task.WhenAny(conn, Task.Delay(1500)).ConfigureAwait(false);
+                            if (done == conn && tcp.Connected)
+                            {
+                                sw.Stop();
+                                s.MeasuredPingMs = Math.Max(1, (int)sw.ElapsedMilliseconds);
+                            }
+                        }
+                    }
+                    catch { }
+                });
+                await Task.WhenAll(tasks);
+                ApplyFilter();
+            }
+            finally { IsMeasuringPing = false; }
         }
 
         #endregion
@@ -328,10 +379,12 @@ namespace STGPhantomVPN.ViewModels
             BlockIpv6 = !_settings.Ipv6BlockOff,
             KillSwitch = _settings.KillSwitchEnabled,
             DnsServers = PublicDns.Resolvers(_settings.DnsProvider, _settings.CustomDns1, _settings.CustomDns2),
+            SplitTunnelBypassList = _settings.SplitTunnelEnabled ? _settings.SplitTunnelBypassList : null,
         };
 
         static string OptionsKey(ConnectOptions o) =>
-            o.AllowLocalLan + "|" + o.BlockOutsideDns + "|" + o.BlockIpv6 + "|" + o.KillSwitch + "|" + (o.DnsServers == null ? "" : string.Join(",", o.DnsServers));
+            o.AllowLocalLan + "|" + o.BlockOutsideDns + "|" + o.BlockIpv6 + "|" + o.KillSwitch + "|" +
+            (o.DnsServers == null ? "" : string.Join(",", o.DnsServers)) + "|" + (o.SplitTunnelBypassList ?? "");
 
         string _appliedOptions;
 
@@ -377,6 +430,7 @@ namespace STGPhantomVPN.ViewModels
         public bool IsOpenVpnActive => _vpn.State == VpnState.Connected || _vpn.State == VpnState.Connecting;
 
         bool _autoReconnecting;
+        public event Action<string, string, bool> TrayNotifyRequested;
 
         void OnVpnStateChanged()
         {
@@ -384,11 +438,15 @@ namespace STGPhantomVPN.ViewModels
             {
                 _timedOut.Clear();
                 _autoReconnecting = false;
+                TrayNotifyRequested?.Invoke(AppVersion.AppName, Loc.T("status_connected") + " — " + (_vpn.CurrentServer?.DisplayName ?? ""), false);
             }
             Raise(nameof(ConnectionSettingsPending));
             if (_vpn.State == VpnState.Error && _vpn.ErrorKey == VpnErrors.DriverMissing) _ = CheckTapAsync(TapPromptTrigger.DriverError);
-            if (_vpn.State == VpnState.Error && _vpn.ErrorKey == VpnErrors.ConnectionLost && AutoReconnect && !_autoReconnecting)
-                _ = TryAutoReconnectAsync();
+            if (_vpn.State == VpnState.Error && _vpn.ErrorKey == VpnErrors.ConnectionLost)
+            {
+                TrayNotifyRequested?.Invoke(AppVersion.AppName, Loc.T(VpnErrors.ConnectionLost), true);
+                if (AutoReconnect && !_autoReconnecting) _ = TryAutoReconnectAsync();
+            }
             if (_vpn.State == VpnState.Refused) OnServerRefused();
             OnIpStateChanged();
             RefreshTexts();
@@ -509,6 +567,10 @@ namespace STGPhantomVPN.ViewModels
             Tick();
         }
 
+        readonly Queue<long> _downSamples = new Queue<long>();
+        System.Windows.Media.PointCollection _speedPoints = new System.Windows.Media.PointCollection();
+        public System.Windows.Media.PointCollection SpeedPoints { get => _speedPoints; private set => Set(ref _speedPoints, value); }
+
         void Tick()
         {
             if (_vpn.State == VpnState.Connected && _vpn.ConnectedSinceUtc.HasValue)
@@ -517,6 +579,7 @@ namespace STGPhantomVPN.ViewModels
                 DataTransferred = Formatters.FormatBytes(_vpn.BytesIn + _vpn.BytesOut);
                 DownSpeed = Formatters.FormatByteRate(_vpn.DownBytesPerSec);
                 UpSpeed = Formatters.FormatByteRate(_vpn.UpBytesPerSec);
+                UpdateSparkline(_vpn.DownBytesPerSec);
             }
             else
             {
@@ -524,7 +587,29 @@ namespace STGPhantomVPN.ViewModels
                 DataTransferred = "0 B";
                 DownSpeed = "—";
                 UpSpeed = "—";
+                if (_downSamples.Count > 0)
+                {
+                    _downSamples.Clear();
+                    SpeedPoints = new System.Windows.Media.PointCollection();
+                }
             }
+        }
+
+        void UpdateSparkline(long downBps)
+        {
+            _downSamples.Enqueue(downBps);
+            while (_downSamples.Count > 30) _downSamples.Dequeue();
+            var list = _downSamples.ToList();
+            var max = Math.Max(1024L, list.Max());
+            var pts = new System.Windows.Media.PointCollection(list.Count);
+            const double w = 220.0, h = 24.0;
+            for (var i = 0; i < list.Count; i++)
+            {
+                var x = list.Count == 1 ? w : i * w / (list.Count - 1);
+                var y = h - Math.Min(h, (double)list[i] / max * (h - 2)) - 1;
+                pts.Add(new Point(x, y));
+            }
+            SpeedPoints = pts;
         }
 
         #endregion
@@ -999,9 +1084,106 @@ namespace STGPhantomVPN.ViewModels
             }
         }
 
+        public bool LaunchAtStartup
+        {
+            get => StartupService.IsEnabled();
+            set
+            {
+                if (StartupService.IsEnabled() == value) return;
+                StartupService.SetEnabled(value);
+                Raise();
+            }
+        }
+
+        public bool AutoConnectOnStart
+        {
+            get => _settings.AutoConnectOnStart;
+            set
+            {
+                if (_settings.AutoConnectOnStart == value) return;
+                _settings.AutoConnectOnStart = value;
+                SettingsStore.Save(_settings);
+                Raise();
+            }
+        }
+
+        public bool AutoProtectUntrustedWifi
+        {
+            get => _settings.AutoProtectUntrustedWifi;
+            set
+            {
+                if (_settings.AutoProtectUntrustedWifi == value) return;
+                _settings.AutoProtectUntrustedWifi = value;
+                SettingsStore.Save(_settings);
+                Raise();
+            }
+        }
+
+        public string TrustedWifiSsids
+        {
+            get => _settings.TrustedWifiSsids ?? "";
+            set
+            {
+                var v = value ?? "";
+                if (string.Equals(_settings.TrustedWifiSsids ?? "", v, StringComparison.Ordinal)) return;
+                _settings.TrustedWifiSsids = v;
+                SettingsStore.Save(_settings);
+                Raise();
+            }
+        }
+
+        public ICommand TrustCurrentWifiCommand { get; }
+
+        void TrustCurrentWifi()
+        {
+            var ssid = WifiMonitor.GetCurrentSsid();
+            if (string.IsNullOrEmpty(ssid)) return;
+            if (WifiMonitor.IsTrusted(ssid, TrustedWifiSsids)) return;
+            TrustedWifiSsids = string.IsNullOrWhiteSpace(TrustedWifiSsids) ? ssid : TrustedWifiSsids.TrimEnd() + Environment.NewLine + ssid;
+        }
+
+        void OnWifiSsidChanged(string ssid)
+        {
+            if (!AutoProtectUntrustedWifi || _shutDown) return;
+            if (!WifiMonitor.IsTrusted(ssid, TrustedWifiSsids) && _vpn.State == VpnState.Disconnected && SelectedServer != null)
+            {
+                Log.Info("Joined untrusted Wi-Fi '" + ssid + "'; auto-protect connecting VPN");
+                _ = ConnectAsync(SelectedServer, automatic: true);
+            }
+        }
+
+        public bool SplitTunnelEnabled
+        {
+            get => _settings.SplitTunnelEnabled;
+            set
+            {
+                if (_settings.SplitTunnelEnabled == value) return;
+                _settings.SplitTunnelEnabled = value;
+                SettingsStore.Save(_settings);
+                Raise();
+                Raise(nameof(ConnectionSettingsPending));
+            }
+        }
+
+        public string SplitTunnelBypassList
+        {
+            get => _settings.SplitTunnelBypassList ?? "";
+            set
+            {
+                var v = value ?? "";
+                if (string.Equals(_settings.SplitTunnelBypassList ?? "", v, StringComparison.Ordinal)) return;
+                _settings.SplitTunnelBypassList = v;
+                SettingsStore.Save(_settings);
+                Raise();
+                Raise(nameof(ConnectionSettingsPending));
+            }
+        }
+
         string ActiveDnsLabel()
         {
-            if (_vpn.Layer == TunnelLayer.Bridged || _selectedDns == null || string.IsNullOrEmpty(_selectedDns.Id))
+            if (_vpn.Layer == TunnelLayer.Bridged)
+                return Loc.T("dns_server_default") + " (Bridged)";
+            if (_selectedDns == null || string.IsNullOrEmpty(_selectedDns.Id))
                 return Loc.T("dns_server_default");
             if (_selectedDns.Id == PublicDns.CustomId)
                 return PublicDns.TryParseResolver(CustomDns1, out _) ? CustomDns1 : Loc.T("dns_server_default");

@@ -669,4 +669,40 @@
   <data name="update_failed" xml:space="preserve">
     <value>更新失败。请重试或从 GitHub 手动下载。</value>
   </data>
+  <data name="split_tunnel_hint" xml:space="preserve">
+    <value>示例：192.168.10.0/24, example.com</value>
+  </data>
+  <data name="launch_startup_summary" xml:space="preserve">
+    <value>登录 Windows 时最小化到系统托盘启动</value>
+  </data>
+  <data name="launch_startup" xml:space="preserve">
+    <value>开机自启动</value>
+  </data>
+  <data name="wifi_trusted_hint" xml:space="preserve">
+    <value>受信任的 Wi-Fi SSID（用逗号或换行分隔）</value>
+  </data>
+  <data name="auto_connect_start" xml:space="preserve">
+    <value>启动时自动连接</value>
+  </data>
+  <data name="wifi_autoprotect" xml:space="preserve">
+    <value>未知 Wi-Fi 自动保护</value>
+  </data>
+  <data name="measure_ping" xml:space="preserve">
+    <value>测速 Ping</value>
+  </data>
+  <data name="wifi_trust_current" xml:space="preserve">
+    <value>信任当前</value>
+  </data>
+  <data name="split_tunnel_summary" xml:space="preserve">
+    <value>让指定的 IPv4、CIDR 或域名绕过 VPN 直连</value>
+  </data>
+  <data name="split_tunnel" xml:space="preserve">
+    <value>分流 (Split Tunneling)</value>
+  </data>
+  <data name="wifi_autoprotect_summary" xml:space="preserve">
+    <value>连接到不在信任列表中的 Wi-Fi 时自动开启 VPN</value>
+  </data>
+  <data name="auto_connect_start_summary" xml:space="preserve">
+    <value>应用启动时自动连接到所选服务器</value>
+  </data>
 </root>
