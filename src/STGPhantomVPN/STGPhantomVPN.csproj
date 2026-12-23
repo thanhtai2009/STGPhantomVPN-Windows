@@ -7,9 +7,9 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>STGPhantomVPN</AssemblyName>
     <RootNamespace>STGPhantomVPN</RootNamespace>
-    <Version>1.3.0</Version>
-    <FileVersion>1.3.0.0</FileVersion>
-    <InformationalVersion>1.3.0</InformationalVersion>
+    <Version>1.3.1</Version>
+    <FileVersion>1.3.1.0</FileVersion>
+    <InformationalVersion>1.3.1</InformationalVersion>
     <Product>STG Phantom VPN</Product>
     <Company>PNC STG</Company>
     <Authors>TaiNT13@PNC STG</Authors>

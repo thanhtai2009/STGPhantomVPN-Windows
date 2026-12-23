@@ -644,6 +644,19 @@ namespace STGPhantomVPN.Services
                     handedOff = true;
                 }
                 writer.WriteLine(password);
+                // Wait for OpenVPN's "SUCCESS: password is correct" banner before sending commands,
+                // otherwise lines sent in the same burst can be dropped by the password prompt reader.
+                string authLine;
+                while ((authLine = reader.ReadLine()) != null)
+                {
+                    if (session != _session) return;
+                    if (authLine.StartsWith("SUCCESS:", StringComparison.Ordinal)) break;
+                    if (authLine.StartsWith("ERROR:", StringComparison.Ordinal))
+                    {
+                        Remember(VpnErrors.ConnectFailed, authLine.Substring(6).Trim());
+                        return;
+                    }
+                }
                 writer.WriteLine("state on");
                 writer.WriteLine("log on");
                 writer.WriteLine("bytecount 1");
@@ -736,6 +749,7 @@ namespace STGPhantomVPN.Services
                 _errorDetail = null;
             }
             if (detail == "ERROR") Log.Warn("OpenVPN connected with errors; see the OpenVPN log");
+            SendManagement("bytecount 1");
             SetState(VpnState.Connected);
         }
 
