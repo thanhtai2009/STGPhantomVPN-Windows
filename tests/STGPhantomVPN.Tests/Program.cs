@@ -1629,6 +1629,17 @@ namespace STGPhantomVPN.Tests
             var routes = SplitTunnel.ResolveBypassRoutes("10.20.0.0/16, bank.local", _ => new[] { System.Net.IPAddress.Parse("203.0.113.5") });
             var opts = SplitTunnel.OpenVpnOptions(routes);
             Check(opts.Count == 2 && opts[0] == "--route 10.20.0.0 255.255.0.0 net_gateway" && opts[1] == "--route 203.0.113.5 255.255.255.255 net_gateway", "SplitTunnel builds net_gateway routes");
+
+            var b64 = Convert.ToBase64String(Encoding.UTF8.GetBytes("client\nremote 1.2.3.4 1194\n" + new string(' ', 64)));
+            var rowA = "vpnA,1.1.1.1,500,10,1000,Japan,JP,1,1,1,1,2weeks,op,,"+ b64;
+            var rowB = "vpnB,2.2.2.2,400,20,1000,Korea,KR,1,1,1,1,2weeks,op,,"+ b64;
+            var rowC = "vpnC,3.3.3.3,300,30,1000,Vietnam,VN,1,1,1,1,2weeks,op,,"+ b64;
+            var rowAUpdated = "vpnA,1.1.1.1,999,5,2000,Japan,JP,1,1,1,1,2weeks,op,,"+ b64;
+            var existingSeen = new Dictionary<string, long> { { "vpnB|2.2.2.2", 9000 }, { "vpnC|3.3.3.3", 100 } };
+            var (merged, mergedCsv, seenOut) = VpnGateClient.MergeCsv(rowAUpdated, rowA + "\n" + rowB + "\n" + rowC, existingSeen, 10000, 3600, 500);
+            Check(merged.Count == 2 && merged[0].Score == 999 && merged[1].HostName == "vpnB", "MergeCsv updates fresh, keeps non-expired, prunes expired");
+            Check(seenOut["vpnA|1.1.1.1"] == 10000 && seenOut["vpnB|2.2.2.2"] == 9000 && !seenOut.ContainsKey("vpnC|3.3.3.3"), "MergeCsv tracks last-seen timestamps");
+            Check(VpnServer.ParseCsv(mergedCsv).Count == 2, "MergeCsv writes valid VPNGate CSV");
         }
     }
 }
